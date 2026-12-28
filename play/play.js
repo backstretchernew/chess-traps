@@ -101,6 +101,12 @@ const LEVELS = [
 /* Тренерский разбор не зависит от уровня соперника: советует всегда сильный. */
 const COACH = { skill: 20, depth: 11, movetime: 500 };
 const BLUNDER = 200;   // сотые пешки; меньше — это уже вкусовщина, а не ошибка
+/* Сколько робот держит паузу перед ответом. Движок на нижних уровнях думает
+   шестьдесят миллисекунд, и ход выскакивает в тот же миг, что и твой, —
+   играть с этим неприятно: не успеваешь увидеть собственный ход на доске.
+   Поэтому ждём ровно две секунды с момента твоего хода, а если движок думал
+   дольше — не ждём ничего сверх. */
+const BOT_PAUSE = 2000;
 
 let LANG = localStorage.getItem("lang") || "ru";
 let TRAPS = [];
@@ -565,11 +571,14 @@ function step() {
   thinkBox.append(document.createTextNode(t.thinking + " "), el("span", "dot", "●"));
 
   const bk = trapsOn ? pickBook() : null;
+  const t0 = Date.now();
   const go = bk
     ? Promise.resolve({ best: bk.uci })
     : engine.search(uciHistory(), LEVELS[level], game.fen());
 
-  go.then((r) => {
+  go.then((r) => new Promise((res) => {
+    setTimeout(() => res(r), Math.max(0, BOT_PAUSE - (Date.now() - t0)));
+  })).then((r) => {
     busy = false; thinkBox.textContent = "";
     if (!r.best || overBox) return;
     let mv;
