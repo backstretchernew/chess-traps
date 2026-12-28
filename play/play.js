@@ -11,6 +11,7 @@
 
 import { Chess } from "./vendor/chess.js";
 import * as Rating from "./rating.js";
+import * as Lang from "../lang.js";
 
 const FILES = "abcdefgh";
 /* Русская нотация. chess.js отдаёт английскую, а весь канал — от роликов до
@@ -149,7 +150,7 @@ const BLUNDER = 200;   // сотые пешки; меньше — это уже 
    дольше — не ждём ничего сверх. */
 const BOT_PAUSE = 2000;
 
-let LANG = localStorage.getItem("lang") || "ru";
+let LANG = Lang.detect();
 let TRAPS = [];
 
 /* ——— движок ——————————————————————————————————————————————————————— */
@@ -312,7 +313,7 @@ function render() {
   const m = document.getElementById("app");
   m.innerHTML = "";
 
-  const a = el("a", "back", "← " + t.toTraps); a.href = "../";
+  const a = el("a", "back", "← " + t.toTraps); a.href = Lang.withLang("../", LANG);
   m.append(a);
 
   const lv = el("div", "lv");
@@ -1032,7 +1033,7 @@ function finish(how) {
 
 document.querySelectorAll(".lang button").forEach((b) => {
   b.onclick = () => {
-    LANG = b.dataset.lang; localStorage.setItem("lang", LANG);
+    LANG = b.dataset.lang; Lang.remember(LANG);
     document.querySelectorAll(".lang button").forEach((x) =>
       x.setAttribute("aria-pressed", String(x.dataset.lang === LANG)));
     document.documentElement.lang = LANG;

@@ -2,6 +2,7 @@
    Сама ловушка по-прежнему принимает только свой ход — это тренажёр, а не
    партия; но человек должен видеть то же, что видит на любой доске. */
 import { Chess } from "./vendor/chess.js";
+import * as Lang from "./lang.js";
 
 /* Тренажёр ловушек. Статическая страница: данные — trainer/traps.json,
    который собирается из самих уроков (node trainer-data.cjs в корне Chess).
@@ -59,9 +60,7 @@ const T = {
   },
 };
 
-let LANG = localStorage.getItem("lang")
-  || (navigator.language || "").slice(0, 2).toLowerCase();
-if (LANG !== "en") LANG = "ru";
+let LANG = Lang.detect();
 let TRAPS = [];
 
 /* Снимается на верхнем уровне: позже document.currentScript уже null. */
@@ -152,7 +151,7 @@ function playCard() {
   const d = el("div", "pl-card");
   d.append(el("div", "t", t.playTtl));
   d.append(el("div", "s", t.playSub));
-  const a = el("a", "go", t.play + "\u00a0\u2192"); a.href = "play/";
+  const a = el("a", "go", t.play + "\u00a0\u2192"); a.href = Lang.withLang("play/", LANG);
   d.append(a);
   return d;
 }
@@ -334,7 +333,7 @@ function renderTrap(trap) {
     a.rel = "noopener noreferrer"; btns.append(a);
   }
   /* Доиграл ловушку — следующий шаг уже не ловушка, а партия. */
-  const pl = el("a", "hot", t.play); pl.href = "play/";
+  const pl = el("a", "hot", t.play); pl.href = Lang.withLang("play/", LANG);
   btns.append(pl);
   right.append(btns);
   wrap.append(left, right); m.append(wrap);
@@ -546,7 +545,7 @@ function route() {
 }
 document.querySelectorAll(".lang button").forEach((b) => {
   b.onclick = () => {
-    LANG = b.dataset.lang; localStorage.setItem("lang", LANG);
+    LANG = b.dataset.lang; Lang.remember(LANG);
     document.querySelectorAll(".lang button").forEach((x) =>
       x.setAttribute("aria-pressed", String(x.dataset.lang === LANG)));
     route();
