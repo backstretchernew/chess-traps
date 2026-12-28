@@ -16,6 +16,8 @@ const T = {
     hintOn: "Нужный ход начинается с подсвеченного поля.",
     doneW: "Готово — ловушка поставлена.",
     watch: "Посмотреть ролик", lesson: "УРОК",
+    prev: "Ход назад", next: "Ход вперёд",
+    from: (n) => "Урок " + n + " — тот, который ты только что смотрел.",
     youPlay: (s) => "Ты играешь за " + (s === "w" ? "белых" : "чёрных"),
   },
   en: {
@@ -26,6 +28,8 @@ const T = {
     hintOn: "The move you want starts on the highlighted square.",
     doneW: "Done — you pulled it off.",
     watch: "Watch the video", lesson: "LESSON",
+    prev: "Back one move", next: "Forward one move",
+    from: (n) => "Lesson " + n + " — the one you just watched.",
     youPlay: (s) => "You play " + (s === "w" ? "White" : "Black"),
   },
 };
@@ -59,16 +63,35 @@ const el = (t, c, h) => {
   return n;
 };
 
+/* Стрелки на клавиатуре делают то же, что кнопки. Обработчик один на всю
+   страницу, а на какую ловушку он смотрит — говорит NAV: вешать новый на
+   каждую перерисовку значило бы копить обработчики. */
+let NAV = null;
+window.addEventListener("keydown", (e) => {
+  if (!NAV) return;
+  const inField = e.target && e.target.closest && e.target.closest("input, textarea");
+  if (inField) return;
+  if (e.key === "ArrowLeft") { e.preventDefault(); NAV.back(); }
+  if (e.key === "ArrowRight") { e.preventDefault(); NAV.fwd(); }
+});
+
 /* ---------- список ---------- */
-function renderList() {
+/* `from` — номер урока, с ролика которого человек пришёл. Узнать его
+   неоткуда: TikTok не передаёт ни ссылающуюся страницу, ни что-либо ещё.
+   Поэтому номер приносит сам адрес — короткий, чтобы набирался руками:
+   .../chess-traps/#18 (и длинный #/l/18 тоже). Такой адрес кладётся в
+   разбор под роликом; с голого адреса из биографии подсвечивать нечего,
+   и тогда список обычный. */
+function renderList(from) {
+  NAV = null;
   const m = document.getElementById("app");
   m.innerHTML = "";
-  m.append(el("p", "lead", T[LANG].lead));
+  m.append(el("p", "lead", from ? T[LANG].from(from) : T[LANG].lead));
   const g = el("div", "grid");
   /* Свежие уроки первыми: человек приходит по ссылке из профиля, а в ленте
      у него сейчас именно последний ролик. */
   TRAPS.slice().sort((a, b) => b.lesson - a.lesson).forEach((t) => {
-    const a = el("a", "card");
+    const a = el("a", "card" + (t.lesson === from ? " on" : ""));
     a.href = "#/t/" + t.id;
     const st = t.step && (t.step[LANG] || t.step.ru);
     a.append(el("div", "no", T[LANG].lesson + " " + t.lesson + (st ? " · " + st : "")));
@@ -77,6 +100,10 @@ function renderList() {
     g.append(a);
   });
   m.append(g);
+  /* Подсвеченный урок может быть далеко внизу — свежие идут первыми, а
+     пришёл человек, бывает, со старого ролика. */
+  const hit = g.querySelector(".card.on");
+  if (hit) hit.scrollIntoView({ block: "center" });
 }
 
 /* ---------- одна ловушка ---------- */
@@ -85,8 +112,8 @@ function renderTrap(trap) {
   m.innerHTML = "";
   const t = T[LANG];
   const human = trap.winner;                 // играет тот, кто выигрывает
-  const pos = Object.assign({}, INITIAL);
   let ply = 0, sel = null, wrong = 0, hinting = false;
+  let timer = null, doneBox = null;
 
   const back = el("a", "back", "← " + t.list); back.href = "#/";
   m.append(back);
@@ -129,13 +156,52 @@ function renderTrap(trap) {
     img.style.left = x * 12.5 + "%"; img.style.top = y * 12.5 + "%";
     board.append(img); pieces[sq] = img;
   }
-  Object.keys(pos).forEach((sq) => place(sq, pos[sq]));
+
+  /* Позиция после n полуходов, посчитанная от начальной. Ход назад можно было
+     бы отменять по месту, но тогда пришлось бы помнить ещё и всех съеденных;
+     доска маленькая, дешевле пересчитать — и разойтись с ней уже нельзя. */
+  function posAt(n) {
+    const p = Object.assign({}, INITIAL);
+    for (let i = 0; i < n; i++) {
+      const mv = trap.moves[i];
+      p[mv.to] = p[mv.from];        // съеденная на `to` затирается сама
+      delete p[mv.from];
+    }
+    return p;
+  }
+  function rebuild(n) {
+    Object.values(pieces).forEach((i) => i.remove());
+    Object.keys(pieces).forEach((k) => delete pieces[k]);
+    const p = posAt(n);
+    Object.keys(p).forEach((sq) => place(sq, p[sq]));
+  }
+  rebuild(0);
+  NAV = { back: goBack, fwd: goFwd };
+
+  /* Звук тот же, что в роликах: assets/sfx из проектов уроков. Браузер даёт
+     играть его только после первого действия человека, поэтому первый ход,
+     который делается сам, может пройти молча — так и задумано браузером. */
+  const SFX = { move: new Audio("sfx/move.wav"), capture: new Audio("sfx/capture.wav") };
+  SFX.move.volume = 0.5; SFX.capture.volume = 0.6;
+  function sfx(cap) {
+    const a = cap ? SFX.capture : SFX.move;
+    try { a.currentTime = 0; const q = a.play(); if (q) q.catch(() => {}); } catch (e) {}
+  }
 
   const turn = el("div", "turn");
   const moves = el("div", "moves");
   right.append(el("h1", null, trap.title[LANG] || trap.title.ru));
   right.append(el("p", "hook", trap.hook[LANG] || trap.hook.ru));
   right.append(turn, moves);
+
+  const nav = el("div", "nav");
+  const bPrev = el("button", null, "◀"), bNext = el("button", null, "▶");
+  [[bPrev, t.prev], [bNext, t.next]].forEach(([b, lab]) => {
+    b.title = lab; b.setAttribute("aria-label", lab);
+  });
+  bPrev.onclick = goBack; bNext.onclick = goFwd;
+  nav.append(bPrev, bNext);
+  right.append(nav);
 
   const btns = el("div", "btns");
   const bHint = el("button", null, t.hint);
@@ -161,18 +227,47 @@ function renderTrap(trap) {
       : wrong ? t.wrong : mine ? t.yourMove : t.think;
     moves.innerHTML = trap.moves.slice(0, ply).map((x) => "<b>" + x.t + "</b>").join("  ");
     if (hinting && ply < trap.moves.length) moves.innerHTML += "<br>" + t.hintOn;
+    bPrev.disabled = ply === 0;
+    bNext.disabled = ply >= trap.moves.length;
   }
 
-  function apply(mv) {
-    if (mv.cap && pieces[mv.cap]) { pieces[mv.cap].remove(); delete pieces[mv.cap]; }
+  /* `chain` — продолжать ли за соперника самому. У стрелок он выключен,
+     иначе шаг вперёд тут же доигрывал бы ответ и шаг назад воевал бы с ним. */
+  function apply(mv, chain) {
+    clearTimeout(timer);
+    /* Поле `cap` из verify.cjs — ДОМАШНЕЕ поле съеденной фигуры: ролику оно
+       нужно, чтобы положить верную иконку в счётчик побитых. Съедена же она
+       на `to`. Поэтому убираем то, что стоит на `to`, а не на `cap`: иначе
+       пешка, успевшая походить, остаётся лежать под фигурой, и доска
+       показывает чужой цвет. Взятия на проходе в уроках нет. */
     const img = pieces[mv.from];
+    const taken = pieces[mv.to];
+    if (taken && taken !== img) taken.remove();
     delete pieces[mv.from]; pieces[mv.to] = img;
     const [x, y] = xy(mv.to, trap.flip);
     img.style.left = x * 12.5 + "%"; img.style.top = y * 12.5 + "%";
+    sfx(taken);
     ply++; sel = null; wrong = 0; hinting = false;
     paint();
-    if (ply >= trap.moves.length) return setTimeout(finish, 350);
-    if ((ply % 2 === 0 ? "w" : "b") !== human) setTimeout(() => apply(trap.moves[ply]), 480);
+    if (ply >= trap.moves.length) { timer = setTimeout(finish, 350); return; }
+    if (chain && (ply % 2 === 0 ? "w" : "b") !== human)
+      timer = setTimeout(() => apply(trap.moves[ply], true), 480);
+  }
+
+  function goBack() {
+    if (!ply) return;
+    clearTimeout(timer);
+    ply--; sel = null; wrong = 0; hinting = false;
+    rebuild(ply); clearFinish(); paint();
+    sfx(false);
+  }
+  function goFwd() {
+    if (ply >= trap.moves.length) return;
+    apply(trap.moves[ply], false);
+  }
+  function clearFinish() {
+    svg.innerHTML = "";
+    if (doneBox) { doneBox.remove(); doneBox = null; }
   }
 
   function click(sq) {
@@ -180,7 +275,7 @@ function renderTrap(trap) {
     if ((ply % 2 === 0 ? "w" : "b") !== human) return;
     if (!sel) { if (pieces[sq]) { sel = sq; wrong = 0; paint(); } return; }
     const want = trap.moves[ply];
-    if (sel === want.from && sq === want.to) return apply(want);
+    if (sel === want.from && sq === want.to) return apply(want, true);
     if (pieces[sq] && sq !== sel) { sel = sq; wrong = 0; paint(); return; }
     wrong++; sel = null; paint();
     board.classList.add("shake");
@@ -188,6 +283,7 @@ function renderTrap(trap) {
   }
 
   function finish() {
+    if (doneBox) return;
     /* Те же красные стрелки, что в ролике: они и есть объяснение.
        Наконечник рисуется руками, а не маркером: маркер наследует толщину
        линии и на разной ширине доски выглядит по-разному. */
@@ -217,22 +313,24 @@ function renderTrap(trap) {
     d.append(el("h2", null, trap.verdict[LANG] || trap.verdict.ru || t.doneW));
     const ex = trap.explain[LANG] || trap.explain.ru;
     if (ex) d.append(el("p", null, ex));
-    right.append(d);
+    doneBox = d; right.append(d);
   }
 
   right.insertBefore(el("p", "hook", T[LANG].youPlay(human)), turn);
   paint();
-  if ((ply % 2 === 0 ? "w" : "b") !== human) setTimeout(() => apply(trap.moves[0]), 650);
+  if ((ply % 2 === 0 ? "w" : "b") !== human)
+    timer = setTimeout(() => apply(trap.moves[0], true), 650);
 }
 
 /* ---------- маршрут ---------- */
 function route() {
   const h = location.hash || "#/";
   const m = h.match(/^#\/t\/(.+)$/);
+  const n = h.match(/^#\/?(?:l\/)?(\d+)\/?$/);   // #18 и #/l/18 — одно и то же
   const trap = m && TRAPS.find((t) => t.id === decodeURIComponent(m[1]));
   document.documentElement.lang = LANG;
-  if (trap) renderTrap(trap); else renderList();
   window.scrollTo(0, 0);
+  if (trap) renderTrap(trap); else renderList(n ? +n[1] : null);
 }
 document.querySelectorAll(".lang button").forEach((b) => {
   b.onclick = () => {
