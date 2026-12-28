@@ -287,7 +287,7 @@ function renderTrap(trap) {
     a.rel = "noopener noreferrer"; btns.append(a);
   }
   /* Доиграл ловушку — следующий шаг уже не ловушка, а партия. */
-  const pl = el("a", null, t.play); pl.href = "play/";
+  const pl = el("a", "hot", t.play); pl.href = "play/";
   btns.append(pl);
   right.append(btns);
   wrap.append(left, right); m.append(wrap);
