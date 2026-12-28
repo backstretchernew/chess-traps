@@ -1,0 +1,5106 @@
+[
+ {
+  "id": "chesstraps-trap1",
+  "project": "chesstraps",
+  "lesson": 1,
+  "scene": "trap1",
+  "title": {
+   "ru": "Три ловушки в дебюте",
+   "en": "3 opening traps that end in mate"
+  },
+  "step": {
+   "ru": null,
+   "en": null
+  },
+  "cover": {
+   "ru": "ЛОВУШКА 1 ИЗ 3",
+   "en": "TRAP 1 OF 3"
+  },
+  "hook": {
+   "ru": "ДЕТСКИЙ МАТ",
+   "en": "SCHOLAR'S MATE"
+  },
+  "verdict": {
+   "ru": "МАТ НА 4-М ХОДУ",
+   "en": "MATE IN FOUR"
+  },
+  "flip": false,
+  "winner": "w",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "2. Сc4"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "d1",
+    "to": "h5",
+    "cap": null,
+    "t": "3. Фh5"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "3… Кf6??"
+   },
+   {
+    "from": "h5",
+    "to": "f7",
+    "cap": "f7",
+    "t": "4. Ф:f7#"
+   }
+  ],
+  "explain": {
+   "ru": "Как не попасться:\n1) на 3.Фh5 — играй 3…Фe7 или 3…g6\n2) на 5.h3 — бери 5…С:f3, а не 5…Сh5\n3) на 3…Кd4 — бери 4.К:d4, а не 4.К:e5",
+   "en": "How to avoid each one:\n\n1. Scholar's Mate — answer Qh5 with g6, never Nf6.\n2. Legal's Mate — after 5.h3 take the knight with Bxf3. Retreating\n   to h5 is what loses the game.\n3. Blackburne Gambit — after 3...Nd4 do not grab the e5 pawn.\n   Play Nxd4 and you are simply better."
+  },
+  "video": {
+   "ru": "https://www.tiktok.com/@chesslessons100/video/7722943769137401106",
+   "en": null
+  }
+ },
+ {
+  "id": "chesstraps-trap2",
+  "project": "chesstraps",
+  "lesson": 1,
+  "scene": "trap2",
+  "title": {
+   "ru": "Три ловушки в дебюте",
+   "en": "3 opening traps that end in mate"
+  },
+  "step": {
+   "ru": null,
+   "en": null
+  },
+  "cover": {
+   "ru": "ЛОВУШКА 2 ИЗ 3",
+   "en": "TRAP 2 OF 3"
+  },
+  "hook": {
+   "ru": "ЛОВУШКА ЛЕГАЛЯ",
+   "en": "LEGAL'S MATE"
+  },
+  "verdict": {
+   "ru": "ФЕРЗЬ ЗА МАТ",
+   "en": "A QUEEN FOR MATE"
+  },
+  "flip": false,
+  "winner": "w",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "3. Сc4"
+   },
+   {
+    "from": "d7",
+    "to": "d6",
+    "cap": null,
+    "t": "3… d6"
+   },
+   {
+    "from": "b1",
+    "to": "c3",
+    "cap": null,
+    "t": "4. Кc3"
+   },
+   {
+    "from": "c8",
+    "to": "g4",
+    "cap": null,
+    "t": "4… Сg4"
+   },
+   {
+    "from": "h2",
+    "to": "h3",
+    "cap": null,
+    "t": "5. h3"
+   },
+   {
+    "from": "g4",
+    "to": "h5",
+    "cap": null,
+    "t": "5… Сh5??"
+   },
+   {
+    "from": "f3",
+    "to": "e5",
+    "cap": "e7",
+    "t": "6. К:e5!"
+   },
+   {
+    "from": "h5",
+    "to": "d1",
+    "cap": "d1",
+    "t": "6… С:d1"
+   },
+   {
+    "from": "c4",
+    "to": "f7",
+    "cap": "f7",
+    "t": "7. С:f7+"
+   },
+   {
+    "from": "e8",
+    "to": "e7",
+    "cap": null,
+    "t": "7… Крe7"
+   },
+   {
+    "from": "c3",
+    "to": "d5",
+    "cap": null,
+    "t": "8. Кd5#"
+   }
+  ],
+  "explain": {
+   "ru": "Как не попасться:\n1) на 3.Фh5 — играй 3…Фe7 или 3…g6\n2) на 5.h3 — бери 5…С:f3, а не 5…Сh5\n3) на 3…Кd4 — бери 4.К:d4, а не 4.К:e5",
+   "en": "How to avoid each one:\n\n1. Scholar's Mate — answer Qh5 with g6, never Nf6.\n2. Legal's Mate — after 5.h3 take the knight with Bxf3. Retreating\n   to h5 is what loses the game.\n3. Blackburne Gambit — after 3...Nd4 do not grab the e5 pawn.\n   Play Nxd4 and you are simply better."
+  },
+  "video": {
+   "ru": "https://www.tiktok.com/@chesslessons100/video/7722943769137401106",
+   "en": null
+  }
+ },
+ {
+  "id": "chesstraps-trap3",
+  "project": "chesstraps",
+  "lesson": 1,
+  "scene": "trap3",
+  "title": {
+   "ru": "Три ловушки в дебюте",
+   "en": "3 opening traps that end in mate"
+  },
+  "step": {
+   "ru": null,
+   "en": null
+  },
+  "cover": {
+   "ru": "ЛОВУШКА 3 ИЗ 3",
+   "en": "TRAP 3 OF 3"
+  },
+  "hook": {
+   "ru": "ГАМБИТ БЛЭКБЕРНА",
+   "en": "BLACKBURNE GAMBIT"
+  },
+  "verdict": {
+   "ru": "МАТ КОНЁМ НА f3",
+   "en": "KNIGHT MATE ON f3"
+  },
+  "flip": true,
+  "winner": "b",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "3. Сc4"
+   },
+   {
+    "from": "c6",
+    "to": "d4",
+    "cap": null,
+    "t": "3… Кd4!?"
+   },
+   {
+    "from": "f3",
+    "to": "e5",
+    "cap": "e7",
+    "t": "4. К:e5??"
+   },
+   {
+    "from": "d8",
+    "to": "g5",
+    "cap": null,
+    "t": "4… Фg5!"
+   },
+   {
+    "from": "e5",
+    "to": "f7",
+    "cap": "f7",
+    "t": "5. К:f7"
+   },
+   {
+    "from": "g5",
+    "to": "g2",
+    "cap": "g2",
+    "t": "5… Ф:g2"
+   },
+   {
+    "from": "h1",
+    "to": "f1",
+    "cap": null,
+    "t": "6. Лf1"
+   },
+   {
+    "from": "g2",
+    "to": "e4",
+    "cap": "e2",
+    "t": "6… Ф:e4+"
+   },
+   {
+    "from": "c4",
+    "to": "e2",
+    "cap": null,
+    "t": "7. Сe2"
+   },
+   {
+    "from": "d4",
+    "to": "f3",
+    "cap": null,
+    "t": "7… Кf3#"
+   }
+  ],
+  "explain": {
+   "ru": "Как не попасться:\n1) на 3.Фh5 — играй 3…Фe7 или 3…g6\n2) на 5.h3 — бери 5…С:f3, а не 5…Сh5\n3) на 3…Кd4 — бери 4.К:d4, а не 4.К:e5",
+   "en": "How to avoid each one:\n\n1. Scholar's Mate — answer Qh5 with g6, never Nf6.\n2. Legal's Mate — after 5.h3 take the knight with Bxf3. Retreating\n   to h5 is what loses the game.\n3. Blackburne Gambit — after 3...Nd4 do not grab the e5 pawn.\n   Play Nxd4 and you are simply better."
+  },
+  "video": {
+   "ru": "https://www.tiktok.com/@chesslessons100/video/7722943769137401106",
+   "en": null
+  }
+ },
+ {
+  "id": "punish-scholars-mate-trap1",
+  "project": "punish-scholars-mate",
+  "lesson": 2,
+  "scene": "trap1",
+  "title": {
+   "ru": "Как наказать детский мат",
+   "en": "How to punish Scholar's Mate"
+  },
+  "step": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "hook": {
+   "ru": "ЧЕГО ОН ХОЧЕТ",
+   "en": "WHAT HE WANTS"
+  },
+  "verdict": {
+   "ru": "МАТ НА 4-М ХОДУ",
+   "en": "MATE IN FOUR"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "mate",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "2. Сc4"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "d1",
+    "to": "h5",
+    "cap": null,
+    "t": "3. Фh5"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "3… Кf6??"
+   },
+   {
+    "from": "h5",
+    "to": "f7",
+    "cap": "f7",
+    "t": "4. Ф:f7#"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) на 3.Фh5 играй 3…g6 — пешка и дорогу закрывает, и ферзя гонит\n2) на 4.Фf3 играй 4…Кf6 — конь перекрывает линию на f7\n3) если 4.Ф:g6 — бей 4…h:g6, иначе будет мат на f7\n\nПодходит и 3…Фe7, но g6 проще запомнить.",
+   "en": "Why g6 and not Nf6:\n\n— g6 blocks the queen's road to f7 and attacks her at the same time\n— Nf6 looks natural but loses on the spot to Qxf7 mate, because the\n  bishop on c4 is defending her\n— if he grabs with Qxg6, take with the h-pawn: a queen for a pawn\n\nAfter g6 the queen has moved three times and you are the one developing."
+  },
+  "video": {
+   "ru": "https://www.tiktok.com/@chesslessons100/video/7722946921698004232",
+   "en": null
+  }
+ },
+ {
+  "id": "punish-scholars-mate-trap2",
+  "project": "punish-scholars-mate",
+  "lesson": 2,
+  "scene": "trap2",
+  "title": {
+   "ru": "Как наказать детский мат",
+   "en": "How to punish Scholar's Mate"
+  },
+  "step": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "hook": {
+   "ru": "ТВОЙ ОТВЕТ: g6",
+   "en": "YOUR ANSWER: g6"
+  },
+  "verdict": {
+   "ru": "МАТ НЕ ПРОХОДИТ",
+   "en": "THE MATE IS GONE"
+  },
+  "flip": true,
+  "winner": "b",
+  "ends": "safe",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "2. Сc4"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "d1",
+    "to": "h5",
+    "cap": null,
+    "t": "3. Фh5"
+   },
+   {
+    "from": "g7",
+    "to": "g6",
+    "cap": null,
+    "t": "3… g6!"
+   },
+   {
+    "from": "h5",
+    "to": "f3",
+    "cap": null,
+    "t": "4. Фf3"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "4… Кf6!"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) на 3.Фh5 играй 3…g6 — пешка и дорогу закрывает, и ферзя гонит\n2) на 4.Фf3 играй 4…Кf6 — конь перекрывает линию на f7\n3) если 4.Ф:g6 — бей 4…h:g6, иначе будет мат на f7\n\nПодходит и 3…Фe7, но g6 проще запомнить.",
+   "en": "Why g6 and not Nf6:\n\n— g6 blocks the queen's road to f7 and attacks her at the same time\n— Nf6 looks natural but loses on the spot to Qxf7 mate, because the\n  bishop on c4 is defending her\n— if he grabs with Qxg6, take with the h-pawn: a queen for a pawn\n\nAfter g6 the queen has moved three times and you are the one developing."
+  },
+  "video": {
+   "ru": "https://www.tiktok.com/@chesslessons100/video/7722946921698004232",
+   "en": null
+  }
+ },
+ {
+  "id": "punish-scholars-mate-trap3",
+  "project": "punish-scholars-mate",
+  "lesson": 2,
+  "scene": "trap3",
+  "title": {
+   "ru": "Как наказать детский мат",
+   "en": "How to punish Scholar's Mate"
+  },
+  "step": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "hook": {
+   "ru": "ЕСЛИ ОН ЖАДНИЧАЕТ",
+   "en": "IF HE GETS GREEDY"
+  },
+  "verdict": {
+   "ru": "ФЕРЗЬ ЗА ПЕШКУ",
+   "en": "A QUEEN FOR A PAWN"
+  },
+  "flip": true,
+  "winner": "b",
+  "ends": "material",
+  "gain": "b",
+  "by": 8,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "2. Сc4"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "d1",
+    "to": "h5",
+    "cap": null,
+    "t": "3. Фh5"
+   },
+   {
+    "from": "g7",
+    "to": "g6",
+    "cap": null,
+    "t": "3… g6!"
+   },
+   {
+    "from": "h5",
+    "to": "g6",
+    "cap": "g7",
+    "t": "4. Ф:g6??"
+   },
+   {
+    "from": "h7",
+    "to": "g6",
+    "cap": "d1",
+    "t": "4… h:g6"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) на 3.Фh5 играй 3…g6 — пешка и дорогу закрывает, и ферзя гонит\n2) на 4.Фf3 играй 4…Кf6 — конь перекрывает линию на f7\n3) если 4.Ф:g6 — бей 4…h:g6, иначе будет мат на f7\n\nПодходит и 3…Фe7, но g6 проще запомнить.",
+   "en": "Why g6 and not Nf6:\n\n— g6 blocks the queen's road to f7 and attacks her at the same time\n— Nf6 looks natural but loses on the spot to Qxf7 mate, because the\n  bishop on c4 is defending her\n— if he grabs with Qxg6, take with the h-pawn: a queen for a pawn\n\nAfter g6 the queen has moved three times and you are the one developing."
+  },
+  "video": {
+   "ru": "https://www.tiktok.com/@chesslessons100/video/7722946921698004232",
+   "en": null
+  }
+ },
+ {
+  "id": "chesstraps2-trap1",
+  "project": "chesstraps2",
+  "lesson": 3,
+  "scene": "trap1",
+  "title": {
+   "ru": "Ещё три ловушки в дебюте",
+   "en": "3 more opening traps that end in mate"
+  },
+  "step": {
+   "ru": null,
+   "en": null
+  },
+  "cover": {
+   "ru": "ЛОВУШКА 1 ИЗ 3",
+   "en": "TRAP 1 OF 3"
+  },
+  "hook": {
+   "ru": "ЗАЩИТА КАРО-КАНН",
+   "en": "THE CARO-KANN"
+  },
+  "verdict": {
+   "ru": "МАТ НА 6-М ХОДУ",
+   "en": "MATE IN SIX"
+  },
+  "flip": false,
+  "winner": "w",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "c7",
+    "to": "c6",
+    "cap": null,
+    "t": "1… c6"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "2. d4"
+   },
+   {
+    "from": "d7",
+    "to": "d5",
+    "cap": null,
+    "t": "2… d5"
+   },
+   {
+    "from": "b1",
+    "to": "c3",
+    "cap": null,
+    "t": "3. Кc3"
+   },
+   {
+    "from": "d5",
+    "to": "e4",
+    "cap": "e2",
+    "t": "3… d:e4"
+   },
+   {
+    "from": "c3",
+    "to": "e4",
+    "cap": "d7",
+    "t": "4. К:e4"
+   },
+   {
+    "from": "b8",
+    "to": "d7",
+    "cap": null,
+    "t": "4… Кd7"
+   },
+   {
+    "from": "d1",
+    "to": "e2",
+    "cap": null,
+    "t": "5. Фe2!"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "5… Кgf6??"
+   },
+   {
+    "from": "e4",
+    "to": "d6",
+    "cap": null,
+    "t": "6. Кd6#"
+   }
+  ],
+  "explain": {
+   "ru": "Проигрывающий ход в каждой:\n1) Каро-Канн — 5…Кgf6?? Пешка e7 связана ферзём с e2 и коня на d6 не берёт\n2) Будапештский — 8.a:b4?? Пешка e2 связана ферзём с e7 и коня на d3 не берёт\n3) Оуэна — 6…Кf6?? После 7.g:h7 открывается шах, и ферзь уходит с темпом\n\nПервые две — одна идея в зеркале.",
+   "en": "The move that saves you in each:\n\n1. Caro-Kann — after 5.Qe2 the knight that goes to f6 must be the one\n   from d7, not the one from g8. 5...Ngf6 walks into 6.Nd6 mate, because\n   the e7 pawn is pinned and cannot take.\n2. Budapest — with the e2 pawn pinned, do not take the bishop on b4.\n3. Owen's Defence — 3...f5 is the mistake. Play e6 and develop normally."
+  },
+  "video": {
+   "ru": "https://www.tiktok.com/@chesslessons100/video/7722948536601545992",
+   "en": null
+  }
+ },
+ {
+  "id": "chesstraps2-trap2",
+  "project": "chesstraps2",
+  "lesson": 3,
+  "scene": "trap2",
+  "title": {
+   "ru": "Ещё три ловушки в дебюте",
+   "en": "3 more opening traps that end in mate"
+  },
+  "step": {
+   "ru": null,
+   "en": null
+  },
+  "cover": {
+   "ru": "ЛОВУШКА 2 ИЗ 3",
+   "en": "TRAP 2 OF 3"
+  },
+  "hook": {
+   "ru": "БУДАПЕШТСКИЙ ГАМБИТ",
+   "en": "BUDAPEST GAMBIT"
+  },
+  "verdict": {
+   "ru": "СПЁРТЫЙ МАТ",
+   "en": "SMOTHERED MATE"
+  },
+  "flip": true,
+  "winner": "b",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "1. d4"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "1… Кf6"
+   },
+   {
+    "from": "c2",
+    "to": "c4",
+    "cap": null,
+    "t": "2. c4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "2… e5"
+   },
+   {
+    "from": "d4",
+    "to": "e5",
+    "cap": "e7",
+    "t": "3. d:e5"
+   },
+   {
+    "from": "f6",
+    "to": "g4",
+    "cap": null,
+    "t": "3… Кg4"
+   },
+   {
+    "from": "c1",
+    "to": "f4",
+    "cap": null,
+    "t": "4. Сf4"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "4… Кc6"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "5. Кf3"
+   },
+   {
+    "from": "f8",
+    "to": "b4",
+    "cap": null,
+    "t": "5… Сb4+"
+   },
+   {
+    "from": "b1",
+    "to": "d2",
+    "cap": null,
+    "t": "6. Кbd2"
+   },
+   {
+    "from": "d8",
+    "to": "e7",
+    "cap": null,
+    "t": "6… Фe7"
+   },
+   {
+    "from": "a2",
+    "to": "a3",
+    "cap": null,
+    "t": "7. a3"
+   },
+   {
+    "from": "g4",
+    "to": "e5",
+    "cap": "d2",
+    "t": "7… Кg:e5!"
+   },
+   {
+    "from": "a3",
+    "to": "b4",
+    "cap": "f8",
+    "t": "8. a:b4??"
+   },
+   {
+    "from": "e5",
+    "to": "d3",
+    "cap": null,
+    "t": "8… Кd3#"
+   }
+  ],
+  "explain": {
+   "ru": "Проигрывающий ход в каждой:\n1) Каро-Канн — 5…Кgf6?? Пешка e7 связана ферзём с e2 и коня на d6 не берёт\n2) Будапештский — 8.a:b4?? Пешка e2 связана ферзём с e7 и коня на d3 не берёт\n3) Оуэна — 6…Кf6?? После 7.g:h7 открывается шах, и ферзь уходит с темпом\n\nПервые две — одна идея в зеркале.",
+   "en": "The move that saves you in each:\n\n1. Caro-Kann — after 5.Qe2 the knight that goes to f6 must be the one\n   from d7, not the one from g8. 5...Ngf6 walks into 6.Nd6 mate, because\n   the e7 pawn is pinned and cannot take.\n2. Budapest — with the e2 pawn pinned, do not take the bishop on b4.\n3. Owen's Defence — 3...f5 is the mistake. Play e6 and develop normally."
+  },
+  "video": {
+   "ru": "https://www.tiktok.com/@chesslessons100/video/7722948536601545992",
+   "en": null
+  }
+ },
+ {
+  "id": "chesstraps2-trap3",
+  "project": "chesstraps2",
+  "lesson": 3,
+  "scene": "trap3",
+  "title": {
+   "ru": "Ещё три ловушки в дебюте",
+   "en": "3 more opening traps that end in mate"
+  },
+  "step": {
+   "ru": null,
+   "en": null
+  },
+  "cover": {
+   "ru": "ЛОВУШКА 3 ИЗ 3",
+   "en": "TRAP 3 OF 3"
+  },
+  "hook": {
+   "ru": "ЗАЩИТА ОУЭНА",
+   "en": "OWEN'S DEFENCE"
+  },
+  "verdict": {
+   "ru": "ЖЕРТВА ФЕРЗЯ",
+   "en": "A QUEEN SACRIFICE"
+  },
+  "flip": false,
+  "winner": "w",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "b7",
+    "to": "b6",
+    "cap": null,
+    "t": "1… b6"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "2. d4"
+   },
+   {
+    "from": "c8",
+    "to": "b7",
+    "cap": null,
+    "t": "2… Сb7"
+   },
+   {
+    "from": "f1",
+    "to": "d3",
+    "cap": null,
+    "t": "3. Сd3"
+   },
+   {
+    "from": "f7",
+    "to": "f5",
+    "cap": null,
+    "t": "3… f5?"
+   },
+   {
+    "from": "e4",
+    "to": "f5",
+    "cap": "f7",
+    "t": "4. e:f5"
+   },
+   {
+    "from": "b7",
+    "to": "g2",
+    "cap": "g2",
+    "t": "4… С:g2"
+   },
+   {
+    "from": "d1",
+    "to": "h5",
+    "cap": null,
+    "t": "5. Фh5+"
+   },
+   {
+    "from": "g7",
+    "to": "g6",
+    "cap": null,
+    "t": "5… g6"
+   },
+   {
+    "from": "f5",
+    "to": "g6",
+    "cap": "g7",
+    "t": "6. f:g6"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "6… Кf6??"
+   },
+   {
+    "from": "g6",
+    "to": "h7",
+    "cap": "h7",
+    "t": "7. g:h7+"
+   },
+   {
+    "from": "f6",
+    "to": "h5",
+    "cap": "d1",
+    "t": "7… К:h5"
+   },
+   {
+    "from": "d3",
+    "to": "g6",
+    "cap": null,
+    "t": "8. Сg6#"
+   }
+  ],
+  "explain": {
+   "ru": "Проигрывающий ход в каждой:\n1) Каро-Канн — 5…Кgf6?? Пешка e7 связана ферзём с e2 и коня на d6 не берёт\n2) Будапештский — 8.a:b4?? Пешка e2 связана ферзём с e7 и коня на d3 не берёт\n3) Оуэна — 6…Кf6?? После 7.g:h7 открывается шах, и ферзь уходит с темпом\n\nПервые две — одна идея в зеркале.",
+   "en": "The move that saves you in each:\n\n1. Caro-Kann — after 5.Qe2 the knight that goes to f6 must be the one\n   from d7, not the one from g8. 5...Ngf6 walks into 6.Nd6 mate, because\n   the e7 pawn is pinned and cannot take.\n2. Budapest — with the e2 pawn pinned, do not take the bishop on b4.\n3. Owen's Defence — 3...f5 is the mistake. Play e6 and develop normally."
+  },
+  "video": {
+   "ru": "https://www.tiktok.com/@chesslessons100/video/7722948536601545992",
+   "en": null
+  }
+ },
+ {
+  "id": "punish-fried-liver-trap1",
+  "project": "punish-fried-liver",
+  "lesson": 4,
+  "scene": "trap1",
+  "title": {
+   "ru": "Как наказать жареную печёнку",
+   "en": "How to punish the Fried Liver Attack"
+  },
+  "step": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "hook": {
+   "ru": "ЧЕГО ОН ХОЧЕТ",
+   "en": "WHAT HE WANTS"
+  },
+  "verdict": {
+   "ru": "КОРОЛЬ ВЫТАЩЕН",
+   "en": "THE KING IS OUT"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "check",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "3. Сc4"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "3… Кf6"
+   },
+   {
+    "from": "f3",
+    "to": "g5",
+    "cap": null,
+    "t": "4. Кg5"
+   },
+   {
+    "from": "d7",
+    "to": "d5",
+    "cap": null,
+    "t": "4… d5"
+   },
+   {
+    "from": "e4",
+    "to": "d5",
+    "cap": "d7",
+    "t": "5. e:d5"
+   },
+   {
+    "from": "f6",
+    "to": "d5",
+    "cap": "e2",
+    "t": "5… К:d5??"
+   },
+   {
+    "from": "g5",
+    "to": "f7",
+    "cap": "f7",
+    "t": "6. К:f7!"
+   },
+   {
+    "from": "e8",
+    "to": "f7",
+    "cap": "g1",
+    "t": "6… Кр:f7"
+   },
+   {
+    "from": "d1",
+    "to": "f3",
+    "cap": null,
+    "t": "7. Фf3+"
+   }
+  ],
+  "explain": {
+   "ru": "Почему именно Кa5:\n— конь уходит из-под удара и сразу нападает на слона c4\n— слону приходится ходить, и атака на f7 разваливается\n— пешку d5 ты отыгрываешь после 6.Сb5+ c6 7.d:c6 b:c6\n\n5…К:d5 проигрывает потому, что конь уходит с f6 и перестаёт\nприкрывать линию. После 6.К:f7 Кр:f7 7.Фf3+ король в центре.",
+   "en": "Why Na5 works:\n— the knight steps away and hits the bishop on c4 at the same time\n— the bishop has to move, and the attack on f7 falls apart\n— you win the d5 pawn back after 6.Bb5+ c6 7.dxc6 bxc6\n\n5...Nxd5 loses because the knight leaves f6 and stops covering\nthe file. After 6.Nxf7 Kxf7 7.Qf3+ your king is stuck in the centre."
+  },
+  "video": {
+   "ru": "https://www.tiktok.com/@chesslessons100/video/7723033631303781640",
+   "en": null
+  }
+ },
+ {
+  "id": "punish-fried-liver-trap2",
+  "project": "punish-fried-liver",
+  "lesson": 4,
+  "scene": "trap2",
+  "title": {
+   "ru": "Как наказать жареную печёнку",
+   "en": "How to punish the Fried Liver Attack"
+  },
+  "step": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "hook": {
+   "ru": "ТВОЙ ОТВЕТ: Кa5",
+   "en": "YOUR ANSWER: Na5"
+  },
+  "verdict": {
+   "ru": "СЛОН СНОВА ПОД БОЕМ",
+   "en": "THE BISHOP IS HIT AGAIN"
+  },
+  "flip": true,
+  "winner": "b",
+  "ends": "attacks",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "3. Сc4"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "3… Кf6"
+   },
+   {
+    "from": "f3",
+    "to": "g5",
+    "cap": null,
+    "t": "4. Кg5"
+   },
+   {
+    "from": "d7",
+    "to": "d5",
+    "cap": null,
+    "t": "4… d5"
+   },
+   {
+    "from": "e4",
+    "to": "d5",
+    "cap": "d7",
+    "t": "5. e:d5"
+   },
+   {
+    "from": "c6",
+    "to": "a5",
+    "cap": null,
+    "t": "5… Кa5!"
+   },
+   {
+    "from": "c4",
+    "to": "b5",
+    "cap": null,
+    "t": "6. Сb5+"
+   },
+   {
+    "from": "c7",
+    "to": "c6",
+    "cap": null,
+    "t": "6… c6"
+   },
+   {
+    "from": "d5",
+    "to": "c6",
+    "cap": "c7",
+    "t": "7. d:c6"
+   },
+   {
+    "from": "b7",
+    "to": "c6",
+    "cap": "e2",
+    "t": "7… b:c6"
+   }
+  ],
+  "explain": {
+   "ru": "Почему именно Кa5:\n— конь уходит из-под удара и сразу нападает на слона c4\n— слону приходится ходить, и атака на f7 разваливается\n— пешку d5 ты отыгрываешь после 6.Сb5+ c6 7.d:c6 b:c6\n\n5…К:d5 проигрывает потому, что конь уходит с f6 и перестаёт\nприкрывать линию. После 6.К:f7 Кр:f7 7.Фf3+ король в центре.",
+   "en": "Why Na5 works:\n— the knight steps away and hits the bishop on c4 at the same time\n— the bishop has to move, and the attack on f7 falls apart\n— you win the d5 pawn back after 6.Bb5+ c6 7.dxc6 bxc6\n\n5...Nxd5 loses because the knight leaves f6 and stops covering\nthe file. After 6.Nxf7 Kxf7 7.Qf3+ your king is stuck in the centre."
+  },
+  "video": {
+   "ru": "https://www.tiktok.com/@chesslessons100/video/7723033631303781640",
+   "en": null
+  }
+ },
+ {
+  "id": "punish-fried-liver-trap3",
+  "project": "punish-fried-liver",
+  "lesson": 4,
+  "scene": "trap3",
+  "title": {
+   "ru": "Как наказать жареную печёнку",
+   "en": "How to punish the Fried Liver Attack"
+  },
+  "step": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "hook": {
+   "ru": "А ЕСЛИ ВСЁ РАВНО?",
+   "en": "IF HE TAKES ANYWAY"
+  },
+  "verdict": {
+   "ru": "КОНЬ ЗА ПЕШКУ",
+   "en": "A KNIGHT FOR A PAWN"
+  },
+  "flip": true,
+  "winner": "b",
+  "ends": "material",
+  "gain": "b",
+  "by": 1,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "3. Сc4"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "3… Кf6"
+   },
+   {
+    "from": "f3",
+    "to": "g5",
+    "cap": null,
+    "t": "4. Кg5"
+   },
+   {
+    "from": "d7",
+    "to": "d5",
+    "cap": null,
+    "t": "4… d5"
+   },
+   {
+    "from": "e4",
+    "to": "d5",
+    "cap": "d7",
+    "t": "5. e:d5"
+   },
+   {
+    "from": "c6",
+    "to": "a5",
+    "cap": null,
+    "t": "5… Кa5!"
+   },
+   {
+    "from": "g5",
+    "to": "f7",
+    "cap": "f7",
+    "t": "6. К:f7??"
+   },
+   {
+    "from": "e8",
+    "to": "f7",
+    "cap": "g1",
+    "t": "6… Кр:f7"
+   }
+  ],
+  "explain": {
+   "ru": "Почему именно Кa5:\n— конь уходит из-под удара и сразу нападает на слона c4\n— слону приходится ходить, и атака на f7 разваливается\n— пешку d5 ты отыгрываешь после 6.Сb5+ c6 7.d:c6 b:c6\n\n5…К:d5 проигрывает потому, что конь уходит с f6 и перестаёт\nприкрывать линию. После 6.К:f7 Кр:f7 7.Фf3+ король в центре.",
+   "en": "Why Na5 works:\n— the knight steps away and hits the bishop on c4 at the same time\n— the bishop has to move, and the attack on f7 falls apart\n— you win the d5 pawn back after 6.Bb5+ c6 7.dxc6 bxc6\n\n5...Nxd5 loses because the knight leaves f6 and stops covering\nthe file. After 6.Nxf7 Kxf7 7.Qf3+ your king is stuck in the centre."
+  },
+  "video": {
+   "ru": "https://www.tiktok.com/@chesslessons100/video/7723033631303781640",
+   "en": null
+  }
+ },
+ {
+  "id": "danish-gambit-trap1",
+  "project": "danish-gambit",
+  "lesson": 5,
+  "scene": "trap1",
+  "title": {
+   "ru": "Датский гамбит",
+   "en": "The Danish Gambit"
+  },
+  "step": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "hook": {
+   "ru": "ЧТО ТЫ ОТДАЁШЬ",
+   "en": "WHAT YOU GIVE UP"
+  },
+  "verdict": {
+   "ru": "ДВЕ ПЕШКИ ЗА ДВА СЛОНА",
+   "en": "TWO PAWNS, TWO BISHOPS"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "attacks",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "2. d4"
+   },
+   {
+    "from": "e5",
+    "to": "d4",
+    "cap": "d2",
+    "t": "2… e:d4"
+   },
+   {
+    "from": "c2",
+    "to": "c3",
+    "cap": null,
+    "t": "3. c3"
+   },
+   {
+    "from": "d4",
+    "to": "c3",
+    "cap": "c2",
+    "t": "3… d:c3"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "4. Сc4"
+   },
+   {
+    "from": "c3",
+    "to": "b2",
+    "cap": "b2",
+    "t": "4… c:b2"
+   },
+   {
+    "from": "c1",
+    "to": "b2",
+    "cap": "e7",
+    "t": "5. С:b2"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 2.d4 e:d4 3.c3 — отдаёшь две пешки, зато слоны на c4 и b2 смотрят\n   прямо на f7 и g7\n2) 5…Фg5?? идёт за третьей пешкой и попадает под вилку:\n   6.Кf3! Ф:g2 7.Лg1 Фh3 8.С:f7+! Кр:f7 9.Кg5+ и 10.К:h3\n3) за чёрных — 3…d5! Возвращаешь пешку, забираешь центр,\n   и атаки не возникает вовсе\n\nВторую пешку брать тоже можно, но тогда защиту надо знать наизусть.",
+   "en": "The short version:\n\n1. 2.d4 exd4 3.c3 — you give up two pawns, and the bishops on c4 and\n   b2 stare straight at f7 and g7.\n2. 5...Qg5?? goes hunting for a third pawn and walks into a fork:\n   6.Nf3! Qxg2 7.Rg1 Qh3 8.Bxf7+! Kxf7 9.Ng5+ and 10.Nxh3.\n3. As Black, play 3...d5! Give the pawn back, take the centre, and the\n   attack never happens.\n\nTaking the second pawn is playable too — but only if you know the\ndefence by heart."
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "danish-gambit-trap2",
+  "project": "danish-gambit",
+  "lesson": 5,
+  "scene": "trap2",
+  "title": {
+   "ru": "Датский гамбит",
+   "en": "The Danish Gambit"
+  },
+  "step": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "hook": {
+   "ru": "ЕСЛИ ОН ЖАДНИЧАЕТ",
+   "en": "IF HE GETS GREEDY"
+  },
+  "verdict": {
+   "ru": "ВИЛКА ЗАБИРАЕТ ФЕРЗЯ",
+   "en": "A FORK WINS THE QUEEN"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "material",
+  "gain": "w",
+  "by": 4,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "2. d4"
+   },
+   {
+    "from": "e5",
+    "to": "d4",
+    "cap": "d2",
+    "t": "2… e:d4"
+   },
+   {
+    "from": "c2",
+    "to": "c3",
+    "cap": null,
+    "t": "3. c3"
+   },
+   {
+    "from": "d4",
+    "to": "c3",
+    "cap": "c2",
+    "t": "3… d:c3"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "4. Сc4"
+   },
+   {
+    "from": "c3",
+    "to": "b2",
+    "cap": "b2",
+    "t": "4… c:b2"
+   },
+   {
+    "from": "c1",
+    "to": "b2",
+    "cap": "e7",
+    "t": "5. С:b2"
+   },
+   {
+    "from": "d8",
+    "to": "g5",
+    "cap": null,
+    "t": "5… Фg5??"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "6. Кf3!"
+   },
+   {
+    "from": "g5",
+    "to": "g2",
+    "cap": "g2",
+    "t": "6… Ф:g2"
+   },
+   {
+    "from": "h1",
+    "to": "g1",
+    "cap": null,
+    "t": "7. Лg1"
+   },
+   {
+    "from": "g2",
+    "to": "h3",
+    "cap": null,
+    "t": "7… Фh3"
+   },
+   {
+    "from": "c4",
+    "to": "f7",
+    "cap": "f7",
+    "t": "8. С:f7+"
+   },
+   {
+    "from": "e8",
+    "to": "f7",
+    "cap": "f1",
+    "t": "8… Кр:f7"
+   },
+   {
+    "from": "f3",
+    "to": "g5",
+    "cap": null,
+    "t": "9. Кg5+"
+   },
+   {
+    "from": "f7",
+    "to": "e8",
+    "cap": null,
+    "t": "9… Крe8"
+   },
+   {
+    "from": "g5",
+    "to": "h3",
+    "cap": "d8",
+    "t": "10. К:h3"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 2.d4 e:d4 3.c3 — отдаёшь две пешки, зато слоны на c4 и b2 смотрят\n   прямо на f7 и g7\n2) 5…Фg5?? идёт за третьей пешкой и попадает под вилку:\n   6.Кf3! Ф:g2 7.Лg1 Фh3 8.С:f7+! Кр:f7 9.Кg5+ и 10.К:h3\n3) за чёрных — 3…d5! Возвращаешь пешку, забираешь центр,\n   и атаки не возникает вовсе\n\nВторую пешку брать тоже можно, но тогда защиту надо знать наизусть.",
+   "en": "The short version:\n\n1. 2.d4 exd4 3.c3 — you give up two pawns, and the bishops on c4 and\n   b2 stare straight at f7 and g7.\n2. 5...Qg5?? goes hunting for a third pawn and walks into a fork:\n   6.Nf3! Qxg2 7.Rg1 Qh3 8.Bxf7+! Kxf7 9.Ng5+ and 10.Nxh3.\n3. As Black, play 3...d5! Give the pawn back, take the centre, and the\n   attack never happens.\n\nTaking the second pawn is playable too — but only if you know the\ndefence by heart."
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "danish-gambit-trap3",
+  "project": "danish-gambit",
+  "lesson": 5,
+  "scene": "trap3",
+  "title": {
+   "ru": "Датский гамбит",
+   "en": "The Danish Gambit"
+  },
+  "step": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "hook": {
+   "ru": "ЕДИНСТВЕННЫЙ ОТВЕТ",
+   "en": "THE ONE ANSWER"
+  },
+  "verdict": {
+   "ru": "АТАКИ БОЛЬШЕ НЕТ",
+   "en": "THE ATTACK IS GONE"
+  },
+  "flip": true,
+  "winner": "b",
+  "ends": "attacks",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "2. d4"
+   },
+   {
+    "from": "e5",
+    "to": "d4",
+    "cap": "d2",
+    "t": "2… e:d4"
+   },
+   {
+    "from": "c2",
+    "to": "c3",
+    "cap": null,
+    "t": "3. c3"
+   },
+   {
+    "from": "d7",
+    "to": "d5",
+    "cap": null,
+    "t": "3… d5!"
+   },
+   {
+    "from": "e4",
+    "to": "d5",
+    "cap": "d7",
+    "t": "4. e:d5"
+   },
+   {
+    "from": "d8",
+    "to": "d5",
+    "cap": "e2",
+    "t": "4… Ф:d5"
+   },
+   {
+    "from": "c3",
+    "to": "d4",
+    "cap": "e7",
+    "t": "5. c:d4"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "5… Кc6"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "6. Кf3"
+   },
+   {
+    "from": "c8",
+    "to": "g4",
+    "cap": null,
+    "t": "6… Сg4"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 2.d4 e:d4 3.c3 — отдаёшь две пешки, зато слоны на c4 и b2 смотрят\n   прямо на f7 и g7\n2) 5…Фg5?? идёт за третьей пешкой и попадает под вилку:\n   6.Кf3! Ф:g2 7.Лg1 Фh3 8.С:f7+! Кр:f7 9.Кg5+ и 10.К:h3\n3) за чёрных — 3…d5! Возвращаешь пешку, забираешь центр,\n   и атаки не возникает вовсе\n\nВторую пешку брать тоже можно, но тогда защиту надо знать наизусть.",
+   "en": "The short version:\n\n1. 2.d4 exd4 3.c3 — you give up two pawns, and the bishops on c4 and\n   b2 stare straight at f7 and g7.\n2. 5...Qg5?? goes hunting for a third pawn and walks into a fork:\n   6.Nf3! Qxg2 7.Rg1 Qh3 8.Bxf7+! Kxf7 9.Ng5+ and 10.Nxh3.\n3. As Black, play 3...d5! Give the pawn back, take the centre, and the\n   attack never happens.\n\nTaking the second pawn is playable too — but only if you know the\ndefence by heart."
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "punish-bg4-pin-trap1",
+  "project": "punish-bg4-pin",
+  "lesson": 6,
+  "scene": "trap1",
+  "title": {
+   "ru": "Как наказать связку Сg4",
+   "en": "How to punish the Bg4 pin"
+  },
+  "step": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "hook": {
+   "ru": "ЧЕГО ОН ХОЧЕТ",
+   "en": "WHAT HE WANTS"
+  },
+  "verdict": {
+   "ru": "ФЕРЗЬ ПОТЕРЯН",
+   "en": "THE QUEEN IS GONE"
+  },
+  "flip": true,
+  "winner": "b",
+  "ends": "material",
+  "gain": "b",
+  "by": 5,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "d7",
+    "to": "d6",
+    "cap": null,
+    "t": "2… d6"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "3. d4"
+   },
+   {
+    "from": "c8",
+    "to": "g4",
+    "cap": null,
+    "t": "3… Сg4?!"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "4. Сc4"
+   },
+   {
+    "from": "e5",
+    "to": "d4",
+    "cap": "d2",
+    "t": "4… e:d4"
+   },
+   {
+    "from": "f3",
+    "to": "d4",
+    "cap": "e7",
+    "t": "5. К:d4??"
+   },
+   {
+    "from": "g4",
+    "to": "d1",
+    "cap": "d1",
+    "t": "5… С:d1"
+   },
+   {
+    "from": "e1",
+    "to": "d1",
+    "cap": "c8",
+    "t": "6. Кр:d1"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 3.d4 Сg4?! — конь на f3 связан, брать им на d4 нельзя:\n   5.К:d4?? С:d1, и ферзя нет\n2) 4.d:e5! — вместо того чтобы спасать коня, бьёшь в центре.\n   После 4…С:f3 5.Ф:f3 d:e5 6.Сc4 Кf6 7.Фb3! ферзь бьёт сразу\n   по b7 и по f7 — защитить оба нельзя\n3) 4…d:e5?? — 5.Ф:d8+ Кр:d8 6.К:e5: ферзей нет, рокировки нет,\n   пешка выиграна, и конь попутно бьёт слона на g4\n\nЭто метод Морфи из партии в Оперном театре, 1858 год.",
+   "en": "The short version:\n\n1. 3.d4 Bg4?! — the knight on f3 is pinned, so you cannot take on d4\n   with it: 5.Nxd4?? Bxd1 and the queen is gone.\n2. 4.dxe5! — instead of saving the knight, hit the centre. After\n   4...Bxf3 5.Qxf3 dxe5 6.Bc4 Nf6 7.Qb3! the queen hits b7 and f7 at\n   the same time, and he cannot cover both.\n3. 4...dxe5?? — 5.Qxd8+ Kxd8 6.Nxe5: queens off, no castling, a pawn\n   won, and the knight hits the bishop on g4 on the way.\n\nThis is Morphy's method from the Opera Game, 1858."
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "punish-bg4-pin-trap2",
+  "project": "punish-bg4-pin",
+  "lesson": 6,
+  "scene": "trap2",
+  "title": {
+   "ru": "Как наказать связку Сg4",
+   "en": "How to punish the Bg4 pin"
+  },
+  "step": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "hook": {
+   "ru": "ТВОЙ ОТВЕТ: d:e5",
+   "en": "YOUR ANSWER: dxe5"
+  },
+  "verdict": {
+   "ru": "ДВОЙНОЙ УДАР ФЕРЗЁМ",
+   "en": "THE QUEEN HITS TWICE"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "attacks",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "d7",
+    "to": "d6",
+    "cap": null,
+    "t": "2… d6"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "3. d4"
+   },
+   {
+    "from": "c8",
+    "to": "g4",
+    "cap": null,
+    "t": "3… Сg4?!"
+   },
+   {
+    "from": "d4",
+    "to": "e5",
+    "cap": "e7",
+    "t": "4. d:e5!"
+   },
+   {
+    "from": "g4",
+    "to": "f3",
+    "cap": "g1",
+    "t": "4… С:f3"
+   },
+   {
+    "from": "d1",
+    "to": "f3",
+    "cap": "c8",
+    "t": "5. Ф:f3"
+   },
+   {
+    "from": "d6",
+    "to": "e5",
+    "cap": "d2",
+    "t": "5… d:e5"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "6. Сc4"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "6… Кf6"
+   },
+   {
+    "from": "f3",
+    "to": "b3",
+    "cap": null,
+    "t": "7. Фb3!"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 3.d4 Сg4?! — конь на f3 связан, брать им на d4 нельзя:\n   5.К:d4?? С:d1, и ферзя нет\n2) 4.d:e5! — вместо того чтобы спасать коня, бьёшь в центре.\n   После 4…С:f3 5.Ф:f3 d:e5 6.Сc4 Кf6 7.Фb3! ферзь бьёт сразу\n   по b7 и по f7 — защитить оба нельзя\n3) 4…d:e5?? — 5.Ф:d8+ Кр:d8 6.К:e5: ферзей нет, рокировки нет,\n   пешка выиграна, и конь попутно бьёт слона на g4\n\nЭто метод Морфи из партии в Оперном театре, 1858 год.",
+   "en": "The short version:\n\n1. 3.d4 Bg4?! — the knight on f3 is pinned, so you cannot take on d4\n   with it: 5.Nxd4?? Bxd1 and the queen is gone.\n2. 4.dxe5! — instead of saving the knight, hit the centre. After\n   4...Bxf3 5.Qxf3 dxe5 6.Bc4 Nf6 7.Qb3! the queen hits b7 and f7 at\n   the same time, and he cannot cover both.\n3. 4...dxe5?? — 5.Qxd8+ Kxd8 6.Nxe5: queens off, no castling, a pawn\n   won, and the knight hits the bishop on g4 on the way.\n\nThis is Morphy's method from the Opera Game, 1858."
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "punish-bg4-pin-trap3",
+  "project": "punish-bg4-pin",
+  "lesson": 6,
+  "scene": "trap3",
+  "title": {
+   "ru": "Как наказать связку Сg4",
+   "en": "How to punish the Bg4 pin"
+  },
+  "step": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "hook": {
+   "ru": "ЕСЛИ ОН ВОЗЬМЁТ",
+   "en": "IF HE TAKES BACK"
+  },
+  "verdict": {
+   "ru": "КОНЬ БЬЁТ СЛОНА",
+   "en": "THE KNIGHT HITS THE BISHOP"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "attacks",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "d7",
+    "to": "d6",
+    "cap": null,
+    "t": "2… d6"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "3. d4"
+   },
+   {
+    "from": "c8",
+    "to": "g4",
+    "cap": null,
+    "t": "3… Сg4?!"
+   },
+   {
+    "from": "d4",
+    "to": "e5",
+    "cap": "e7",
+    "t": "4. d:e5!"
+   },
+   {
+    "from": "d6",
+    "to": "e5",
+    "cap": "d2",
+    "t": "4… d:e5??"
+   },
+   {
+    "from": "d1",
+    "to": "d8",
+    "cap": "d8",
+    "t": "5. Ф:d8+"
+   },
+   {
+    "from": "e8",
+    "to": "d8",
+    "cap": "d1",
+    "t": "5… Кр:d8"
+   },
+   {
+    "from": "f3",
+    "to": "e5",
+    "cap": "d7",
+    "t": "6. К:e5"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 3.d4 Сg4?! — конь на f3 связан, брать им на d4 нельзя:\n   5.К:d4?? С:d1, и ферзя нет\n2) 4.d:e5! — вместо того чтобы спасать коня, бьёшь в центре.\n   После 4…С:f3 5.Ф:f3 d:e5 6.Сc4 Кf6 7.Фb3! ферзь бьёт сразу\n   по b7 и по f7 — защитить оба нельзя\n3) 4…d:e5?? — 5.Ф:d8+ Кр:d8 6.К:e5: ферзей нет, рокировки нет,\n   пешка выиграна, и конь попутно бьёт слона на g4\n\nЭто метод Морфи из партии в Оперном театре, 1858 год.",
+   "en": "The short version:\n\n1. 3.d4 Bg4?! — the knight on f3 is pinned, so you cannot take on d4\n   with it: 5.Nxd4?? Bxd1 and the queen is gone.\n2. 4.dxe5! — instead of saving the knight, hit the centre. After\n   4...Bxf3 5.Qxf3 dxe5 6.Bc4 Nf6 7.Qb3! the queen hits b7 and f7 at\n   the same time, and he cannot cover both.\n3. 4...dxe5?? — 5.Qxd8+ Kxd8 6.Nxe5: queens off, no castling, a pawn\n   won, and the knight hits the bishop on g4 on the way.\n\nThis is Morphy's method from the Opera Game, 1858."
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "italian-game-trap1",
+  "project": "italian-game",
+  "lesson": 7,
+  "scene": "trap1",
+  "title": {
+   "ru": "Итальянская партия",
+   "en": "The Italian Game"
+  },
+  "step": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "hook": {
+   "ru": "ЧТО ТЫ СТРОИШЬ",
+   "en": "WHAT YOU BUILD"
+  },
+  "verdict": {
+   "ru": "ДВЕ ПЕШКИ В ЦЕНТРЕ",
+   "en": "TWO PAWNS IN THE CENTRE"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "attacks",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "3. Сc4"
+   },
+   {
+    "from": "f8",
+    "to": "c5",
+    "cap": null,
+    "t": "3… Сc5"
+   },
+   {
+    "from": "c2",
+    "to": "c3",
+    "cap": null,
+    "t": "4. c3"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "4… Кf6"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "5. d4"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.e4 e5 2.Кf3 Кc6 3.Сc4 Сc5 — итальянская. Слон сразу смотрит на f7\n2) 4.c3 и 5.d4 — две пешки идут в центр одним махом, и слон на c5\n   оказывается под ударом\n3) Если он отступит 6…Сb6, то 7.d5 гонит коня, и центр твой целиком\n4) За чёрных отступать нельзя: 6…Сb4+! 7.Кc3 К:e4 — пешка отыграна сразу\n\nТри хода, которые надо помнить: Сc4, c3, d4.",
+   "en": "The short version:\n\n1. 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 — the Italian. The bishop looks straight\n   at f7.\n2. 4.c3 and 5.d4 — both pawns march into the centre at once, and his\n   bishop on c5 is hit.\n3. If he retreats 6...Bb6, then 7.d5 chases the knight and the centre\n   is all yours.\n4. As Black, don't retreat: 6...Bb4+! 7.Nc3 Nxe4 and the pawn comes\n   straight back.\n\nThree moves to remember: Bc4, c3, d4."
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "italian-game-trap2",
+  "project": "italian-game",
+  "lesson": 7,
+  "scene": "trap2",
+  "title": {
+   "ru": "Итальянская партия",
+   "en": "The Italian Game"
+  },
+  "step": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "hook": {
+   "ru": "ЕСЛИ ОН ОТСТУПИТ",
+   "en": "IF HE RETREATS"
+  },
+  "verdict": {
+   "ru": "ПЕШКА ГОНИТ КОНЯ",
+   "en": "THE PAWN CHASES THE KNIGHT"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "attacks",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "3. Сc4"
+   },
+   {
+    "from": "f8",
+    "to": "c5",
+    "cap": null,
+    "t": "3… Сc5"
+   },
+   {
+    "from": "c2",
+    "to": "c3",
+    "cap": null,
+    "t": "4. c3"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "4… Кf6"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "5. d4"
+   },
+   {
+    "from": "e5",
+    "to": "d4",
+    "cap": "d2",
+    "t": "5… e:d4"
+   },
+   {
+    "from": "c3",
+    "to": "d4",
+    "cap": "e7",
+    "t": "6. c:d4"
+   },
+   {
+    "from": "c5",
+    "to": "b6",
+    "cap": null,
+    "t": "6… Сb6"
+   },
+   {
+    "from": "d4",
+    "to": "d5",
+    "cap": null,
+    "t": "7. d5"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.e4 e5 2.Кf3 Кc6 3.Сc4 Сc5 — итальянская. Слон сразу смотрит на f7\n2) 4.c3 и 5.d4 — две пешки идут в центр одним махом, и слон на c5\n   оказывается под ударом\n3) Если он отступит 6…Сb6, то 7.d5 гонит коня, и центр твой целиком\n4) За чёрных отступать нельзя: 6…Сb4+! 7.Кc3 К:e4 — пешка отыграна сразу\n\nТри хода, которые надо помнить: Сc4, c3, d4.",
+   "en": "The short version:\n\n1. 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 — the Italian. The bishop looks straight\n   at f7.\n2. 4.c3 and 5.d4 — both pawns march into the centre at once, and his\n   bishop on c5 is hit.\n3. If he retreats 6...Bb6, then 7.d5 chases the knight and the centre\n   is all yours.\n4. As Black, don't retreat: 6...Bb4+! 7.Nc3 Nxe4 and the pawn comes\n   straight back.\n\nThree moves to remember: Bc4, c3, d4."
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "italian-game-trap3",
+  "project": "italian-game",
+  "lesson": 7,
+  "scene": "trap3",
+  "title": {
+   "ru": "Итальянская партия",
+   "en": "The Italian Game"
+  },
+  "step": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "hook": {
+   "ru": "ЕДИНСТВЕННЫЙ ОТВЕТ",
+   "en": "THE ONE ANSWER"
+  },
+  "verdict": {
+   "ru": "ПЕШКА ОТЫГРАНА",
+   "en": "THE PAWN IS BACK"
+  },
+  "flip": true,
+  "winner": "b",
+  "ends": "material",
+  "gain": "b",
+  "by": 1,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "3. Сc4"
+   },
+   {
+    "from": "f8",
+    "to": "c5",
+    "cap": null,
+    "t": "3… Сc5"
+   },
+   {
+    "from": "c2",
+    "to": "c3",
+    "cap": null,
+    "t": "4. c3"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "4… Кf6"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "5. d4"
+   },
+   {
+    "from": "e5",
+    "to": "d4",
+    "cap": "d2",
+    "t": "5… e:d4"
+   },
+   {
+    "from": "c3",
+    "to": "d4",
+    "cap": "e7",
+    "t": "6. c:d4"
+   },
+   {
+    "from": "c5",
+    "to": "b4",
+    "cap": null,
+    "t": "6… Сb4+"
+   },
+   {
+    "from": "b1",
+    "to": "c3",
+    "cap": null,
+    "t": "7. Кc3"
+   },
+   {
+    "from": "f6",
+    "to": "e4",
+    "cap": "e2",
+    "t": "7… К:e4"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.e4 e5 2.Кf3 Кc6 3.Сc4 Сc5 — итальянская. Слон сразу смотрит на f7\n2) 4.c3 и 5.d4 — две пешки идут в центр одним махом, и слон на c5\n   оказывается под ударом\n3) Если он отступит 6…Сb6, то 7.d5 гонит коня, и центр твой целиком\n4) За чёрных отступать нельзя: 6…Сb4+! 7.Кc3 К:e4 — пешка отыграна сразу\n\nТри хода, которые надо помнить: Сc4, c3, d4.",
+   "en": "The short version:\n\n1. 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 — the Italian. The bishop looks straight\n   at f7.\n2. 4.c3 and 5.d4 — both pawns march into the centre at once, and his\n   bishop on c5 is hit.\n3. If he retreats 6...Bb6, then 7.d5 chases the knight and the centre\n   is all yours.\n4. As Black, don't retreat: 6...Bb4+! 7.Nc3 Nxe4 and the pawn comes\n   straight back.\n\nThree moves to remember: Bc4, c3, d4."
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "scandinavian-defence-trap1",
+  "project": "scandinavian-defence",
+  "lesson": 8,
+  "scene": "trap1",
+  "title": {
+   "ru": "Скандинавская защита",
+   "en": "The Scandinavian Defence"
+  },
+  "step": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "hook": {
+   "ru": "ТВОЙ ПЛАН",
+   "en": "YOUR PLAN"
+  },
+  "verdict": {
+   "ru": "СЛОН ВЫШЕЛ ДО ПЕШЕК",
+   "en": "THE BISHOP GOT OUT FIRST"
+  },
+  "flip": true,
+  "winner": "b",
+  "ends": "safe",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "d7",
+    "to": "d5",
+    "cap": null,
+    "t": "1… d5"
+   },
+   {
+    "from": "e4",
+    "to": "d5",
+    "cap": "d7",
+    "t": "2. e:d5"
+   },
+   {
+    "from": "d8",
+    "to": "d5",
+    "cap": "e2",
+    "t": "2… Ф:d5"
+   },
+   {
+    "from": "b1",
+    "to": "c3",
+    "cap": null,
+    "t": "3. Кc3"
+   },
+   {
+    "from": "d5",
+    "to": "a5",
+    "cap": null,
+    "t": "3… Фa5"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "4. d4"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "4… Кf6"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "5. Кf3"
+   },
+   {
+    "from": "c8",
+    "to": "f5",
+    "cap": null,
+    "t": "5… Сf5"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.e4 d5 2.e:d5 Ф:d5 3.Кc3 Фa5 — ферзь уходит сам, пока его не\n   погнали, и слон c8 ещё не заперт\n2) 4.d4 Кf6 5.Кf3 Сf5 — слон выходит ДО e6. В этом вся разница\n   с французской защитой\n3) Если 4.b4?, просто Ф:b4 — пешка ничем не защищена, а после\n   5.Лb1 поле b7 держит слон c8\n4) Не зевай 5.Сd2 и 6.Кd5! — конь уходит с c3 и открывает слона\n   на ферзя. Это самая частая потеря ферзя в этом дебюте",
+   "en": "The short version:\n\n1. 1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5 — the queen steps aside herself,\n   and the c8 bishop is still free.\n2. 4.d4 Nf6 5.Nf3 Bf5 — the bishop gets out BEFORE e6. That is the\n   whole difference from the French.\n3. If 4.b4?, just take it: the pawn is defended by nothing, and\n   after 5.Rb1 the b7 square is held by the c8 bishop.\n4. Watch out for 5.Bd2 and 6.Nd5! — the knight leaves c3 and\n   uncovers the bishop onto your queen. That is how the queen is\n   lost in this opening."
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "scandinavian-defence-trap2",
+  "project": "scandinavian-defence",
+  "lesson": 8,
+  "scene": "trap2",
+  "title": {
+   "ru": "Скандинавская защита",
+   "en": "The Scandinavian Defence"
+  },
+  "step": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "hook": {
+   "ru": "ЕСЛИ ОН ПОГОНИТ ФЕРЗЯ",
+   "en": "IF HE CHASES THE QUEEN"
+  },
+  "verdict": {
+   "ru": "ПЕШКА ПРОСТО ТВОЯ",
+   "en": "A FREE PAWN"
+  },
+  "flip": true,
+  "winner": "b",
+  "ends": "material",
+  "gain": "b",
+  "by": 1,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "d7",
+    "to": "d5",
+    "cap": null,
+    "t": "1… d5"
+   },
+   {
+    "from": "e4",
+    "to": "d5",
+    "cap": "d7",
+    "t": "2. e:d5"
+   },
+   {
+    "from": "d8",
+    "to": "d5",
+    "cap": "e2",
+    "t": "2… Ф:d5"
+   },
+   {
+    "from": "b1",
+    "to": "c3",
+    "cap": null,
+    "t": "3. Кc3"
+   },
+   {
+    "from": "d5",
+    "to": "a5",
+    "cap": null,
+    "t": "3… Фa5"
+   },
+   {
+    "from": "b2",
+    "to": "b4",
+    "cap": null,
+    "t": "4. b4?"
+   },
+   {
+    "from": "a5",
+    "to": "b4",
+    "cap": "b2",
+    "t": "4… Ф:b4"
+   },
+   {
+    "from": "a1",
+    "to": "b1",
+    "cap": null,
+    "t": "5. Лb1"
+   },
+   {
+    "from": "b4",
+    "to": "d6",
+    "cap": null,
+    "t": "5… Фd6"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "6. Кf3"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "6… Кf6"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.e4 d5 2.e:d5 Ф:d5 3.Кc3 Фa5 — ферзь уходит сам, пока его не\n   погнали, и слон c8 ещё не заперт\n2) 4.d4 Кf6 5.Кf3 Сf5 — слон выходит ДО e6. В этом вся разница\n   с французской защитой\n3) Если 4.b4?, просто Ф:b4 — пешка ничем не защищена, а после\n   5.Лb1 поле b7 держит слон c8\n4) Не зевай 5.Сd2 и 6.Кd5! — конь уходит с c3 и открывает слона\n   на ферзя. Это самая частая потеря ферзя в этом дебюте",
+   "en": "The short version:\n\n1. 1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5 — the queen steps aside herself,\n   and the c8 bishop is still free.\n2. 4.d4 Nf6 5.Nf3 Bf5 — the bishop gets out BEFORE e6. That is the\n   whole difference from the French.\n3. If 4.b4?, just take it: the pawn is defended by nothing, and\n   after 5.Rb1 the b7 square is held by the c8 bishop.\n4. Watch out for 5.Bd2 and 6.Nd5! — the knight leaves c3 and\n   uncovers the bishop onto your queen. That is how the queen is\n   lost in this opening."
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "scandinavian-defence-trap3",
+  "project": "scandinavian-defence",
+  "lesson": 8,
+  "scene": "trap3",
+  "title": {
+   "ru": "Скандинавская защита",
+   "en": "The Scandinavian Defence"
+  },
+  "step": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "hook": {
+   "ru": "ОДНА ОШИБКА",
+   "en": "ONE SLIP"
+  },
+  "verdict": {
+   "ru": "ЗА ФЕРЗЯ ТОЛЬКО КОНЬ",
+   "en": "A KNIGHT FOR THE QUEEN"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "material",
+  "gain": "w",
+  "by": 6,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "d7",
+    "to": "d5",
+    "cap": null,
+    "t": "1… d5"
+   },
+   {
+    "from": "e4",
+    "to": "d5",
+    "cap": "d7",
+    "t": "2. e:d5"
+   },
+   {
+    "from": "d8",
+    "to": "d5",
+    "cap": "e2",
+    "t": "2… Ф:d5"
+   },
+   {
+    "from": "b1",
+    "to": "c3",
+    "cap": null,
+    "t": "3. Кc3"
+   },
+   {
+    "from": "d5",
+    "to": "a5",
+    "cap": null,
+    "t": "3… Фa5"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "4. d4"
+   },
+   {
+    "from": "c7",
+    "to": "c6",
+    "cap": null,
+    "t": "4… c6"
+   },
+   {
+    "from": "c1",
+    "to": "d2",
+    "cap": null,
+    "t": "5. Сd2"
+   },
+   {
+    "from": "c8",
+    "to": "f5",
+    "cap": null,
+    "t": "5… Сf5?"
+   },
+   {
+    "from": "c3",
+    "to": "d5",
+    "cap": null,
+    "t": "6. Кd5!"
+   },
+   {
+    "from": "c6",
+    "to": "d5",
+    "cap": "b1",
+    "t": "6… c:d5"
+   },
+   {
+    "from": "d2",
+    "to": "a5",
+    "cap": "d8",
+    "t": "7. С:a5"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.e4 d5 2.e:d5 Ф:d5 3.Кc3 Фa5 — ферзь уходит сам, пока его не\n   погнали, и слон c8 ещё не заперт\n2) 4.d4 Кf6 5.Кf3 Сf5 — слон выходит ДО e6. В этом вся разница\n   с французской защитой\n3) Если 4.b4?, просто Ф:b4 — пешка ничем не защищена, а после\n   5.Лb1 поле b7 держит слон c8\n4) Не зевай 5.Сd2 и 6.Кd5! — конь уходит с c3 и открывает слона\n   на ферзя. Это самая частая потеря ферзя в этом дебюте",
+   "en": "The short version:\n\n1. 1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5 — the queen steps aside herself,\n   and the c8 bishop is still free.\n2. 4.d4 Nf6 5.Nf3 Bf5 — the bishop gets out BEFORE e6. That is the\n   whole difference from the French.\n3. If 4.b4?, just take it: the pawn is defended by nothing, and\n   after 5.Rb1 the b7 square is held by the c8 bishop.\n4. Watch out for 5.Bd2 and 6.Nd5! — the knight leaves c3 and\n   uncovers the bishop onto your queen. That is how the queen is\n   lost in this opening."
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "scotch-trap-trap1",
+  "project": "scotch-trap",
+  "lesson": 9,
+  "scene": "trap1",
+  "title": {
+   "ru": "Куда бежать королём",
+   "en": "Where the king must run"
+  },
+  "step": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "hook": {
+   "ru": "НАЗАД НЕЛЬЗЯ",
+   "en": "BACK IS FATAL"
+  },
+  "verdict": {
+   "ru": "КОРОЛЬ ТАК И НЕ УШЁЛ",
+   "en": "THE KING NEVER GOT AWAY"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "mate",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "3. d4"
+   },
+   {
+    "from": "e5",
+    "to": "d4",
+    "cap": "d2",
+    "t": "3… e:d4"
+   },
+   {
+    "from": "f3",
+    "to": "g5",
+    "cap": null,
+    "t": "4. Кg5"
+   },
+   {
+    "from": "h7",
+    "to": "h6",
+    "cap": null,
+    "t": "4… h6"
+   },
+   {
+    "from": "g5",
+    "to": "f7",
+    "cap": "f7",
+    "t": "5. К:f7"
+   },
+   {
+    "from": "e8",
+    "to": "f7",
+    "cap": "g1",
+    "t": "5… Кр:f7"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "6. Сc4+"
+   },
+   {
+    "from": "f7",
+    "to": "e8",
+    "cap": null,
+    "t": "6… Крe8?"
+   },
+   {
+    "from": "d1",
+    "to": "h5",
+    "cap": null,
+    "t": "7. Фh5+"
+   },
+   {
+    "from": "e8",
+    "to": "e7",
+    "cap": null,
+    "t": "7… Крe7"
+   },
+   {
+    "from": "h5",
+    "to": "f7",
+    "cap": null,
+    "t": "8. Фf7+"
+   },
+   {
+    "from": "e7",
+    "to": "d6",
+    "cap": null,
+    "t": "8… Крd6"
+   },
+   {
+    "from": "c1",
+    "to": "f4",
+    "cap": null,
+    "t": "9. Сf4+"
+   },
+   {
+    "from": "d6",
+    "to": "c5",
+    "cap": null,
+    "t": "9… Крc5"
+   },
+   {
+    "from": "f7",
+    "to": "d5",
+    "cap": null,
+    "t": "10. Фd5+"
+   },
+   {
+    "from": "c5",
+    "to": "b6",
+    "cap": null,
+    "t": "10… Крb6"
+   },
+   {
+    "from": "d5",
+    "to": "b5",
+    "cap": null,
+    "t": "11. Фb5#"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.e4 e5 2.Кf3 Кc6 3.d4 e:d4 4.Кg5 h6 5.К:f7 Кр:f7 6.Сc4+ —\n   коня отдали, и у короля три дороги\n2) Назад, 6…Крe8? — 7.Фh5+ Крe7 8.Фf7+ Крd6 9.Сf4+ Крc5\n   10.Фd5+ Крb6 11.Фb5#. Фигура есть, а мат всё равно\n3) В сторону, 6…Крe7 — 7.c3! d:c3 8.К:c3: король в центре,\n   конь идёт на d5, ферзь выходит, рокировка в любую сторону\n4) Вперёд, 6…Крg6! — мата нет. Уводи короля на h7, ставь\n   пешку g6 и слона g7, потом d6 и развивайся",
+   "en": "Short version:\n1) 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Ng5 h6 5.Nxf7 Kxf7 6.Bc4+ —\n   a knight is gone and the king has three roads\n2) Back, 6...Ke8? — 7.Qh5+ Ke7 8.Qf7+ Kd6 9.Bf4+ Kc5\n   10.Qd5+ Kb6 11.Qb5#. A piece up and mated anyway\n3) Sideways, 6...Ke7 — 7.c3! dxc3 8.Nxc3: the king is stuck,\n   the knight goes to d5, the queen comes out, White castles\n4) Forward, 6...Kg6! — there is no mate. Tuck the king on h7,\n   play g6 and Bg7, then d6 and develop"
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "scotch-trap-trap2",
+  "project": "scotch-trap",
+  "lesson": 9,
+  "scene": "trap2",
+  "title": {
+   "ru": "Куда бежать королём",
+   "en": "Where the king must run"
+  },
+  "step": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "hook": {
+   "ru": "В СТОРОНУ — ТЯЖЕЛО",
+   "en": "SIDEWAYS IS GRIM"
+  },
+  "verdict": {
+   "ru": "ФИГУРА ЕСТЬ, КОРОЛЬ ЗАСТРЯЛ",
+   "en": "A PIECE UP, KING STUCK"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "material",
+  "gain": "b",
+  "by": 3,
+  "arrows": [
+   [
+    "c3",
+    "d5"
+   ],
+   [
+    "d1",
+    "h5"
+   ],
+   [
+    "e1",
+    "g1"
+   ]
+  ],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "3. d4"
+   },
+   {
+    "from": "e5",
+    "to": "d4",
+    "cap": "d2",
+    "t": "3… e:d4"
+   },
+   {
+    "from": "f3",
+    "to": "g5",
+    "cap": null,
+    "t": "4. Кg5"
+   },
+   {
+    "from": "h7",
+    "to": "h6",
+    "cap": null,
+    "t": "4… h6"
+   },
+   {
+    "from": "g5",
+    "to": "f7",
+    "cap": "f7",
+    "t": "5. К:f7"
+   },
+   {
+    "from": "e8",
+    "to": "f7",
+    "cap": "g1",
+    "t": "5… Кр:f7"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "6. Сc4+"
+   },
+   {
+    "from": "f7",
+    "to": "e7",
+    "cap": null,
+    "t": "6… Крe7"
+   },
+   {
+    "from": "c2",
+    "to": "c3",
+    "cap": null,
+    "t": "7. c3"
+   },
+   {
+    "from": "d4",
+    "to": "c3",
+    "cap": "c2",
+    "t": "7… d:c3"
+   },
+   {
+    "from": "b1",
+    "to": "c3",
+    "cap": "e7",
+    "t": "8. К:c3"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.e4 e5 2.Кf3 Кc6 3.d4 e:d4 4.Кg5 h6 5.К:f7 Кр:f7 6.Сc4+ —\n   коня отдали, и у короля три дороги\n2) Назад, 6…Крe8? — 7.Фh5+ Крe7 8.Фf7+ Крd6 9.Сf4+ Крc5\n   10.Фd5+ Крb6 11.Фb5#. Фигура есть, а мат всё равно\n3) В сторону, 6…Крe7 — 7.c3! d:c3 8.К:c3: король в центре,\n   конь идёт на d5, ферзь выходит, рокировка в любую сторону\n4) Вперёд, 6…Крg6! — мата нет. Уводи короля на h7, ставь\n   пешку g6 и слона g7, потом d6 и развивайся",
+   "en": "Short version:\n1) 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Ng5 h6 5.Nxf7 Kxf7 6.Bc4+ —\n   a knight is gone and the king has three roads\n2) Back, 6...Ke8? — 7.Qh5+ Ke7 8.Qf7+ Kd6 9.Bf4+ Kc5\n   10.Qd5+ Kb6 11.Qb5#. A piece up and mated anyway\n3) Sideways, 6...Ke7 — 7.c3! dxc3 8.Nxc3: the king is stuck,\n   the knight goes to d5, the queen comes out, White castles\n4) Forward, 6...Kg6! — there is no mate. Tuck the king on h7,\n   play g6 and Bg7, then d6 and develop"
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "scotch-trap-trap3",
+  "project": "scotch-trap",
+  "lesson": 9,
+  "scene": "trap3",
+  "title": {
+   "ru": "Куда бежать королём",
+   "en": "Where the king must run"
+  },
+  "step": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "hook": {
+   "ru": "КОРОЛЬ ИДЁТ ВПЕРЁД",
+   "en": "THE KING WALKS UP"
+  },
+  "verdict": {
+   "ru": "МАТА НЕТ — КОРОЛЬ ЦЕЛ",
+   "en": "NO MATE — THE KING IS FINE"
+  },
+  "flip": true,
+  "winner": "b",
+  "ends": "safe",
+  "gain": null,
+  "by": null,
+  "arrows": [
+   [
+    "g7",
+    "g6"
+   ],
+   [
+    "f8",
+    "g7"
+   ],
+   [
+    "d7",
+    "d6",
+    "plan"
+   ]
+  ],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "3. d4"
+   },
+   {
+    "from": "e5",
+    "to": "d4",
+    "cap": "d2",
+    "t": "3… e:d4"
+   },
+   {
+    "from": "f3",
+    "to": "g5",
+    "cap": null,
+    "t": "4. Кg5"
+   },
+   {
+    "from": "h7",
+    "to": "h6",
+    "cap": null,
+    "t": "4… h6"
+   },
+   {
+    "from": "g5",
+    "to": "f7",
+    "cap": "f7",
+    "t": "5. К:f7"
+   },
+   {
+    "from": "e8",
+    "to": "f7",
+    "cap": "g1",
+    "t": "5… Кр:f7"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "6. Сc4+"
+   },
+   {
+    "from": "f7",
+    "to": "g6",
+    "cap": null,
+    "t": "6… Крg6!"
+   },
+   {
+    "from": "d1",
+    "to": "f3",
+    "cap": null,
+    "t": "7. Фf3"
+   },
+   {
+    "from": "g6",
+    "to": "h7",
+    "cap": null,
+    "t": "7… Крh7"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.e4 e5 2.Кf3 Кc6 3.d4 e:d4 4.Кg5 h6 5.К:f7 Кр:f7 6.Сc4+ —\n   коня отдали, и у короля три дороги\n2) Назад, 6…Крe8? — 7.Фh5+ Крe7 8.Фf7+ Крd6 9.Сf4+ Крc5\n   10.Фd5+ Крb6 11.Фb5#. Фигура есть, а мат всё равно\n3) В сторону, 6…Крe7 — 7.c3! d:c3 8.К:c3: король в центре,\n   конь идёт на d5, ферзь выходит, рокировка в любую сторону\n4) Вперёд, 6…Крg6! — мата нет. Уводи короля на h7, ставь\n   пешку g6 и слона g7, потом d6 и развивайся",
+   "en": "Short version:\n1) 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Ng5 h6 5.Nxf7 Kxf7 6.Bc4+ —\n   a knight is gone and the king has three roads\n2) Back, 6...Ke8? — 7.Qh5+ Ke7 8.Qf7+ Kd6 9.Bf4+ Kc5\n   10.Qd5+ Kb6 11.Qb5#. A piece up and mated anyway\n3) Sideways, 6...Ke7 — 7.c3! dxc3 8.Nxc3: the king is stuck,\n   the knight goes to d5, the queen comes out, White castles\n4) Forward, 6...Kg6! — there is no mate. Tuck the king on h7,\n   play g6 and Bg7, then d6 and develop"
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "vienna-gambit-trap1",
+  "project": "vienna-gambit",
+  "lesson": 10,
+  "scene": "trap1",
+  "title": {
+   "ru": "Венский гамбит",
+   "en": "The Vienna Gambit"
+  },
+  "step": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "hook": {
+   "ru": "ЧТО ТЫ ОТДАЁШЬ",
+   "en": "WHAT YOU GIVE UP"
+  },
+  "verdict": {
+   "ru": "КОНЬ ДОМА, ЦЕНТР ТВОЙ",
+   "en": "KNIGHT HOME, CENTRE YOURS"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "attacks",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "b1",
+    "to": "c3",
+    "cap": null,
+    "t": "2. Кc3"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "2… Кf6"
+   },
+   {
+    "from": "f2",
+    "to": "f4",
+    "cap": null,
+    "t": "3. f4"
+   },
+   {
+    "from": "e5",
+    "to": "f4",
+    "cap": "f2",
+    "t": "3… e:f4"
+   },
+   {
+    "from": "e4",
+    "to": "e5",
+    "cap": null,
+    "t": "4. e5"
+   },
+   {
+    "from": "f6",
+    "to": "g8",
+    "cap": null,
+    "t": "4… Кg8"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "5. d4"
+   },
+   {
+    "from": "d7",
+    "to": "d6",
+    "cap": null,
+    "t": "5… d6"
+   },
+   {
+    "from": "c1",
+    "to": "f4",
+    "cap": "e7",
+    "t": "6. С:f4"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.e4 e5 2.Кc3 Кf6 3.f4 — это и есть гамбит. Он берёт, а ты\n   идёшь 4.e5: коню некуда, только домой, на g8\n2) Дальше 5.d4 d6 6.С:f4 — пешка вернулась, в центре две твои,\n   линия «f» открыта под ладью\n3) Зачем конь вышел на c3 раньше пешки: он держит e4. Поэтому\n   4…Кe4? 5.К:e4 — фигура просто теряется, и d5 не спасает,\n   конь спокойно уходит назад на c3\n4) Честный ответ за чёрных — 3…d5! После 4.f:e5 К:e4 конь на e4\n   стоит под защитой пешки d5, и у чёрных всё в порядке",
+   "en": "Short version:\n1) 1.e4 e5 2.Nc3 Nf6 3.f4 — that is the gambit. He takes, and you\n   push 4.e5: the knight has nowhere to go but home, to g8\n2) Then 5.d4 d6 6.Bxf4 — the pawn is back, you have two pawns in\n   the centre and an open f-file for the rook\n3) Why the knight comes to c3 before the pawn: it covers e4. So\n   4...Ne4? 5.Nxe4 and the piece is simply lost — d5 does not help,\n   the knight just walks back to c3\n4) The honest answer for Black is 3...d5! After 4.fxe5 Nxe4 the\n   knight on e4 is held by the d5 pawn, and Black is fine"
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "vienna-gambit-trap2",
+  "project": "vienna-gambit",
+  "lesson": 10,
+  "scene": "trap2",
+  "title": {
+   "ru": "Венский гамбит",
+   "en": "The Vienna Gambit"
+  },
+  "step": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "hook": {
+   "ru": "ЕГО КОНЬ ЛЕЗЕТ ВПЕРЁД",
+   "en": "HIS KNIGHT JUMPS UP"
+  },
+  "verdict": {
+   "ru": "ФИГУРА ПРОСТО ПОТЕРЯНА",
+   "en": "A PIECE FOR NOTHING"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "material",
+  "gain": "w",
+  "by": 2,
+  "arrows": [
+   [
+    "c3",
+    "e4"
+   ]
+  ],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "b1",
+    "to": "c3",
+    "cap": null,
+    "t": "2. Кc3"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "2… Кf6"
+   },
+   {
+    "from": "f2",
+    "to": "f4",
+    "cap": null,
+    "t": "3. f4"
+   },
+   {
+    "from": "e5",
+    "to": "f4",
+    "cap": "f2",
+    "t": "3… e:f4"
+   },
+   {
+    "from": "e4",
+    "to": "e5",
+    "cap": null,
+    "t": "4. e5"
+   },
+   {
+    "from": "f6",
+    "to": "e4",
+    "cap": null,
+    "t": "4… Кe4?"
+   },
+   {
+    "from": "c3",
+    "to": "e4",
+    "cap": "g8",
+    "t": "5. К:e4"
+   },
+   {
+    "from": "d7",
+    "to": "d5",
+    "cap": null,
+    "t": "5… d5"
+   },
+   {
+    "from": "e4",
+    "to": "c3",
+    "cap": null,
+    "t": "6. Кc3"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.e4 e5 2.Кc3 Кf6 3.f4 — это и есть гамбит. Он берёт, а ты\n   идёшь 4.e5: коню некуда, только домой, на g8\n2) Дальше 5.d4 d6 6.С:f4 — пешка вернулась, в центре две твои,\n   линия «f» открыта под ладью\n3) Зачем конь вышел на c3 раньше пешки: он держит e4. Поэтому\n   4…Кe4? 5.К:e4 — фигура просто теряется, и d5 не спасает,\n   конь спокойно уходит назад на c3\n4) Честный ответ за чёрных — 3…d5! После 4.f:e5 К:e4 конь на e4\n   стоит под защитой пешки d5, и у чёрных всё в порядке",
+   "en": "Short version:\n1) 1.e4 e5 2.Nc3 Nf6 3.f4 — that is the gambit. He takes, and you\n   push 4.e5: the knight has nowhere to go but home, to g8\n2) Then 5.d4 d6 6.Bxf4 — the pawn is back, you have two pawns in\n   the centre and an open f-file for the rook\n3) Why the knight comes to c3 before the pawn: it covers e4. So\n   4...Ne4? 5.Nxe4 and the piece is simply lost — d5 does not help,\n   the knight just walks back to c3\n4) The honest answer for Black is 3...d5! After 4.fxe5 Nxe4 the\n   knight on e4 is held by the d5 pawn, and Black is fine"
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "vienna-gambit-trap3",
+  "project": "vienna-gambit",
+  "lesson": 10,
+  "scene": "trap3",
+  "title": {
+   "ru": "Венский гамбит",
+   "en": "The Vienna Gambit"
+  },
+  "step": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "hook": {
+   "ru": "ЕДИНСТВЕННЫЙ ОТВЕТ",
+   "en": "THE ONLY ANSWER"
+  },
+  "verdict": {
+   "ru": "ПЕШКА ДЕРЖИТ КОНЯ",
+   "en": "THE PAWN HOLDS THE KNIGHT"
+  },
+  "flip": true,
+  "winner": "b",
+  "ends": "safe",
+  "gain": null,
+  "by": null,
+  "arrows": [
+   [
+    "d5",
+    "e4"
+   ]
+  ],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "b1",
+    "to": "c3",
+    "cap": null,
+    "t": "2. Кc3"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "2… Кf6"
+   },
+   {
+    "from": "f2",
+    "to": "f4",
+    "cap": null,
+    "t": "3. f4"
+   },
+   {
+    "from": "d7",
+    "to": "d5",
+    "cap": null,
+    "t": "3… d5!"
+   },
+   {
+    "from": "f4",
+    "to": "e5",
+    "cap": "e7",
+    "t": "4. f:e5"
+   },
+   {
+    "from": "f6",
+    "to": "e4",
+    "cap": "e2",
+    "t": "4… К:e4"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "5. Кf3"
+   },
+   {
+    "from": "f8",
+    "to": "e7",
+    "cap": null,
+    "t": "5… Сe7"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "6. d4"
+   },
+   {
+    "from": "c8",
+    "to": "f5",
+    "cap": null,
+    "t": "6… Сf5"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.e4 e5 2.Кc3 Кf6 3.f4 — это и есть гамбит. Он берёт, а ты\n   идёшь 4.e5: коню некуда, только домой, на g8\n2) Дальше 5.d4 d6 6.С:f4 — пешка вернулась, в центре две твои,\n   линия «f» открыта под ладью\n3) Зачем конь вышел на c3 раньше пешки: он держит e4. Поэтому\n   4…Кe4? 5.К:e4 — фигура просто теряется, и d5 не спасает,\n   конь спокойно уходит назад на c3\n4) Честный ответ за чёрных — 3…d5! После 4.f:e5 К:e4 конь на e4\n   стоит под защитой пешки d5, и у чёрных всё в порядке",
+   "en": "Short version:\n1) 1.e4 e5 2.Nc3 Nf6 3.f4 — that is the gambit. He takes, and you\n   push 4.e5: the knight has nowhere to go but home, to g8\n2) Then 5.d4 d6 6.Bxf4 — the pawn is back, you have two pawns in\n   the centre and an open f-file for the rook\n3) Why the knight comes to c3 before the pawn: it covers e4. So\n   4...Ne4? 5.Nxe4 and the piece is simply lost — d5 does not help,\n   the knight just walks back to c3\n4) The honest answer for Black is 3...d5! After 4.fxe5 Nxe4 the\n   knight on e4 is held by the d5 pawn, and Black is fine"
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "dutch-trap-trap1",
+  "project": "dutch-trap",
+  "lesson": 11,
+  "scene": "trap1",
+  "title": {
+   "ru": "Жертва ладьи на h7",
+   "en": "The rook sacrifice on h7"
+  },
+  "step": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "hook": {
+   "ru": "ДВЕ ПЕШКИ ЗА ЛИНИЮ",
+   "en": "TWO PAWNS FOR A FILE"
+  },
+  "verdict": {
+   "ru": "ЛИНИЯ АШ УЖЕ ТВОЯ",
+   "en": "THE h-FILE IS YOURS"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "attacks",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "1. d4"
+   },
+   {
+    "from": "f7",
+    "to": "f5",
+    "cap": null,
+    "t": "1… f5"
+   },
+   {
+    "from": "h2",
+    "to": "h3",
+    "cap": null,
+    "t": "2. h3"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "2… Кf6"
+   },
+   {
+    "from": "g2",
+    "to": "g4",
+    "cap": null,
+    "t": "3. g4"
+   },
+   {
+    "from": "f5",
+    "to": "g4",
+    "cap": "g2",
+    "t": "3… f:g4"
+   },
+   {
+    "from": "h3",
+    "to": "g4",
+    "cap": "f7",
+    "t": "4. h:g4"
+   },
+   {
+    "from": "f6",
+    "to": "g4",
+    "cap": "h2",
+    "t": "4… К:g4?"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.d4 f5 2.h3! Кf6 3.g4 — отдаёшь пешку, чтобы вскрыть линию «h»\n   под ладью. Он берёт, ты берёшь обратно\n2) 4…К:g4? — вторую пешку конём брать уже нельзя. После 5.Фd3\n   ферзь смотрит на аш семь по диагонали d3-h7\n3) 6.Л:h7!! — жертва не за пешку, а за сторожа: пешка h7 была\n   единственной, кто держал поле g6. 6…Л:h7 7.Фg6#\n4) Мат потому, что f7 пустое, а d7 и e7 заняты своими же пешками.\n   Отсюда и защита: не брать конём, а ставить 4…e6! — тогда у короля\n   есть поле e7, и мата нет",
+   "en": "Short version:\n1) 1.d4 f5 2.h3! Nf6 3.g4 — you give a pawn to open the h-file for\n   the rook. He takes, you take back\n2) 4...Nxg4? — the second pawn is the one you must not grab. After\n   5.Qd3 the queen looks at h7 along the d3-h7 diagonal\n3) 6.Rxh7!! — the sacrifice is not for a pawn, it is for the guard:\n   the h7 pawn was the only piece covering g6. 6...Rxh7 7.Qg6#\n4) It is mate because f7 is empty while d7 and e7 are blocked by\n   Black's own pawns. Hence the defence: do not take with the knight,\n   play 4...e6! — then the king has e7 and there is no mate"
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "dutch-trap-trap2",
+  "project": "dutch-trap",
+  "lesson": 11,
+  "scene": "trap2",
+  "title": {
+   "ru": "Жертва ладьи на h7",
+   "en": "The rook sacrifice on h7"
+  },
+  "step": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "hook": {
+   "ru": "ЛАДЬЯ БЬЁТ НА АШ СЕМЬ",
+   "en": "THE ROOK TAKES ON h7"
+  },
+  "verdict": {
+   "ru": "СТОРОЖ УБРАН — И ЭТО МАТ",
+   "en": "GUARD GONE — THAT IS MATE"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "mate",
+  "gain": null,
+  "by": null,
+  "arrows": [
+   [
+    "g6",
+    "e8"
+   ]
+  ],
+  "moves": [
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "1. d4"
+   },
+   {
+    "from": "f7",
+    "to": "f5",
+    "cap": null,
+    "t": "1… f5"
+   },
+   {
+    "from": "h2",
+    "to": "h3",
+    "cap": null,
+    "t": "2. h3"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "2… Кf6"
+   },
+   {
+    "from": "g2",
+    "to": "g4",
+    "cap": null,
+    "t": "3. g4"
+   },
+   {
+    "from": "f5",
+    "to": "g4",
+    "cap": "g2",
+    "t": "3… f:g4"
+   },
+   {
+    "from": "h3",
+    "to": "g4",
+    "cap": "f7",
+    "t": "4. h:g4"
+   },
+   {
+    "from": "f6",
+    "to": "g4",
+    "cap": "h2",
+    "t": "4… К:g4?"
+   },
+   {
+    "from": "d1",
+    "to": "d3",
+    "cap": null,
+    "t": "5. Фd3"
+   },
+   {
+    "from": "g4",
+    "to": "f6",
+    "cap": null,
+    "t": "5… Кf6"
+   },
+   {
+    "from": "h1",
+    "to": "h7",
+    "cap": "h7",
+    "t": "6. Л:h7!"
+   },
+   {
+    "from": "h8",
+    "to": "h7",
+    "cap": "h1",
+    "t": "6… Л:h7"
+   },
+   {
+    "from": "d3",
+    "to": "g6",
+    "cap": null,
+    "t": "7. Фg6#"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.d4 f5 2.h3! Кf6 3.g4 — отдаёшь пешку, чтобы вскрыть линию «h»\n   под ладью. Он берёт, ты берёшь обратно\n2) 4…К:g4? — вторую пешку конём брать уже нельзя. После 5.Фd3\n   ферзь смотрит на аш семь по диагонали d3-h7\n3) 6.Л:h7!! — жертва не за пешку, а за сторожа: пешка h7 была\n   единственной, кто держал поле g6. 6…Л:h7 7.Фg6#\n4) Мат потому, что f7 пустое, а d7 и e7 заняты своими же пешками.\n   Отсюда и защита: не брать конём, а ставить 4…e6! — тогда у короля\n   есть поле e7, и мата нет",
+   "en": "Short version:\n1) 1.d4 f5 2.h3! Nf6 3.g4 — you give a pawn to open the h-file for\n   the rook. He takes, you take back\n2) 4...Nxg4? — the second pawn is the one you must not grab. After\n   5.Qd3 the queen looks at h7 along the d3-h7 diagonal\n3) 6.Rxh7!! — the sacrifice is not for a pawn, it is for the guard:\n   the h7 pawn was the only piece covering g6. 6...Rxh7 7.Qg6#\n4) It is mate because f7 is empty while d7 and e7 are blocked by\n   Black's own pawns. Hence the defence: do not take with the knight,\n   play 4...e6! — then the king has e7 and there is no mate"
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "dutch-trap-trap3",
+  "project": "dutch-trap",
+  "lesson": 11,
+  "scene": "trap3",
+  "title": {
+   "ru": "Жертва ладьи на h7",
+   "en": "The rook sacrifice on h7"
+  },
+  "step": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "hook": {
+   "ru": "КАК НЕ ПОЛУЧИТЬ ЭТОТ МАТ",
+   "en": "HOW TO DODGE IT"
+  },
+  "verdict": {
+   "ru": "КОРОЛЮ ЕСТЬ КУДА УЙТИ",
+   "en": "THE KING HAS A SQUARE"
+  },
+  "flip": true,
+  "winner": "b",
+  "ends": "safe",
+  "gain": null,
+  "by": null,
+  "arrows": [
+   [
+    "e8",
+    "e7"
+   ]
+  ],
+  "moves": [
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "1. d4"
+   },
+   {
+    "from": "f7",
+    "to": "f5",
+    "cap": null,
+    "t": "1… f5"
+   },
+   {
+    "from": "h2",
+    "to": "h3",
+    "cap": null,
+    "t": "2. h3"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "2… Кf6"
+   },
+   {
+    "from": "g2",
+    "to": "g4",
+    "cap": null,
+    "t": "3. g4"
+   },
+   {
+    "from": "f5",
+    "to": "g4",
+    "cap": "g2",
+    "t": "3… f:g4"
+   },
+   {
+    "from": "h3",
+    "to": "g4",
+    "cap": "f7",
+    "t": "4. h:g4"
+   },
+   {
+    "from": "e7",
+    "to": "e6",
+    "cap": null,
+    "t": "4… e6!"
+   },
+   {
+    "from": "d1",
+    "to": "d3",
+    "cap": null,
+    "t": "5. Фd3"
+   },
+   {
+    "from": "d7",
+    "to": "d5",
+    "cap": null,
+    "t": "5… d5"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.d4 f5 2.h3! Кf6 3.g4 — отдаёшь пешку, чтобы вскрыть линию «h»\n   под ладью. Он берёт, ты берёшь обратно\n2) 4…К:g4? — вторую пешку конём брать уже нельзя. После 5.Фd3\n   ферзь смотрит на аш семь по диагонали d3-h7\n3) 6.Л:h7!! — жертва не за пешку, а за сторожа: пешка h7 была\n   единственной, кто держал поле g6. 6…Л:h7 7.Фg6#\n4) Мат потому, что f7 пустое, а d7 и e7 заняты своими же пешками.\n   Отсюда и защита: не брать конём, а ставить 4…e6! — тогда у короля\n   есть поле e7, и мата нет",
+   "en": "Short version:\n1) 1.d4 f5 2.h3! Nf6 3.g4 — you give a pawn to open the h-file for\n   the rook. He takes, you take back\n2) 4...Nxg4? — the second pawn is the one you must not grab. After\n   5.Qd3 the queen looks at h7 along the d3-h7 diagonal\n3) 6.Rxh7!! — the sacrifice is not for a pawn, it is for the guard:\n   the h7 pawn was the only piece covering g6. 6...Rxh7 7.Qg6#\n4) It is mate because f7 is empty while d7 and e7 are blocked by\n   Black's own pawns. Hence the defence: do not take with the knight,\n   play 4...e6! — then the king has e7 and there is no mate"
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "legal-trap-trap1",
+  "project": "legal-trap",
+  "lesson": 12,
+  "scene": "trap1",
+  "title": {
+   "ru": "Ловушка Легаля: отдай ферзя",
+   "en": "The Legal Trap: give up your queen"
+  },
+  "step": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "hook": {
+   "ru": "ОН СВЯЗЫВАЕТ КОНЯ",
+   "en": "HE PINS YOUR KNIGHT"
+  },
+  "verdict": {
+   "ru": "КОНЬ ДЕРЖИТ ФЕРЗЯ",
+   "en": "THE KNIGHT SHIELDS THE QUEEN"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "attacks",
+  "gain": null,
+  "by": null,
+  "arrows": [
+   [
+    "d1",
+    "g4",
+    "red"
+   ]
+  ],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "3. Сc4"
+   },
+   {
+    "from": "d7",
+    "to": "d6",
+    "cap": null,
+    "t": "3… d6"
+   },
+   {
+    "from": "b1",
+    "to": "c3",
+    "cap": null,
+    "t": "4. Кc3"
+   },
+   {
+    "from": "c8",
+    "to": "g4",
+    "cap": null,
+    "t": "4… Сg4"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.e4 e5 2.Кf3 Кc6 3.Сc4 d6 4.Кc3 Сg4 — слон упёрся в ферзя,\n   а между ними твой конь. Это связка, и она только кажется страшной\n2) 5.h3 Сh5? — он не разменялся, а сохранил связку. Вот теперь можно\n3) 6.К:e5!! — конь уходит из-под связки и бьёт пешку. Ферзь остаётся\n   под боем, и это не зевок, а приглашение\n4) 6…С:d1?? 7.С:f7+ Крe7 8.Кd5# — мат. Король не уходит: d7 и f7\n   держит конь с e5, e6 и e8 — слон с f7, d6 и d8 заняты своими\n5) А если он не возьмёт ферзя, а сыграет 6…К:e5, то после 7.Ф:h5\n   ты просто с лишней пешкой. Жертва окупается в обе стороны",
+   "en": "Short version:\n1) 1.e4 e5 2.Nf3 Nc6 3.Bc4 d6 4.Nc3 Bg4 — the bishop stares at your\n   queen with your knight in between. The pin only looks scary\n2) 5.h3 Bh5? — he keeps the pin instead of trading. Now you can go\n3) 6.Nxe5!! — the knight steps out of the pin and takes the pawn.\n   The queen is left hanging, and that is an invitation, not a blunder\n4) 6...Bxd1?? 7.Bxf7+ Ke7 8.Nd5# — mate. The king has nowhere: d7 and\n   f7 are covered by the knight on e5, e6 and e8 by the bishop on f7,\n   d6 and d8 are blocked by his own pieces\n5) And if he does not take the queen but plays 6...Nxe5, then 7.Qxh5\n   leaves you a clean pawn up. The sacrifice pays off either way"
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "legal-trap-trap2",
+  "project": "legal-trap",
+  "lesson": 12,
+  "scene": "trap2",
+  "title": {
+   "ru": "Ловушка Легаля: отдай ферзя",
+   "en": "The Legal Trap: give up your queen"
+  },
+  "step": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "hook": {
+   "ru": "ОТДАЙ ФЕРЗЯ",
+   "en": "GIVE UP THE QUEEN"
+  },
+  "verdict": {
+   "ru": "ЗА ФЕРЗЯ — МАТ В ДВА ХОДА",
+   "en": "A QUEEN FOR MATE IN TWO"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "mate",
+  "gain": null,
+  "by": null,
+  "arrows": [
+   [
+    "d1",
+    "h5",
+    "red",
+    9
+   ],
+   [
+    "d5",
+    "e7"
+   ]
+  ],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "3. Сc4"
+   },
+   {
+    "from": "d7",
+    "to": "d6",
+    "cap": null,
+    "t": "3… d6"
+   },
+   {
+    "from": "b1",
+    "to": "c3",
+    "cap": null,
+    "t": "4. Кc3"
+   },
+   {
+    "from": "c8",
+    "to": "g4",
+    "cap": null,
+    "t": "4… Сg4"
+   },
+   {
+    "from": "h2",
+    "to": "h3",
+    "cap": null,
+    "t": "5. h3"
+   },
+   {
+    "from": "g4",
+    "to": "h5",
+    "cap": null,
+    "t": "5… Сh5?"
+   },
+   {
+    "from": "f3",
+    "to": "e5",
+    "cap": "e7",
+    "t": "6. К:e5!!"
+   },
+   {
+    "from": "h5",
+    "to": "d1",
+    "cap": "d1",
+    "t": "6… С:d1??"
+   },
+   {
+    "from": "c4",
+    "to": "f7",
+    "cap": "f7",
+    "t": "7. С:f7+"
+   },
+   {
+    "from": "e8",
+    "to": "e7",
+    "cap": null,
+    "t": "7… Крe7"
+   },
+   {
+    "from": "c3",
+    "to": "d5",
+    "cap": null,
+    "t": "8. Кd5#"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.e4 e5 2.Кf3 Кc6 3.Сc4 d6 4.Кc3 Сg4 — слон упёрся в ферзя,\n   а между ними твой конь. Это связка, и она только кажется страшной\n2) 5.h3 Сh5? — он не разменялся, а сохранил связку. Вот теперь можно\n3) 6.К:e5!! — конь уходит из-под связки и бьёт пешку. Ферзь остаётся\n   под боем, и это не зевок, а приглашение\n4) 6…С:d1?? 7.С:f7+ Крe7 8.Кd5# — мат. Король не уходит: d7 и f7\n   держит конь с e5, e6 и e8 — слон с f7, d6 и d8 заняты своими\n5) А если он не возьмёт ферзя, а сыграет 6…К:e5, то после 7.Ф:h5\n   ты просто с лишней пешкой. Жертва окупается в обе стороны",
+   "en": "Short version:\n1) 1.e4 e5 2.Nf3 Nc6 3.Bc4 d6 4.Nc3 Bg4 — the bishop stares at your\n   queen with your knight in between. The pin only looks scary\n2) 5.h3 Bh5? — he keeps the pin instead of trading. Now you can go\n3) 6.Nxe5!! — the knight steps out of the pin and takes the pawn.\n   The queen is left hanging, and that is an invitation, not a blunder\n4) 6...Bxd1?? 7.Bxf7+ Ke7 8.Nd5# — mate. The king has nowhere: d7 and\n   f7 are covered by the knight on e5, e6 and e8 by the bishop on f7,\n   d6 and d8 are blocked by his own pieces\n5) And if he does not take the queen but plays 6...Nxe5, then 7.Qxh5\n   leaves you a clean pawn up. The sacrifice pays off either way"
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "legal-trap-trap3",
+  "project": "legal-trap",
+  "lesson": 12,
+  "scene": "trap3",
+  "title": {
+   "ru": "Ловушка Легаля: отдай ферзя",
+   "en": "The Legal Trap: give up your queen"
+  },
+  "step": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "hook": {
+   "ru": "А ЕСЛИ ОН НЕ ВОЗЬМЁТ",
+   "en": "AND IF HE DOES NOT TAKE"
+  },
+  "verdict": {
+   "ru": "ЛИШНЯЯ ПЕШКА БЕЗ РИСКА",
+   "en": "A FREE PAWN, NO RISK"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "material",
+  "gain": "w",
+  "by": 1,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "3. Сc4"
+   },
+   {
+    "from": "d7",
+    "to": "d6",
+    "cap": null,
+    "t": "3… d6"
+   },
+   {
+    "from": "b1",
+    "to": "c3",
+    "cap": null,
+    "t": "4. Кc3"
+   },
+   {
+    "from": "c8",
+    "to": "g4",
+    "cap": null,
+    "t": "4… Сg4"
+   },
+   {
+    "from": "h2",
+    "to": "h3",
+    "cap": null,
+    "t": "5. h3"
+   },
+   {
+    "from": "g4",
+    "to": "h5",
+    "cap": null,
+    "t": "5… Сh5?"
+   },
+   {
+    "from": "f3",
+    "to": "e5",
+    "cap": "e7",
+    "t": "6. К:e5!"
+   },
+   {
+    "from": "c6",
+    "to": "e5",
+    "cap": "g1",
+    "t": "6… К:e5"
+   },
+   {
+    "from": "d1",
+    "to": "h5",
+    "cap": "c8",
+    "t": "7. Ф:h5"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.e4 e5 2.Кf3 Кc6 3.Сc4 d6 4.Кc3 Сg4 — слон упёрся в ферзя,\n   а между ними твой конь. Это связка, и она только кажется страшной\n2) 5.h3 Сh5? — он не разменялся, а сохранил связку. Вот теперь можно\n3) 6.К:e5!! — конь уходит из-под связки и бьёт пешку. Ферзь остаётся\n   под боем, и это не зевок, а приглашение\n4) 6…С:d1?? 7.С:f7+ Крe7 8.Кd5# — мат. Король не уходит: d7 и f7\n   держит конь с e5, e6 и e8 — слон с f7, d6 и d8 заняты своими\n5) А если он не возьмёт ферзя, а сыграет 6…К:e5, то после 7.Ф:h5\n   ты просто с лишней пешкой. Жертва окупается в обе стороны",
+   "en": "Short version:\n1) 1.e4 e5 2.Nf3 Nc6 3.Bc4 d6 4.Nc3 Bg4 — the bishop stares at your\n   queen with your knight in between. The pin only looks scary\n2) 5.h3 Bh5? — he keeps the pin instead of trading. Now you can go\n3) 6.Nxe5!! — the knight steps out of the pin and takes the pawn.\n   The queen is left hanging, and that is an invitation, not a blunder\n4) 6...Bxd1?? 7.Bxf7+ Ke7 8.Nd5# — mate. The king has nowhere: d7 and\n   f7 are covered by the knight on e5, e6 and e8 by the bishop on f7,\n   d6 and d8 are blocked by his own pieces\n5) And if he does not take the queen but plays 6...Nxe5, then 7.Qxh5\n   leaves you a clean pawn up. The sacrifice pays off either way"
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "queens-gambit-trap1",
+  "project": "queens-gambit",
+  "lesson": 13,
+  "scene": "trap1",
+  "title": {
+   "ru": "Ферзевый гамбит",
+   "en": "The Queen's Gambit"
+  },
+  "step": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 1 ИЗ 3",
+   "en": "STEP 1 OF 3"
+  },
+  "hook": {
+   "ru": "ПЕШКА В ПОДАРОК",
+   "en": "A PAWN FOR FREE"
+  },
+  "verdict": {
+   "ru": "ПЕШКУ ВСЕГДА ВЕРНУТ",
+   "en": "THE PAWN ALWAYS COMES BACK"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "safe",
+  "gain": null,
+  "by": null,
+  "arrows": [
+   [
+    "c4",
+    "f7"
+   ]
+  ],
+  "moves": [
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "1. d4"
+   },
+   {
+    "from": "d7",
+    "to": "d5",
+    "cap": null,
+    "t": "1… d5"
+   },
+   {
+    "from": "c2",
+    "to": "c4",
+    "cap": null,
+    "t": "2. c4"
+   },
+   {
+    "from": "d5",
+    "to": "c4",
+    "cap": "c2",
+    "t": "2… d:c4"
+   },
+   {
+    "from": "e2",
+    "to": "e3",
+    "cap": null,
+    "t": "3. e3"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "3… Кf6"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": "d7",
+    "t": "4. С:c4"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.d4 d5 2.c4 — ферзевый гамбит только называется гамбитом:\n   пешку нельзя удержать, поэтому отдаёшь её спокойно\n2) 2…d:c4 3.e3! — не спеши отыгрывать. Ход e3 открывает слона,\n   и слон заберёт пешку сам на c4\n3) 4.С:c4 — пешка вернулась, у тебя две пешки в центре против\n   ни одной, и слон уже смотрит на f7\n4) 3…b5? — вот за это и наказывают: 4.a4! c6 5.a:b5 c:b5 6.Фf3.\n   Уводя пешку с b7, он сам открыл диагональ к своей ладье a8\n5) За чёрных не жадничай: 2…e6! — отклонённый ферзевый гамбит.\n   Пешка d5 под защитой, слабостей нет, так играют на любом уровне",
+   "en": "Short version:\n1) 1.d4 d5 2.c4 — the Queen's Gambit is a gambit in name only:\n   the pawn cannot be held, so you can offer it with a clear head\n2) 2...dxc4 3.e3! — don't rush to win the pawn back. e3 opens the\n   bishop, and the bishop collects it on c4 by itself\n3) 4.Bxc4 — the pawn is back, you have two centre pawns against none,\n   and the bishop is already looking at f7\n4) 3...b5? — this is what gets punished: 4.a4! c6 5.axb5 cxb5 6.Qf3.\n   By moving the b-pawn away he opened the diagonal to his own rook\n5) As Black, don't be greedy: 2...e6! — the Queen's Gambit Declined.\n   The d5 pawn is defended, there are no weaknesses, and it is played\n   at every level"
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "queens-gambit-trap2",
+  "project": "queens-gambit",
+  "lesson": 13,
+  "scene": "trap2",
+  "title": {
+   "ru": "Ферзевый гамбит",
+   "en": "The Queen's Gambit"
+  },
+  "step": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 2 ИЗ 3",
+   "en": "STEP 2 OF 3"
+  },
+  "hook": {
+   "ru": "ЕСЛИ ОН ЖАДНИЧАЕТ",
+   "en": "IF HE GETS GREEDY"
+  },
+  "verdict": {
+   "ru": "ЖАДНОСТЬ ОТКРЫЛА ДИАГОНАЛЬ",
+   "en": "GREED OPENED THE DIAGONAL"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "attacks",
+  "gain": null,
+  "by": null,
+  "arrows": [
+   [
+    "f3",
+    "a8",
+    "red"
+   ]
+  ],
+  "moves": [
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "1. d4"
+   },
+   {
+    "from": "d7",
+    "to": "d5",
+    "cap": null,
+    "t": "1… d5"
+   },
+   {
+    "from": "c2",
+    "to": "c4",
+    "cap": null,
+    "t": "2. c4"
+   },
+   {
+    "from": "d5",
+    "to": "c4",
+    "cap": "c2",
+    "t": "2… d:c4"
+   },
+   {
+    "from": "e2",
+    "to": "e3",
+    "cap": null,
+    "t": "3. e3"
+   },
+   {
+    "from": "b7",
+    "to": "b5",
+    "cap": null,
+    "t": "3… b5?"
+   },
+   {
+    "from": "a2",
+    "to": "a4",
+    "cap": null,
+    "t": "4. a4!"
+   },
+   {
+    "from": "c7",
+    "to": "c6",
+    "cap": null,
+    "t": "4… c6"
+   },
+   {
+    "from": "a4",
+    "to": "b5",
+    "cap": "b7",
+    "t": "5. a:b5"
+   },
+   {
+    "from": "c6",
+    "to": "b5",
+    "cap": "a2",
+    "t": "5… c:b5"
+   },
+   {
+    "from": "d1",
+    "to": "f3",
+    "cap": null,
+    "t": "6. Фf3!"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.d4 d5 2.c4 — ферзевый гамбит только называется гамбитом:\n   пешку нельзя удержать, поэтому отдаёшь её спокойно\n2) 2…d:c4 3.e3! — не спеши отыгрывать. Ход e3 открывает слона,\n   и слон заберёт пешку сам на c4\n3) 4.С:c4 — пешка вернулась, у тебя две пешки в центре против\n   ни одной, и слон уже смотрит на f7\n4) 3…b5? — вот за это и наказывают: 4.a4! c6 5.a:b5 c:b5 6.Фf3.\n   Уводя пешку с b7, он сам открыл диагональ к своей ладье a8\n5) За чёрных не жадничай: 2…e6! — отклонённый ферзевый гамбит.\n   Пешка d5 под защитой, слабостей нет, так играют на любом уровне",
+   "en": "Short version:\n1) 1.d4 d5 2.c4 — the Queen's Gambit is a gambit in name only:\n   the pawn cannot be held, so you can offer it with a clear head\n2) 2...dxc4 3.e3! — don't rush to win the pawn back. e3 opens the\n   bishop, and the bishop collects it on c4 by itself\n3) 4.Bxc4 — the pawn is back, you have two centre pawns against none,\n   and the bishop is already looking at f7\n4) 3...b5? — this is what gets punished: 4.a4! c6 5.axb5 cxb5 6.Qf3.\n   By moving the b-pawn away he opened the diagonal to his own rook\n5) As Black, don't be greedy: 2...e6! — the Queen's Gambit Declined.\n   The d5 pawn is defended, there are no weaknesses, and it is played\n   at every level"
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "queens-gambit-trap3",
+  "project": "queens-gambit",
+  "lesson": 13,
+  "scene": "trap3",
+  "title": {
+   "ru": "Ферзевый гамбит",
+   "en": "The Queen's Gambit"
+  },
+  "step": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "cover": {
+   "ru": "ШАГ 3 ИЗ 3",
+   "en": "STEP 3 OF 3"
+  },
+  "hook": {
+   "ru": "КАК ИГРАТЬ ЗА ЧЁРНЫХ",
+   "en": "HOW TO PLAY IT AS BLACK"
+  },
+  "verdict": {
+   "ru": "ПРОСТО НЕ БЕРИ ПЕШКУ",
+   "en": "JUST DO NOT TAKE THE PAWN"
+  },
+  "flip": true,
+  "winner": "b",
+  "ends": "safe",
+  "gain": null,
+  "by": null,
+  "arrows": [],
+  "moves": [
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "1. d4"
+   },
+   {
+    "from": "d7",
+    "to": "d5",
+    "cap": null,
+    "t": "1… d5"
+   },
+   {
+    "from": "c2",
+    "to": "c4",
+    "cap": null,
+    "t": "2. c4"
+   },
+   {
+    "from": "e7",
+    "to": "e6",
+    "cap": null,
+    "t": "2… e6!"
+   },
+   {
+    "from": "b1",
+    "to": "c3",
+    "cap": null,
+    "t": "3. Кc3"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "3… Кf6"
+   },
+   {
+    "from": "c1",
+    "to": "g5",
+    "cap": null,
+    "t": "4. Сg5"
+   },
+   {
+    "from": "f8",
+    "to": "e7",
+    "cap": null,
+    "t": "4… Сe7"
+   }
+  ],
+  "explain": {
+   "ru": "Коротко:\n1) 1.d4 d5 2.c4 — ферзевый гамбит только называется гамбитом:\n   пешку нельзя удержать, поэтому отдаёшь её спокойно\n2) 2…d:c4 3.e3! — не спеши отыгрывать. Ход e3 открывает слона,\n   и слон заберёт пешку сам на c4\n3) 4.С:c4 — пешка вернулась, у тебя две пешки в центре против\n   ни одной, и слон уже смотрит на f7\n4) 3…b5? — вот за это и наказывают: 4.a4! c6 5.a:b5 c:b5 6.Фf3.\n   Уводя пешку с b7, он сам открыл диагональ к своей ладье a8\n5) За чёрных не жадничай: 2…e6! — отклонённый ферзевый гамбит.\n   Пешка d5 под защитой, слабостей нет, так играют на любом уровне",
+   "en": "Short version:\n1) 1.d4 d5 2.c4 — the Queen's Gambit is a gambit in name only:\n   the pawn cannot be held, so you can offer it with a clear head\n2) 2...dxc4 3.e3! — don't rush to win the pawn back. e3 opens the\n   bishop, and the bishop collects it on c4 by itself\n3) 4.Bxc4 — the pawn is back, you have two centre pawns against none,\n   and the bishop is already looking at f7\n4) 3...b5? — this is what gets punished: 4.a4! c6 5.axb5 cxb5 6.Qf3.\n   By moving the b-pawn away he opened the diagonal to his own rook\n5) As Black, don't be greedy: 2...e6! — the Queen's Gambit Declined.\n   The d5 pawn is defended, there are no weaknesses, and it is played\n   at every level"
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "greco-trap",
+  "project": "greco-trap",
+  "lesson": 14,
+  "scene": "trap1",
+  "title": {
+   "ru": "Ловушка Грека",
+   "en": "Greco's Trap"
+  },
+  "step": {
+   "ru": null,
+   "en": null
+  },
+  "cover": {
+   "ru": "ЛОВУШКА ГРЕКА",
+   "en": "GRECO'S TRAP"
+  },
+  "hook": {
+   "ru": "ХОД, КОТОРЫЙ СТОИЛ ЛАДЬИ",
+   "en": "THE MOVE THAT COST A ROOK"
+  },
+  "verdict": {
+   "ru": "ПЕШКУ ПЕШКОЙ НЕ ЗАЩИЩАЮТ",
+   "en": "NEVER DEFEND A PAWN WITH f6"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "material",
+  "gain": "w",
+  "by": 4,
+  "arrows": [
+   [
+    "e5",
+    "h8",
+    "red"
+   ]
+  ],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "f7",
+    "to": "f6",
+    "cap": null,
+    "t": "2… f6?"
+   },
+   {
+    "from": "f3",
+    "to": "e5",
+    "cap": "e7",
+    "t": "3. К:e5!"
+   },
+   {
+    "from": "f6",
+    "to": "e5",
+    "cap": "g1",
+    "t": "3… f:e5?"
+   },
+   {
+    "from": "d1",
+    "to": "h5",
+    "cap": null,
+    "t": "4. Фh5+"
+   },
+   {
+    "from": "g7",
+    "to": "g6",
+    "cap": null,
+    "t": "4… g6"
+   },
+   {
+    "from": "h5",
+    "to": "e5",
+    "cap": "f7",
+    "t": "5. Ф:e5+"
+   },
+   {
+    "from": "d8",
+    "to": "e7",
+    "cap": null,
+    "t": "5… Фe7"
+   },
+   {
+    "from": "e5",
+    "to": "h8",
+    "cap": "h8",
+    "t": "6. Ф:h8"
+   }
+  ],
+  "explain": {
+   "ru": "1.e4 e5 2.Кf3 f6? 3.К:e5! f:e5? 4.Фh5+ g6 5.Ф:e5+ Фe7 6.Ф:h8\n\nПочему это работает: пешки f7 и g7 сами уходят с диагонали, и ферзь проходит на h8 без единой помехи.\nКак надо: защищать пешку конём или слоном — 2…Кc6, 2…d6. Пешкой f6 — никогда.\nИ если на 3.К:e5 не брать коня, а играть 3…Фe7, то чёрные теряют только пешку, а не ладью.",
+   "en": "1.e4 e5 2.Nf3 f6? 3.Nxe5! fxe5? 4.Qh5+ g6 5.Qxe5+ Qe7 6.Qxh8\n\nWhy it works: the f7 and g7 pawns walk off the diagonal themselves, and the queen reaches h8 with nothing in her way.\nWhat to do instead: defend that pawn with a knight or a bishop — 2...Nc6, 2...d6. Never with f6.\nAnd if you meet 3.Nxe5 with 3...Qe7 instead of taking the knight, you lose a pawn, not a rook."
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "englund-trap",
+  "project": "englund-trap",
+  "lesson": 15,
+  "scene": "trap1",
+  "title": {
+   "ru": "Гамбит Энглунда",
+   "en": "The Englund Gambit"
+  },
+  "step": {
+   "ru": null,
+   "en": null
+  },
+  "cover": {
+   "ru": "ГАМБИТ ЭНГЛУНДА",
+   "en": "THE ENGLUND GAMBIT"
+  },
+  "hook": {
+   "ru": "МАТ НА ВОСЬМОМ ХОДУ",
+   "en": "MATE ON MOVE EIGHT"
+  },
+  "verdict": {
+   "ru": "СЛОН НА f4 ПРОИГРЫВАЕТ",
+   "en": "THE BISHOP ON f4 LOSES"
+  },
+  "flip": true,
+  "winner": "b",
+  "ends": "mate",
+  "gain": null,
+  "by": null,
+  "arrows": [
+   [
+    "c1",
+    "e1",
+    "red"
+   ]
+  ],
+  "moves": [
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "1. d4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "d4",
+    "to": "e5",
+    "cap": "e7",
+    "t": "2. d:e5"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "3. Кf3"
+   },
+   {
+    "from": "d8",
+    "to": "e7",
+    "cap": null,
+    "t": "3… Фe7"
+   },
+   {
+    "from": "c1",
+    "to": "f4",
+    "cap": null,
+    "t": "4. Сf4?"
+   },
+   {
+    "from": "e7",
+    "to": "b4",
+    "cap": null,
+    "t": "4… Фb4+"
+   },
+   {
+    "from": "f4",
+    "to": "d2",
+    "cap": null,
+    "t": "5. Сd2"
+   },
+   {
+    "from": "b4",
+    "to": "b2",
+    "cap": "b2",
+    "t": "5… Ф:b2"
+   },
+   {
+    "from": "d2",
+    "to": "c3",
+    "cap": null,
+    "t": "6. Сc3"
+   },
+   {
+    "from": "f8",
+    "to": "b4",
+    "cap": null,
+    "t": "6… Сb4!"
+   },
+   {
+    "from": "d1",
+    "to": "d2",
+    "cap": null,
+    "t": "7. Фd2"
+   },
+   {
+    "from": "b4",
+    "to": "c3",
+    "cap": "c1",
+    "t": "7… С:c3"
+   },
+   {
+    "from": "d2",
+    "to": "c3",
+    "cap": "f8",
+    "t": "8. Ф:c3"
+   },
+   {
+    "from": "b2",
+    "to": "c1",
+    "cap": null,
+    "t": "8… Фc1#"
+   }
+  ],
+  "explain": {
+   "ru": "1.d4 e5 2.d:e5 Кc6 3.Кf3 Фe7 4.Сf4? Фb4+ 5.Сd2 Ф:b2 6.Сc3 Сb4! 7.Фd2 С:c3 8.Ф:c3 Фc1#\n\nПочему это работает: 4.Сf4? отнимает у слона поле d2 ровно на темп позже, чем нужно. После шаха приходится закрываться тем же слоном, ферзь забирает b2, и дальше всё держится на связке Сb4 по диагонали b4–e1.\nМат на c1 ставят свои же белые фигуры: пешка c2 не пускает ферзя назад, конь b1 закрывает ладью, пешка e2 отнимает у короля последнее поле.\nКак надо: 4.Кc3! или 4.Фd5 — пешку белые держат, и ловушки нет. Пешку брать можно, слона на f4 ставить нельзя.",
+   "en": "1.d4 e5 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4? Qb4+ 5.Bd2 Qxb2 6.Bc3 Bb4! 7.Qd2 Bxc3 8.Qxc3 Qc1#\n\nWhy it works: 4.Bf4? takes d2 away from the bishop exactly one tempo too late. After the check White has to block with that same bishop, the queen collects b2, and the rest runs on the Bb4 pin along the b4-e1 diagonal.\nThe mate on c1 is delivered by White's own pieces: the c2 pawn blocks the queen from coming back, the b1 knight blocks the rook, and the e2 pawn takes the king's last square.\nWhat to do instead: 4.Nc3! or 4.Qd5 — White keeps the pawn and there is no trap. Taking the pawn is fine; the bishop on f4 is not."
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "kings-gambit",
+  "project": "kings-gambit",
+  "lesson": 16,
+  "scene": "trap1",
+  "title": {
+   "ru": "Королевский гамбит",
+   "en": "The King's Gambit"
+  },
+  "step": {
+   "ru": null,
+   "en": null
+  },
+  "cover": {
+   "ru": "КОРОЛЕВСКИЙ ГАМБИТ",
+   "en": "THE KING'S GAMBIT"
+  },
+  "hook": {
+   "ru": "ШАХ, КОТОРЫЙ СТОИТ ЛАДЬИ",
+   "en": "THE CHECK THAT COSTS A ROOK"
+  },
+  "verdict": {
+   "ru": "ХОД f4 ОГОЛЯЕТ ПОЛЕ f2",
+   "en": "f4 LEAVES f2 BARE"
+  },
+  "flip": true,
+  "winner": "b",
+  "ends": "material",
+  "gain": "b",
+  "by": 5,
+  "arrows": [
+   [
+    "h4",
+    "e1",
+    "red",
+    5
+   ],
+   [
+    "e4",
+    "h1",
+    "red"
+   ]
+  ],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "f2",
+    "to": "f4",
+    "cap": null,
+    "t": "2. f4"
+   },
+   {
+    "from": "f8",
+    "to": "c5",
+    "cap": null,
+    "t": "2… Сc5"
+   },
+   {
+    "from": "f4",
+    "to": "e5",
+    "cap": "e7",
+    "t": "3. f:e5?"
+   },
+   {
+    "from": "d8",
+    "to": "h4",
+    "cap": null,
+    "t": "3… Фh4+"
+   },
+   {
+    "from": "g2",
+    "to": "g3",
+    "cap": null,
+    "t": "4. g3"
+   },
+   {
+    "from": "h4",
+    "to": "e4",
+    "cap": "e2",
+    "t": "4… Ф:e4+"
+   },
+   {
+    "from": "d1",
+    "to": "e2",
+    "cap": null,
+    "t": "5. Фe2"
+   },
+   {
+    "from": "e4",
+    "to": "h1",
+    "cap": "h1",
+    "t": "5… Ф:h1"
+   }
+  ],
+  "explain": {
+   "ru": "1.e4 e5 2.f4 Сc5 3.f:e5? Фh4+ 4.g3 Ф:e4+ 5.Фe2 Ф:h1\n\nПочему это работает: ход 2.f4 уводит пешку с f2, и диагональ h4–e1 к белому королю остаётся голой. Прикрыть её нечем — поэтому 3.f:e5? проигрывает сразу.\nПосле 3…Фh4+ закрыться можно только 4.g3, но этот же ход открывает вторую диагональ — e4–h1. Ферзь берёт на e4 с шахом, белые загораживаются ферзём, и ладья в углу остаётся без защиты.\nКак надо: после 2…Сc5 пешку на e5 не брать. Играй 3.Кf3 — конь заранее закрывает поле h4, и шаха просто нет.",
+   "en": "1.e4 e5 2.f4 Bc5 3.fxe5? Qh4+ 4.g3 Qxe4+ 5.Qe2 Qxh1\n\nWhy it works: 2.f4 walks the pawn off f2, and the h4-e1 diagonal to the white king is left bare. There is nothing to cover it, so 3.fxe5? loses on the spot.\nAfter 3...Qh4+ the only block is 4.g3 - and that same move opens the second diagonal, e4-h1. The queen takes on e4 with check, White blocks with the queen, and the rook in the corner is left hanging.\nWhat to do instead: after 2...Bc5, do not take on e5. Play 3.Nf3 - the knight covers h4 in advance and the check never happens."
+  },
+  "video": {
+   "ru": null,
+   "en": null
+  }
+ },
+ {
+  "id": "petrov-trap",
+  "project": "petrov-trap",
+  "lesson": 17,
+  "scene": "trap1",
+  "title": {
+   "ru": "Русская партия",
+   "en": "The Petrov"
+  },
+  "step": {
+   "ru": null,
+   "en": null
+  },
+  "cover": {
+   "ru": "РУССКАЯ ПАРТИЯ",
+   "en": "THE PETROV"
+  },
+  "hook": {
+   "ru": "СИММЕТРИЯ СТОИТ ФЕРЗЯ",
+   "en": "COPYING COSTS A QUEEN"
+  },
+  "verdict": {
+   "ru": "СНАЧАЛА d6, ПОТОМ К:e4",
+   "en": "FIRST d6, THEN Nxe4"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "material",
+  "gain": "w",
+  "by": 6,
+  "arrows": [
+   [
+    "e2",
+    "e8",
+    "red",
+    8
+   ],
+   [
+    "c6",
+    "d8",
+    "red",
+    8
+   ]
+  ],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "2… Кf6"
+   },
+   {
+    "from": "f3",
+    "to": "e5",
+    "cap": "e7",
+    "t": "3. К:e5"
+   },
+   {
+    "from": "f6",
+    "to": "e4",
+    "cap": "e2",
+    "t": "3… К:e4?"
+   },
+   {
+    "from": "d1",
+    "to": "e2",
+    "cap": null,
+    "t": "4. Фe2"
+   },
+   {
+    "from": "e4",
+    "to": "f6",
+    "cap": null,
+    "t": "4… Кf6??"
+   },
+   {
+    "from": "e5",
+    "to": "c6",
+    "cap": null,
+    "t": "5. Кc6+"
+   },
+   {
+    "from": "f8",
+    "to": "e7",
+    "cap": null,
+    "t": "5… Сe7"
+   },
+   {
+    "from": "c6",
+    "to": "d8",
+    "cap": "d8",
+    "t": "6. К:d8"
+   },
+   {
+    "from": "e8",
+    "to": "d8",
+    "cap": "g1",
+    "t": "6… Кр:d8"
+   }
+  ],
+  "explain": {
+   "ru": "1.e4 e5 2.Кf3 Кf6 3.К:e5 К:e4? 4.Фe2 Кf6?? 5.Кc6+ Сe7 6.К:d8 Кр:d8\n\nПочему это работает: после 4.Фe2 ферзь и король чёрных стоят на одной линии «e», а между ними только два коня. Чёрный конь уходит — белый прыгает с шахом от ферзя и заодно бьёт на d8.\nКак надо: сначала 3…d6!, конь уходит с e5, и только потом 4…К:e4.\nЕсли уже взял на e4 и увидел 4.Фe2 — играй 4…Фe7: потеряешь пешку, а не ферзя.",
+   "en": "1.e4 e5 2.Nf3 Nf6 3.Nxe5 Nxe4? 4.Qe2 Nf6?? 5.Nc6+ Be7 6.Nxd8 Kxd8\n\nWhy it works: after 4.Qe2 the white queen and the black king share the e-file with only two knights in between. Black's knight leaves, White's knight jumps away with check from the queen, and it hits d8 on the way.\nWhat to do instead: 3...d6! first. The knight leaves e5, and only then 4...Nxe4.\nAlready took on e4 and saw 4.Qe2? Play 4...Qe7: you lose a pawn, not the queen."
+  },
+  "video": {
+   "ru": "https://www.tiktok.com/@chesslessons100/video/7724321226486844690",
+   "en": "https://www.tiktok.com/@chesslessons10/video/7724322443808066846"
+  }
+ },
+ {
+  "id": "from-gambit",
+  "project": "from-gambit",
+  "lesson": 18,
+  "scene": "trap1",
+  "title": {
+   "ru": "Гамбит Фрома",
+   "en": "From's Gambit"
+  },
+  "step": {
+   "ru": null,
+   "en": null
+  },
+  "cover": {
+   "ru": "ГАМБИТ ФРОМА",
+   "en": "FROM'S GAMBIT"
+  },
+  "hook": {
+   "ru": "МАТ ЗА ШЕСТЬ ХОДОВ",
+   "en": "MATED IN SIX MOVES"
+  },
+  "verdict": {
+   "ru": "КОНЬ НА f3, А НЕ НА c3",
+   "en": "KNIGHT TO f3, NOT c3"
+  },
+  "flip": true,
+  "winner": "b",
+  "ends": "mate",
+  "gain": null,
+  "by": null,
+  "arrows": [
+   [
+    "g3",
+    "e1",
+    "red"
+   ]
+  ],
+  "moves": [
+   {
+    "from": "f2",
+    "to": "f4",
+    "cap": null,
+    "t": "1. f4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "f4",
+    "to": "e5",
+    "cap": "e7",
+    "t": "2. f:e5"
+   },
+   {
+    "from": "d7",
+    "to": "d6",
+    "cap": null,
+    "t": "2… d6"
+   },
+   {
+    "from": "e5",
+    "to": "d6",
+    "cap": "d7",
+    "t": "3. e:d6"
+   },
+   {
+    "from": "f8",
+    "to": "d6",
+    "cap": "f2",
+    "t": "3… С:d6"
+   },
+   {
+    "from": "b1",
+    "to": "c3",
+    "cap": null,
+    "t": "4. Кc3?"
+   },
+   {
+    "from": "d8",
+    "to": "h4",
+    "cap": null,
+    "t": "4… Фh4+"
+   },
+   {
+    "from": "g2",
+    "to": "g3",
+    "cap": null,
+    "t": "5. g3"
+   },
+   {
+    "from": "d6",
+    "to": "g3",
+    "cap": "g2",
+    "t": "5… С:g3+"
+   },
+   {
+    "from": "h2",
+    "to": "g3",
+    "cap": "f8",
+    "t": "6. h:g3"
+   },
+   {
+    "from": "h4",
+    "to": "g3",
+    "cap": "h2",
+    "t": "6… Ф:g3#"
+   }
+  ],
+  "explain": {
+   "ru": "1.f4 e5 2.f:e5 d6 3.e:d6 С:d6 4.Кc3? Фh4+ 5.g3 С:g3+ 6.h:g3 Ф:g3#\n\nПочему это работает: ход 1.f4 открывает диагональ h4–e1 к своему королю. После 4…Фh4+ у белых до самого мата ни одного выбора: 5.g3 и 6.h:g3 — единственные ходы.\nКак надо: 4.Кf3! Конь держит поле h4, и шаха просто нет.\nА за чёрных запомни порядок: пешка e5, пешка d6, слон на d6 — и ферзь на h4.",
+   "en": "1.f4 e5 2.fxe5 d6 3.exd6 Bxd6 4.Nc3? Qh4+ 5.g3 Bxg3+ 6.hxg3 Qxg3#\n\nWhy it works: 1.f4 opens the h4-e1 diagonal to White's own king. After 4...Qh4+ White has no choice all the way to mate: 5.g3 and 6.hxg3 are the only legal moves.\nWhat to do instead: 4.Nf3! The knight covers h4 and the check never happens.\nPlaying Black, remember the order: pawn e5, pawn d6, bishop to d6, then the queen to h4."
+  },
+  "video": {
+   "ru": "https://www.tiktok.com/@chesslessons100/video/7724325262761970962",
+   "en": "https://www.tiktok.com/@chesslessons10/video/7724325382035459359"
+  }
+ }
+]
