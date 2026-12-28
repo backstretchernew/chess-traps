@@ -10,11 +10,20 @@
    650 КБ вместе с кодом против сорока мегабайт у нынешних сборок с NNUE. */
 
 import { Chess } from "./vendor/chess.js";
+import * as Rating from "./rating.js";
 
 const FILES = "abcdefgh";
 /* Русская нотация. chess.js отдаёт английскую, а весь канал — от роликов до
    разборов — пишет Кf3 и Сc4; человек не должен гадать, что такое Nf3. */
 const RU_PIECE = { K: "Кр", Q: "Ф", R: "Л", B: "С", N: "К" };
+/* Русские окончания: «ещё 1 партия», «ещё 3 партии», «ещё 5 партий». */
+function plural(n, one, few, many) {
+  const a = Math.abs(n) % 100, b = a % 10;
+  if (a > 10 && a < 20) return many;
+  if (b > 1 && b < 5) return few;
+  return b === 1 ? one : many;
+}
+
 function san(s) {
   if (LANG !== "ru") return s;
   if (s[0] === "O") return s.replace(/O/g, "0");
@@ -50,6 +59,19 @@ const T = {
     drawSub: "Материала на мат не хватило.",
     resigned: "Ты сдался", again: "Ещё раз",
     won: "Выиграл", mated: "Мат", gaveUp: "Сдался",
+    first: "В начало", last: "Вернуться в партию",
+    prevMove: "Ход назад", nextMove: "Ход вперёд",
+    playMoves: "Проиграть", pause: "Пауза",
+    review: (n, all) => "Смотришь ход " + n + " из " + all + ". ⏭ вернёт в партию.",
+    myRating: "Узнать свой рейтинг",
+    namePh: "Как тебя звать?", nameGo: "Готово",
+    onlyHere: "Только имя — ни почты, ни пароля. Имя и рейтинг хранятся в этом браузере.",
+    prov: (n) => "предварительный — ещё " + n + " " + plural(n, "партия", "партии", "партий"),
+    rated: "рейтинг",
+    score: (w, l, d) => "+" + w + " −" + l + " =" + d,
+    notRated: "Партия тренировочная: был ход назад или подсказка — рейтинг не меняется.",
+    gained: (d) => (d >= 0 ? "+" : "−") + Math.abs(d) + " к рейтингу",
+    forget: "Забыть меня",
     stale: "Пат", rep: "Ничья повторением", fifty: "Ничья по правилу 50 ходов",
     mat: "Ничья: матовать нечем",
     toTraps: "Все ловушки по урокам",
@@ -81,6 +103,19 @@ const T = {
     drawSub: "Not enough material to mate.",
     resigned: "You resigned", again: "Again",
     won: "Winner", mated: "Checkmated", gaveUp: "Resigned",
+    first: "To the start", last: "Back to the game",
+    prevMove: "Back one move", nextMove: "Forward one move",
+    playMoves: "Play through", pause: "Pause",
+    review: (n, all) => "Looking at move " + n + " of " + all + ". ⏭ returns to the game.",
+    myRating: "See my rating",
+    namePh: "What's your name?", nameGo: "Done",
+    onlyHere: "Just a name — no email, no password. Name and rating live in this browser.",
+    prov: (n) => "provisional — " + n + " more game" + (n === 1 ? "" : "s"),
+    rated: "rating",
+    score: (w, l, d) => "+" + w + " −" + l + " =" + d,
+    notRated: "Unrated game: a takeback or a hint was used, so the rating stays put.",
+    gained: (d) => (d >= 0 ? "+" : "−") + Math.abs(d) + " rating",
+    forget: "Forget me",
     stale: "Stalemate", rep: "Draw by repetition", fifty: "Draw by the 50-move rule",
     mat: "Draw: no mating material",
     toTraps: "All traps, lesson by lesson",
@@ -212,10 +247,14 @@ let coach = null;        // {best, eval} для нынешней позиции 
 let following = null;    // ловушка, которую робот сейчас ведёт
 let busy = false, overBox = null, sprungTrap = null;
 
-const SFX = { move: new Audio("../sfx/move.wav"), capture: new Audio("../sfx/capture.wav") };
+const SFX = {
+  move: new Audio("../sfx/move.wav"),
+  capture: new Audio("../sfx/capture.wav"),
+  mate: new Audio("../sfx/mate.wav"),
+};
 SFX.move.volume = 0.5; SFX.capture.volume = 0.6;
 function sfx(cap) {
-  const a = cap ? SFX.capture : SFX.move;
+  const a = cap === "mate" ? SFX.mate : cap ? SFX.capture : SFX.move;
   try { a.currentTime = 0; const q = a.play(); if (q) q.catch(() => {}); } catch (e) {}
 }
 
@@ -240,6 +279,7 @@ function boot() {
 }
 
 function newGame(colour) {
+  stopNav(); viewPly = null; clean = true;
   game = new Chess();
   me = colour || me;
   coach = null; following = null; busy = false; overBox = null; sprungTrap = null;
@@ -306,8 +346,25 @@ function render() {
 
   right.append(el("h1", null, t.title));
   right.append(el("p", "who", me === "w" ? t.youWhite : t.youBlack));
+  meBox = meCard(); right.append(meBox);
   turnBox = el("div", "turn"); right.append(turnBox);
   movesBox = el("div", "moves"); right.append(movesBox);
+
+  /* Те же пять кнопок, что в тренажёре и на любой доске. Здесь они листают
+     сыгранное, не трогая саму партию. */
+  const nav = el("div", "nav");
+  [["first", "⏮", t.first], ["prev", "◀", t.prevMove], ["play", "▶", t.playMoves],
+   ["next", "▶", t.nextMove], ["last", "⏭", t.last]].forEach(([k, sign, lab]) => {
+    const b = el("button", k === "play" ? "pl" : null, sign);
+    b.title = lab; b.setAttribute("aria-label", lab);
+    navBtn[k] = b; nav.append(b);
+  });
+  navBtn.first.onclick = () => { stopNav(); showAt(0); };
+  navBtn.prev.onclick = () => { stopNav(); showAt((viewPly === null ? game.history().length : viewPly) - 1); };
+  navBtn.play.onclick = navPlay;
+  navBtn.next.onclick = () => { stopNav(); showAt((viewPly === null ? game.history().length : viewPly) + 1); };
+  navBtn.last.onclick = toLive;
+  right.append(nav);
   thinkBox = el("div", "thinking"); right.append(thinkBox);
   /* Реплика робота стоит сразу под ходами, а не в конце панели: на телефоне
      всё, что ниже кнопок, уходит за край экрана — а это главный момент. */
@@ -393,11 +450,24 @@ function paint() {
       if (m.captured) d.classList.add("cap");
     });
   }
-  const last = game.history({ verbose: true }).slice(-1)[0];
+  const hist = game.history({ verbose: true });
+  const live = hist.length;
+  const at = viewPly === null ? live : viewPly;
+  const last = at ? hist[at - 1] : null;
   if (last && !sel) { squares[last.from].classList.add("hl"); squares[last.to].classList.add("hl"); }
 
+  if (navBtn.first) {
+    navBtn.first.disabled = navBtn.prev.disabled = at === 0;
+    navBtn.next.disabled = navBtn.last.disabled = at >= live;
+    navBtn.play.disabled = !live;
+    navBtn.play.textContent = navAuto ? "⏸" : "▶";
+    navBtn.play.title = navAuto ? t.pause : t.playMoves;
+    navBtn.play.setAttribute("aria-label", navBtn.play.title);
+  }
+
   turnBox.className = "turn";
-  if (overBox) turnBox.textContent = overBox;
+  if (viewPly !== null) turnBox.textContent = t.review(at, live);
+  else if (overBox) turnBox.textContent = overBox;
   else if (game.turn() === me) {
     turnBox.textContent = game.isCheck() ? t.check : t.yourMove;
     if (game.isCheck()) turnBox.classList.add("no");
@@ -455,11 +525,116 @@ function say(html, kind) {
   if (kind) d.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 
+/* ——— кто играет ——————————————————————————————————————————————————— */
+
+/* Партия считается в рейтинг, только если в ней не брали ход назад и не
+   просили подсказку. Иначе число перестало бы что-либо значить: выиграть
+   с откатами можно у кого угодно. На chess.com рейтинговые партии ровно
+   поэтому и идут без возврата хода. */
+let clean = true;
+let meBox = null;
+
+function meCard() {
+  const t = T[LANG];
+  const d = el("div", "me");
+  const p = Rating.load();
+
+  if (!p) {
+    const b = el("button", "go", t.myRating);
+    b.onclick = () => {
+      d.innerHTML = "";
+      const row = el("div", "row");
+      const inp = el("input");
+      inp.type = "text"; inp.placeholder = t.namePh; inp.maxLength = 24;
+      const ok = el("button", "go", t.nameGo);
+      const done = () => { if (Rating.register(inp.value)) refreshMe(); };
+      ok.onclick = done;
+      inp.onkeydown = (e) => { if (e.key === "Enter") done(); };
+      row.append(inp, ok); d.append(row);
+      d.append(el("p", "note", t.onlyHere));
+      inp.focus();
+    };
+    d.append(b);
+    return d;
+  }
+
+  const n = Rating.games(p);
+  const head = el("div", "row");
+  head.append(el("b", null, p.name));
+  head.append(el("span", "r", String(Math.round(p.r))));
+  d.append(head);
+  const left = Rating.SETTLED - n;
+  d.append(el("p", "note", left > 0 ? t.prov(left) : t.score(p.w, p.l, p.d)));
+  const f = el("button", "link", t.forget);
+  f.onclick = () => { Rating.forget(); refreshMe(); };
+  d.append(f);
+  return d;
+}
+
+function refreshMe() {
+  if (!meBox) return;
+  const fresh = meCard();
+  meBox.replaceWith(fresh);
+  meBox = fresh;
+}
+
+/* ——— просмотр сыгранного ————————————————————————————————————————— */
+
+/* viewPly — какой полуход сейчас на доске; null значит живую позицию. Пока
+   смотришь прошлое, ходить нельзя: партия идёт своим чередом, а доска просто
+   показывает, как к ней пришли. Любой клик по доске возвращает в партию. */
+let viewPly = null, navAuto = null;
+const navBtn = {};
+
+/* Позиция после n полуходов. Считается заново из ходов: держать рядом второй
+   экземпляр партии — значит однажды забыть его обновить. */
+function posAt(n) {
+  const g = new Chess();
+  game.history().slice(0, n).forEach((x) => g.move(x));
+  return g;
+}
+
+function showAt(n) {
+  const live = game.history().length;
+  viewPly = n >= live ? null : Math.max(0, n);
+  sel = null; svg.innerHTML = "";
+  const g = viewPly === null ? game : posAt(viewPly);
+  Object.values(pieces).forEach((i) => i.remove());
+  pieces = {};
+  g.board().forEach((row) => row.forEach((p) => { if (p) put(p.square, p.color + p.type); }));
+  paint();
+}
+
+function toLive() {
+  stopNav();
+  if (viewPly !== null) showAt(game.history().length);
+}
+
+function navPlay() {
+  if (navAuto) return stopNav();
+  const live = game.history().length;
+  if (!live) return;
+  if (viewPly === null) showAt(0);
+  navAuto = setInterval(() => {
+    const now = game.history().length;
+    const at = viewPly === null ? now : viewPly;
+    if (at >= now) return stopNav();
+    showAt(at + 1);
+  }, 900);
+  paint();
+}
+
+function stopNav() {
+  if (navAuto) { clearInterval(navAuto); navAuto = null; paint(); }
+}
+
 /* ——— ход человека ————————————————————————————————————————————————— */
 
 let sel = null;
 
 function click(sq) {
+  /* Смотришь прошлое — клик по доске просто возвращает в партию. */
+  if (viewPly !== null) return toLive();
   if (busy || overBox || game.turn() !== me) return;
   const p = game.get(sq);
   if (sel && sel !== sq) {
@@ -525,12 +700,14 @@ function blunderCheck(advice, mv) {
 }
 
 function takeback() {
+  clean = false;
   if (busy || !game.history().length) return;
   /* Снять последний полуход, а если он оказался робота — снять и свой: вернуть
      нужно к той позиции, где человек снова ходит. */
   game.undo();
   if (game.turn() !== me && game.history().length) game.undo();
   sel = null; coach = null; following = null; overBox = null; sprungTrap = null;
+  stopNav(); viewPly = null;
   svg.innerHTML = "";
   board.querySelectorAll(".badge").forEach((x) => x.remove());
   rebuild(); paint(); say(null);
@@ -538,6 +715,7 @@ function takeback() {
 }
 
 function showHint() {
+  clean = false;
   if (overBox || game.turn() !== me) return;
   const t = T[LANG];
   if (coach && coach.best) { arrow(coach.best); say(el("p", null, t.hintSay)); return; }
@@ -602,6 +780,9 @@ function step() {
   })).then((r) => {
     busy = false; thinkBox.textContent = "";
     if (!r.best || overBox) return;
+    /* Робот ходит и когда человек листает сыгранное: доску надо вернуть в
+       партию до хода, иначе фигура поедет из позиции, которой уже нет. */
+    toLive();
     let mv;
     try { mv = game.move({ from: r.best.slice(0, 2), to: r.best.slice(2, 4), promotion: r.best[4] || "q" }); }
     catch (e) { following = null; return step(); }
@@ -645,7 +826,11 @@ function trapSay(trap) {
 /* ——— конец партии ————————————————————————————————————————————————— */
 
 function finish(how) {
+  if (overBox) return;          // партия кончается один раз
   const t = T[LANG];
+  /* Мат слышно, а не только видно. С задержкой — иначе он сливается со
+     звуком самого хода, которым мат и поставлен. */
+  if (game.isCheckmate()) setTimeout(() => sfx("mate"), 190);
   let title, sub, cls;
   if (how === "resign") { title = t.resigned; sub = t.youLoseSub; cls = "lose"; }
   else if (game.isCheckmate()) {
@@ -674,8 +859,26 @@ function finish(how) {
     if (king[won]) kingBadge(king[won], "win", t.won);
     if (king[lost]) kingBadge(king[lost], "lose", how === "resign" ? t.gaveUp : t.mated);
   }
+  /* Рейтинг считается здесь же: результат уже известен, уровень робота тоже,
+     а ничья — это пол-очка, как в любой таблице. */
+  let rate = null;
+  const player = Rating.load();
+  if (player) {
+    const sc = how === "resign" ? 0
+      : game.isCheckmate() ? (game.turn() === me ? 0 : 1) : 0.5;
+    if (clean) { rate = Rating.record(level, sc); refreshMe(); }
+  }
+
   const box = el("div", "over" + (cls ? " " + cls : ""));
   box.append(el("h2", null, title), el("p", null, sub));
+  if (rate) {
+    const r = el("p", "rate");
+    r.append(el("b", null, t.gained(rate.delta)));
+    r.append(el("span", null, "  " + rate.before + " → " + rate.after));
+    box.append(r);
+  } else if (player) {
+    box.append(el("p", "rate dim", t.notRated));
+  }
   if (sprungTrap) { const w = el("div", "trapline"); w.append(trapSay(sprungTrap)); box.append(w); }
   const b = el("button", null, t.again);
   b.className = "";

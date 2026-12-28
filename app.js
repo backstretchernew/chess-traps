@@ -268,10 +268,14 @@ function renderTrap(trap) {
   /* Звук тот же, что в роликах: assets/sfx из проектов уроков. Браузер даёт
      играть его только после первого действия человека, поэтому первый ход,
      который делается сам, может пройти молча — так и задумано браузером. */
-  const SFX = { move: new Audio("sfx/move.wav"), capture: new Audio("sfx/capture.wav") };
-  SFX.move.volume = 0.5; SFX.capture.volume = 0.6;
+  const SFX = {
+    move: new Audio("sfx/move.wav"),
+    capture: new Audio("sfx/capture.wav"),
+    mate: new Audio("sfx/mate.wav"),
+  };
+  SFX.move.volume = 0.5; SFX.capture.volume = 0.6; SFX.mate.volume = 0.5;
   function sfx(cap) {
-    const a = cap ? SFX.capture : SFX.move;
+    const a = cap === "mate" ? SFX.mate : cap ? SFX.capture : SFX.move;
     try { a.currentTime = 0; const q = a.play(); if (q) q.catch(() => {}); } catch (e) {}
   }
 
@@ -426,6 +430,8 @@ function renderTrap(trap) {
      кончилась матом: это говорит поле `ends`, которое проверил движок. */
   function crowns() {
     if (trap.ends !== "mate") return;
+    /* Мат слышно, а не только видно; с отступом от звука самого хода. */
+    setTimeout(() => sfx("mate"), 190);
     const pos = posAt(trap.moves.length);
     const king = {};
     Object.keys(pos).forEach((sq) => { if (pos[sq][1] === "k") king[pos[sq][0]] = sq; });
