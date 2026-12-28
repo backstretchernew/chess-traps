@@ -367,7 +367,8 @@ function renderTrap(trap) {
     if (nextTrap) {
       const a = el("a", "go");
       a.href = "#/t/" + nextTrap.id;
-      a.textContent = (trap.step ? t.nextStep : t.sameVideo) + " "
+      const seq = trap.step && (trap.step[LANG] || trap.step.ru);
+      a.textContent = (seq ? t.nextStep : t.sameVideo) + " "
         + (nextTrap.hook[LANG] || nextTrap.hook.ru) + " →";
       d.append(a);
     } else if (steps.length > 1) {
