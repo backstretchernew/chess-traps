@@ -1,3 +1,8 @@
+/* Правила нужны ровно для одного: показать точками, куда фигура может пойти.
+   Сама ловушка по-прежнему принимает только свой ход — это тренажёр, а не
+   партия; но человек должен видеть то же, что видит на любой доске. */
+import { Chess } from "./vendor/chess.js";
+
 /* Тренажёр ловушек. Статическая страница: данные — trainer/traps.json,
    который собирается из самих уроков (node trainer-data.cjs в корне Chess).
    Своего списка партий здесь нет и быть не должно.
@@ -17,6 +22,9 @@ const T = {
     doneW: "Готово — ловушка поставлена.",
     watch: "Посмотреть ролик", lesson: "УРОК",
     prev: "Ход назад", next: "Ход вперёд",
+    first: "В начало", last: "В конец",
+    playMoves: "Проиграть", pause: "Пауза",
+    mated: "Мат", won: "Выиграл",
     from: "Тот самый урок с ролика. Ниже — всё, что в нём было.",
     allTraps: "Все ловушки",
     pick: "Пришёл с ролика? Нажми его номер — он стоит в названии ролика.",
@@ -36,6 +44,9 @@ const T = {
     doneW: "Done — you pulled it off.",
     watch: "Watch the video", lesson: "LESSON",
     prev: "Back one move", next: "Forward one move",
+    first: "To the start", last: "To the end",
+    playMoves: "Play through", pause: "Pause",
+    mated: "Checkmated", won: "Winner",
     from: "The lesson from your video. Everything it covered is below.",
     allTraps: "All traps",
     pick: "Came from a video? Tap its number — it is in the video title.",
@@ -167,7 +178,7 @@ function renderTrap(trap) {
   const t = T[LANG];
   const human = trap.winner;                 // играет тот, кто выигрывает
   let ply = 0, sel = null, wrong = 0, hinting = false;
-  let timer = null, doneBox = null;
+  let timer = null, doneBox = null, auto = null;
 
   /* Шаги одного урока, в порядке файла — он же порядок сцен в ролике.
      У уроков 2 и 4-13 это настоящая последовательность («ШАГ 2 ИЗ 3»
@@ -230,6 +241,21 @@ function renderTrap(trap) {
     }
     return p;
   }
+  /* Та же позиция, но глазами правил: нужна только ради точек. Считается
+     заново при смене полухода и запоминается — иначе chess.js переигрывал бы
+     партию на каждую перерисовку. */
+  let rulesPly = -1, rulesGame = null;
+  function rulesAt(n) {
+    if (rulesPly === n) return rulesGame;
+    const g = new Chess();
+    for (let i = 0; i < n; i++) {
+      const m = trap.moves[i];
+      try { g.move({ from: m.from, to: m.to, promotion: "q" }); }
+      catch (e) { rulesPly = n; return (rulesGame = null); }
+    }
+    rulesPly = n; return (rulesGame = g);
+  }
+
   function rebuild(n) {
     Object.values(pieces).forEach((i) => i.remove());
     Object.keys(pieces).forEach((k) => delete pieces[k]);
@@ -266,13 +292,20 @@ function renderTrap(trap) {
   }
   right.append(turn, moves);
 
+  /* Пять кнопок, как на любой шахматной доске: в начало, шаг назад,
+     проиграть, шаг вперёд, в конец. Средняя — и пуск, и пауза. */
   const nav = el("div", "nav");
-  const bPrev = el("button", null, "◀"), bNext = el("button", null, "▶");
-  [[bPrev, t.prev], [bNext, t.next]].forEach(([b, lab]) => {
+  const bFirst = el("button", null, "⏮"), bPrev = el("button", null, "◀");
+  const bPlay = el("button", "pl", "▶");
+  const bNext = el("button", null, "▶"), bLast = el("button", null, "⏭");
+  [[bFirst, t.first], [bPrev, t.prev], [bPlay, t.playMoves],
+   [bNext, t.next], [bLast, t.last]].forEach(([b, lab]) => {
     b.title = lab; b.setAttribute("aria-label", lab);
   });
-  bPrev.onclick = goBack; bNext.onclick = goFwd;
-  nav.append(bPrev, bNext);
+  bFirst.onclick = toStart; bPrev.onclick = goBack;
+  bPlay.onclick = playPause;
+  bNext.onclick = goFwd; bLast.onclick = toEnd;
+  nav.append(bFirst, bPrev, bPlay, bNext, bLast);
   right.append(nav);
 
   const btns = el("div", "btns");
@@ -293,8 +326,20 @@ function renderTrap(trap) {
   wrap.append(left, right); m.append(wrap);
 
   function paint() {
-    Object.values(squares).forEach((s) => s.classList.remove("hl"));
-    if (sel) squares[sel].classList.add("hl");
+    Object.values(squares).forEach((s) => s.classList.remove("hl", "mv", "cap"));
+    if (sel) {
+      squares[sel].classList.add("hl");
+      /* Точки — куда эта фигура может пойти по правилам, как на любой доске.
+         Приняв, ловушка всё равно примет только свой ход: точки показывают
+         возможности, а не ответ. */
+      const g = rulesAt(ply);
+      if (g) g.moves({ square: sel, verbose: true }).forEach((m) => {
+        const d = squares[m.to];
+        if (!d) return;
+        d.classList.add("mv");
+        if (m.captured) d.classList.add("cap");
+      });
+    }
     if (hinting && ply < trap.moves.length) squares[trap.moves[ply].from].classList.add("hl");
     const mine = ply < trap.moves.length && (ply % 2 === 0 ? "w" : "b") === human;
     turn.className = "turn" + (wrong ? " no" : "");
@@ -302,8 +347,11 @@ function renderTrap(trap) {
       : wrong ? t.wrong : mine ? t.yourMove : t.think;
     moves.innerHTML = trap.moves.slice(0, ply).map((x) => "<b>" + x.t + "</b>").join("  ");
     if (hinting && ply < trap.moves.length) moves.innerHTML += "<br>" + t.hintOn;
-    bPrev.disabled = ply === 0;
-    bNext.disabled = ply >= trap.moves.length;
+    bFirst.disabled = bPrev.disabled = ply === 0;
+    bNext.disabled = bLast.disabled = ply >= trap.moves.length;
+    bPlay.textContent = auto ? "⏸" : "▶";
+    bPlay.title = auto ? t.pause : t.playMoves;
+    bPlay.setAttribute("aria-label", bPlay.title);
   }
 
   /* `chain` — продолжать ли за соперника самому. У стрелок он выключен,
@@ -330,6 +378,7 @@ function renderTrap(trap) {
   }
 
   function goBack() {
+    stopAuto();
     if (!ply) return;
     clearTimeout(timer);
     ply--; sel = null; wrong = 0; hinting = false;
@@ -340,12 +389,64 @@ function renderTrap(trap) {
     if (ply >= trap.moves.length) return;
     apply(trap.moves[ply], false);
   }
+  function toStart() {
+    stopAuto();
+    if (!ply) return;
+    ply = 0; sel = null; wrong = 0; hinting = false;
+    rebuild(0); clearFinish(); paint();
+  }
+  function toEnd() {
+    stopAuto();
+    if (ply >= trap.moves.length) return;
+    ply = trap.moves.length; sel = null; wrong = 0; hinting = false;
+    rebuild(ply); paint(); sfx(false); finish();
+  }
+  /* Проигрывание: тот же шаг вперёд, только сам. Любое действие руками его
+     обрывает, иначе доска уезжала бы из-под человека. */
+  function playPause() {
+    if (auto) return stopAuto();
+    if (ply >= trap.moves.length) toStart();
+    auto = setInterval(() => {
+      if (ply >= trap.moves.length) return stopAuto();
+      goFwd();
+    }, 900);
+    paint();
+  }
+  function stopAuto() {
+    if (auto) { clearInterval(auto); auto = null; paint(); }
+  }
   function clearFinish() {
     svg.innerHTML = "";
+    board.querySelectorAll(".badge").forEach((b) => b.remove());
     if (doneBox) { doneBox.remove(); doneBox = null; }
   }
 
+  /* Значки над королями, как на любой доске после мата: кто поставил —
+     корона, кому поставили — крест. Ставятся только когда партия правда
+     кончилась матом: это говорит поле `ends`, которое проверил движок. */
+  function crowns() {
+    if (trap.ends !== "mate") return;
+    const pos = posAt(trap.moves.length);
+    const king = {};
+    Object.keys(pos).forEach((sq) => { if (pos[sq][1] === "k") king[pos[sq][0]] = sq; });
+    const loser = trap.winner === "w" ? "b" : "w";
+    if (king[trap.winner]) badge(king[trap.winner], "win", t.won);
+    if (king[loser]) badge(king[loser], "lose", t.mated);
+  }
+  function badge(sq, kind, label) {
+    const b = el("div", "badge " + kind);
+    const [x, y] = xy(sq, trap.flip);
+    b.style.left = x * 12.5 + "%"; b.style.top = y * 12.5 + "%";
+    b.title = label;
+    const i = el("i");
+    i.innerHTML = kind === "win"
+      ? '<svg viewBox="0 0 24 24"><path d="M2 7l5 4.5L12 3l5 8.5L22 7v12H2V7z"/></svg>'
+      : '<svg viewBox="0 0 24 24" class="x"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    b.append(i); board.append(b);
+  }
+
   function click(sq) {
+    stopAuto();
     if (ply >= trap.moves.length) return;
     if ((ply % 2 === 0 ? "w" : "b") !== human) return;
     if (!sel) { if (pieces[sq]) { sel = sq; wrong = 0; paint(); } return; }
@@ -405,6 +506,7 @@ function renderTrap(trap) {
       d.append(a);
     }
     doneBox = d; right.append(d);
+    crowns();
   }
 
   right.insertBefore(el("p", "hook", T[LANG].youPlay(human)), turn);

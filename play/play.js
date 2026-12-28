@@ -49,6 +49,7 @@ const T = {
     youLoseSub: "Посмотри, где всё поехало — ход назад работает.",
     drawSub: "Материала на мат не хватило.",
     resigned: "Ты сдался", again: "Ещё раз",
+    won: "Выиграл", mated: "Мат", gaveUp: "Сдался",
     stale: "Пат", rep: "Ничья повторением", fifty: "Ничья по правилу 50 ходов",
     mat: "Ничья: матовать нечем",
     toTraps: "Все ловушки по урокам",
@@ -79,6 +80,7 @@ const T = {
     youLoseSub: "Look at where it went wrong — take back works.",
     drawSub: "Not enough material to mate.",
     resigned: "You resigned", again: "Again",
+    won: "Winner", mated: "Checkmated", gaveUp: "Resigned",
     stale: "Stalemate", rep: "Draw by repetition", fifty: "Draw by the 50-move rule",
     mat: "Draw: no mating material",
     toTraps: "All traps, lesson by lesson",
@@ -380,10 +382,16 @@ function visual(mv) {
 
 function paint() {
   const t = T[LANG];
-  Object.values(squares).forEach((d) => d.classList.remove("hl"));
+  Object.values(squares).forEach((d) => d.classList.remove("hl", "mv", "cap"));
   if (sel) {
     squares[sel].classList.add("hl");
-    game.moves({ square: sel, verbose: true }).forEach((m) => squares[m.to] && squares[m.to].classList.add("hl"));
+    /* Точка на пустом поле, кольцо на занятом — как на любой доске. */
+    game.moves({ square: sel, verbose: true }).forEach((m) => {
+      const d = squares[m.to];
+      if (!d) return;
+      d.classList.add("mv");
+      if (m.captured) d.classList.add("cap");
+    });
   }
   const last = game.history({ verbose: true }).slice(-1)[0];
   if (last && !sel) { squares[last.from].classList.add("hl"); squares[last.to].classList.add("hl"); }
@@ -423,6 +431,18 @@ function captures() {
   };
   draw(capTop, me === "w" ? "b" : "w");
   draw(capBot, me);
+}
+
+function kingBadge(sq, kind, label) {
+  const b = el("div", "badge " + kind);
+  const [x, y] = xy(sq, me === "b");
+  b.style.left = x * 12.5 + "%"; b.style.top = y * 12.5 + "%";
+  b.title = label;
+  const i = el("i");
+  i.innerHTML = kind === "win"
+    ? '<svg viewBox="0 0 24 24"><path d="M2 7l5 4.5L12 3l5 8.5L22 7v12H2V7z"/></svg>'
+    : '<svg viewBox="0 0 24 24" class="x"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  b.append(i); board.append(b);
 }
 
 function say(html, kind) {
@@ -512,6 +532,7 @@ function takeback() {
   if (game.turn() !== me && game.history().length) game.undo();
   sel = null; coach = null; following = null; overBox = null; sprungTrap = null;
   svg.innerHTML = "";
+  board.querySelectorAll(".badge").forEach((x) => x.remove());
   rebuild(); paint(); say(null);
   step();
 }
@@ -639,7 +660,20 @@ function finish(how) {
     sub = t.drawSub; cls = "";
   }
   overBox = title;
+  sel = null;            // партия кончилась — снять выбор и точки под ним
   paint();
+  /* Корона победителю, крест проигравшему — то же, что в тренажёре. При
+     ничьей никто ничего не получает: вешать корону обоим было бы враньём. */
+  if (cls) {
+    const lost = how === "resign" ? me : game.turn();
+    const won = lost === "w" ? "b" : "w";
+    const king = {};
+    game.board().forEach((row) => row.forEach((p) => {
+      if (p && p.type === "k") king[p.color] = p.square;
+    }));
+    if (king[won]) kingBadge(king[won], "win", t.won);
+    if (king[lost]) kingBadge(king[lost], "lose", how === "resign" ? t.gaveUp : t.mated);
+  }
   const box = el("div", "over" + (cls ? " " + cls : ""));
   box.append(el("h2", null, title), el("p", null, sub));
   if (sprungTrap) { const w = el("div", "trapline"); w.append(trapSay(sprungTrap)); box.append(w); }
