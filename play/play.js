@@ -72,6 +72,8 @@ const T = {
     notRated: "Партия тренировочная: был ход назад или подсказка — рейтинг не меняется.",
     gained: (d) => (d >= 0 ? "+" : "−") + Math.abs(d) + " к рейтингу",
     forget: "Забыть меня",
+    timeOut: "Время вышло", timeWin: "У робота вышло время",
+    flagged: "Время",
     stale: "Пат", rep: "Ничья повторением", fifty: "Ничья по правилу 50 ходов",
     mat: "Ничья: матовать нечем",
     toTraps: "Все ловушки по урокам",
@@ -116,6 +118,8 @@ const T = {
     notRated: "Unrated game: a takeback or a hint was used, so the rating stays put.",
     gained: (d) => (d >= 0 ? "+" : "−") + Math.abs(d) + " rating",
     forget: "Forget me",
+    timeOut: "Out of time", timeWin: "The robot ran out of time",
+    flagged: "Flagged",
     stale: "Stalemate", rep: "Draw by repetition", fifty: "Draw by the 50-move rule",
     mat: "Draw: no mating material",
     toTraps: "All traps, lesson by lesson",
@@ -250,11 +254,22 @@ let busy = false, overBox = null, sprungTrap = null;
 const SFX = {
   move: new Audio("../sfx/move.wav"),
   capture: new Audio("../sfx/capture.wav"),
+  check: new Audio("../sfx/check.wav"),
+  castle: new Audio("../sfx/castle.wav"),
   mate: new Audio("../sfx/mate.wav"),
 };
 SFX.move.volume = 0.5; SFX.capture.volume = 0.6;
-function sfx(cap) {
-  const a = cap === "mate" ? SFX.mate : cap ? SFX.capture : SFX.move;
+/* Шах слышно раньше всего остального: он меняет не настроение, а то, что
+   обязан делать следующий ход. Рокировка — два удара, потому что фигур в ней
+   две. Дальше по убыванию: взятие, обычный ход. */
+function moveSfx(mv, check) {
+  sfx(check ? "check"
+    : /[kq]/.test(mv.flags || "") ? "castle"
+    : mv.captured ? "capture" : "move");
+}
+
+function sfx(kind) {
+  const a = SFX[kind] || SFX.move;
   try { a.currentTime = 0; const q = a.play(); if (q) q.catch(() => {}); } catch (e) {}
 }
 
@@ -279,7 +294,8 @@ function boot() {
 }
 
 function newGame(colour) {
-  stopNav(); viewPly = null; clean = true;
+  stopNav(); viewPly = null; clean = true; endBadges = null;
+  clockReset();
   game = new Chess();
   me = colour || me;
   coach = null; following = null; busy = false; overBox = null; sprungTrap = null;
@@ -312,6 +328,7 @@ function render() {
   const left = el("div"), right = el("div", "side");
   wrap.append(left, right); m.append(wrap);
 
+  clkTop = el("span", "clock"); clkBot = el("span", "clock");
   capTop = el("div", "caps"); left.append(capTop);
 
   const bw = el("div", "boardwrap");
@@ -434,7 +451,8 @@ function visual(mv) {
     const ri = pieces[from];
     if (ri) { delete pieces[from]; pieces[to] = ri; at(ri, to); }
   }
-  sfx(mv.captured);
+  moveSfx(mv, game.isCheck() && !game.isCheckmate());
+  clockSwitch();
 }
 
 function paint() {
@@ -491,16 +509,22 @@ function captures() {
   });
   const pts = (a) => a.reduce((s, p) => s + VAL[p], 0);
   const adv = pts(lost.b) - pts(lost.w);          // плюс — впереди белые
-  const draw = (box, side) => {
+  const draw = (box, side, clk) => {
     box.innerHTML = "";
-    lost[side === "w" ? "b" : "w"].forEach((p) => {
-      const i = el("img"); i.src = "../pieces/" + (side === "w" ? "b" : "w") + p + ".svg"; box.append(i);
+    const col = side === "w" ? "b" : "w";
+    lost[col].forEach((p) => {
+      /* Класс нужен ради обводки: чёрная фигура на тёмной полосе сливается
+         с фоном, и без светлого контура не видно, сколько их съедено. */
+      const i = el("img", "p" + col);
+      i.src = "../pieces/" + col + p + ".svg"; box.append(i);
     });
     const d = side === "w" ? adv : -adv;
     if (d > 0) box.append(el("span", "adv", "+" + d));
+    if (clk) box.append(clk);
   };
-  draw(capTop, me === "w" ? "b" : "w");
-  draw(capBot, me);
+  draw(capTop, me === "w" ? "b" : "w", clkTop);
+  draw(capBot, me, clkBot);
+  paintClock();
 }
 
 function kingBadge(sq, kind, label) {
@@ -523,6 +547,82 @@ function say(html, kind) {
   const s = el("div", "say"); s.append(html); d.append(s);
   botBox.append(d);
   if (kind) d.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+/* ——— часы ————————————————————————————————————————————————————————— */
+
+/* Десять минут каждому — рапид, как на chess.com. Часы пускаются с первым
+   ходом, а не с открытия страницы: партию здесь начинают, когда сели, а не
+   когда вкладку открыли, и терять время на загрузку движка нечестно.
+   Время считается от настоящих часов, а не сложением тиков: вкладка в фоне
+   тикает реже, и счёт бы отстал. */
+const CLOCK = 600;
+let clk = { w: CLOCK, b: CLOCK };
+let clkTimer = null, clkSince = 0;
+let clkTop = null, clkBot = null;
+
+function clockText(sec) {
+  const s = Math.max(0, sec);
+  const m = Math.floor(s / 60);
+  if (s < 20) return m + ":" + String(Math.floor(s % 60)).padStart(2, "0")
+    + "." + Math.floor((s * 10) % 10);
+  return m + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+}
+
+function clockNow() {
+  const side = game.turn();
+  const left = Object.assign({}, clk);
+  if (clkTimer) left[side] = clk[side] - (Date.now() - clkSince) / 1000;
+  return left;
+}
+
+function paintClock() {
+  if (!clkTop) return;
+  const left = clockNow();
+  const mine = me, his = me === "w" ? "b" : "w";
+  const set = (box, side) => {
+    box.textContent = clockText(left[side]);
+    box.className = "clock"
+      + (clkTimer && game.turn() === side ? " on" : "")
+      + (left[side] <= 30 ? " low" : "");
+  };
+  set(clkBot, mine); set(clkTop, his);
+}
+
+function clockStart() {
+  if (clkTimer || overBox) return;
+  clkSince = Date.now();
+  clkTimer = setInterval(() => {
+    const side = game.turn();
+    if (clk[side] - (Date.now() - clkSince) / 1000 <= 0) {
+      clk[side] = 0; clockStop(); paintClock();
+      return finish("time");
+    }
+    paintClock();
+  }, 100);
+  paintClock();
+}
+
+/* Снять с часов то, что натикало за ход, и переключить их на другого. */
+function clockSwitch() {
+  if (!clkTimer) return clockStart();
+  const prev = game.turn() === "w" ? "b" : "w";   // ходил тот, чья очередь прошла
+  clk[prev] = Math.max(0, clk[prev] - (Date.now() - clkSince) / 1000);
+  clkSince = Date.now();
+  paintClock();
+}
+
+function clockStop() {
+  if (!clkTimer) return;
+  const side = game.turn();
+  clk[side] = Math.max(0, clk[side] - (Date.now() - clkSince) / 1000);
+  clearInterval(clkTimer); clkTimer = null;
+  paintClock();
+}
+
+function clockReset() {
+  if (clkTimer) { clearInterval(clkTimer); clkTimer = null; }
+  clk = { w: CLOCK, b: CLOCK };
 }
 
 /* ——— кто играет ——————————————————————————————————————————————————— */
@@ -585,6 +685,10 @@ function refreshMe() {
    показывает, как к ней пришли. Любой клик по доске возвращает в партию. */
 let viewPly = null, navAuto = null;
 const navBtn = {};
+/* Кто выиграл и кому поставили мат — чтобы значки можно было снять на время
+   просмотра и вернуть, когда доска вернётся в законченную партию. Висеть над
+   королём посреди сыгранного им незачем: там ещё ничего не кончилось. */
+let endBadges = null;
 
 /* Позиция после n полуходов. Считается заново из ходов: держать рядом второй
    экземпляр партии — значит однажды забыть его обновить. */
@@ -596,13 +700,30 @@ function posAt(n) {
 
 function showAt(n) {
   const live = game.history().length;
+  const was = viewPly === null ? live : viewPly;
   viewPly = n >= live ? null : Math.max(0, n);
+  const now = viewPly === null ? live : viewPly;
   sel = null; svg.innerHTML = "";
   const g = viewPly === null ? game : posAt(viewPly);
   Object.values(pieces).forEach((i) => i.remove());
   pieces = {};
   g.board().forEach((row) => row.forEach((p) => { if (p) put(p.square, p.color + p.type); }));
+  drawBadges();
+  /* Шаг вперёд звучит так же, как если бы ход делали сейчас: партию листают,
+     чтобы её пережить заново, а не чтобы посмотреть немое кино. Прыжок через
+     всю партию молчит — иначе на «в конец» разом сыграли бы восемьдесят. */
+  if (now === was + 1) {
+    const mv = game.history({ verbose: true })[now - 1];
+    if (mv) moveSfx(mv, g.isCheck() && !g.isCheckmate());
+    if (g.isCheckmate()) setTimeout(() => sfx("mate"), 190);
+  }
   paint();
+}
+
+function drawBadges() {
+  board.querySelectorAll(".badge").forEach((x) => x.remove());
+  if (viewPly !== null || !endBadges) return;
+  endBadges.forEach(([sq, kind, label]) => kingBadge(sq, kind, label));
 }
 
 function toLive() {
@@ -707,7 +828,10 @@ function takeback() {
   game.undo();
   if (game.turn() !== me && game.history().length) game.undo();
   sel = null; coach = null; following = null; overBox = null; sprungTrap = null;
-  stopNav(); viewPly = null;
+  stopNav(); viewPly = null; endBadges = null;
+  /* Взял ход назад — часам вернулось бы несправедливо много или мало; такая
+     партия всё равно уже не в зачёт, поэтому просто заводим их заново. */
+  clockReset();
   svg.innerHTML = "";
   board.querySelectorAll(".badge").forEach((x) => x.remove());
   rebuild(); paint(); say(null);
@@ -827,12 +951,20 @@ function trapSay(trap) {
 
 function finish(how) {
   if (overBox) return;          // партия кончается один раз
+  clockStop();
   const t = T[LANG];
   /* Мат слышно, а не только видно. С задержкой — иначе он сливается со
      звуком самого хода, которым мат и поставлен. */
   if (game.isCheckmate()) setTimeout(() => sfx("mate"), 190);
   let title, sub, cls;
   if (how === "resign") { title = t.resigned; sub = t.youLoseSub; cls = "lose"; }
+  else if (how === "time") {
+    /* Время вышло у того, чья была очередь ходить. */
+    const lost = game.turn() === me;
+    title = lost ? t.timeOut : t.timeWin;
+    sub = lost ? t.youLoseSub : t.youWinSub;
+    cls = lost ? "lose" : "win";
+  }
   else if (game.isCheckmate()) {
     const lost = game.turn() === me;
     title = lost ? t.youLose : t.youWin;
@@ -856,15 +988,20 @@ function finish(how) {
     game.board().forEach((row) => row.forEach((p) => {
       if (p && p.type === "k") king[p.color] = p.square;
     }));
-    if (king[won]) kingBadge(king[won], "win", t.won);
-    if (king[lost]) kingBadge(king[lost], "lose", how === "resign" ? t.gaveUp : t.mated);
+    endBadges = [];
+    if (king[won]) endBadges.push([king[won], "win", t.won]);
+    const why = how === "resign" ? t.gaveUp : how === "time" ? t.flagged : t.mated;
+    if (king[lost]) endBadges.push([king[lost], "lose", why]);
+    drawBadges();
   }
   /* Рейтинг считается здесь же: результат уже известен, уровень робота тоже,
      а ничья — это пол-очка, как в любой таблице. */
   let rate = null;
   const player = Rating.load();
   if (player) {
+    /* Просроченное время — такое же поражение, как мат: партия сыграна. */
     const sc = how === "resign" ? 0
+      : how === "time" ? (game.turn() === me ? 0 : 1)
       : game.isCheckmate() ? (game.turn() === me ? 0 : 1) : 0.5;
     if (clean) { rate = Rating.record(level, sc); refreshMe(); }
   }

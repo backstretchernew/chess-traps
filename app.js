@@ -271,11 +271,21 @@ function renderTrap(trap) {
   const SFX = {
     move: new Audio("sfx/move.wav"),
     capture: new Audio("sfx/capture.wav"),
+    check: new Audio("sfx/check.wav"),
     mate: new Audio("sfx/mate.wav"),
   };
-  SFX.move.volume = 0.5; SFX.capture.volume = 0.6; SFX.mate.volume = 0.5;
+  SFX.move.volume = 0.5; SFX.capture.volume = 0.6;
+  SFX.check.volume = 0.5; SFX.mate.volume = 0.5;
+  /* Шах в уроке слышно так же, как в партии. Берём его прямо из записи хода:
+     «Фе4+» — шах, «Фg6#» — мат. Рокировки в ловушках нет: verify.cjs её не
+     пропускает, так что и звука для неё здесь не нужно. */
+  function moveSfx(mv) {
+    const text = (mv && mv.t) || "";
+    sfx(text.indexOf("+") >= 0 ? "check" : mv && mv.cap ? true : false);
+  }
   function sfx(cap) {
-    const a = cap === "mate" ? SFX.mate : cap ? SFX.capture : SFX.move;
+    const a = typeof cap === "string" ? (SFX[cap] || SFX.move)
+      : cap ? SFX.capture : SFX.move;
     try { a.currentTime = 0; const q = a.play(); if (q) q.catch(() => {}); } catch (e) {}
   }
 
@@ -373,7 +383,7 @@ function renderTrap(trap) {
     delete pieces[mv.from]; pieces[mv.to] = img;
     const [x, y] = xy(mv.to, trap.flip);
     img.style.left = x * 12.5 + "%"; img.style.top = y * 12.5 + "%";
-    sfx(taken);
+    sfx((mv.t || "").indexOf("+") >= 0 ? "check" : !!taken);
     ply++; sel = null; wrong = 0; hinting = false;
     paint();
     if (ply >= trap.moves.length) { timer = setTimeout(finish, 350); return; }
