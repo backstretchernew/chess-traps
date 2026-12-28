@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Что здесь чужое — Chess Traps</title>
+<link rel="stylesheet" href="../style.css" />
+<style>
+  main { max-width: 760px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  h2 { font-size: 16px; margin: 28px 0 6px; }
+  p, li { font-size: 15px; color: var(--dim); }
+  p.en { font-size: 14px; }
+  b { color: var(--text); font-weight: 600; }
+  code { background: var(--panel); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header><a class="brand" href="../" style="color:inherit;text-decoration:none">CHESS TRAPS</a></header>
+<main>
+<a class="back" href="./">← К партии</a>
+<h1>Что здесь чужое</h1>
+<p>Сайт собран из своего и трёх чужих вещей. Вот они, с лицензиями и ссылками
+на исходники — так требуют сами лицензии, и так честно.</p>
+<p class="en">This page lists the third-party work this site is built on, with licences
+and links to the sources.</p>
+
+<h2>Stockfish — движок, который играет</h2>
+<p>Лицензия <b>GNU GPL версии 3</b>. Здесь лежит неизменённая сборка
+<code>stockfish.js 10.0.2</code> Никласа Фикаса: Stockfish, скомпилированный в
+WebAssembly. Исходники — <a href="https://github.com/niklasf/stockfish.js">github.com/niklasf/stockfish.js</a>,
+сам движок — <a href="https://github.com/official-stockfish/Stockfish">github.com/official-stockfish/Stockfish</a>.
+Полный текст лицензии лежит рядом: <a href="engine/LICENSE-stockfish.txt">LICENSE-stockfish.txt</a>.
+Движок работает отдельным воркером и общается с нашим кодом текстом по протоколу UCI —
+так же, как это делает lichess.</p>
+<p class="en">Stockfish is GPL-3.0. An unmodified WebAssembly build is shipped here; sources
+are linked above and the full licence text ships alongside the binary.</p>
+
+<h2>chess.js — правила игры</h2>
+<p>Лицензия <b>BSD 2-Clause</b>, автор Jeff Hlywa. Считает легальные ходы, шах,
+мат, пат, рокировку, взятие на проходе и превращение.
+<a href="https://github.com/jhlywa/chess.js">github.com/jhlywa/chess.js</a>,
+текст лицензии — <a href="vendor/LICENSE-chessjs.txt">LICENSE-chessjs.txt</a>.</p>
+
+<h2>Фигуры — рисунки Cburnett</h2>
+<p>Классический набор с Викимедиа, автор <b>Cburnett</b>, лицензия
+<b>CC BY-SA 3.0</b>. У нас он перекрашен под цвета канала — перекрашенная
+версия распространяется на тех же условиях.
+<a href="https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces">commons.wikimedia.org</a>.</p>
+<p class="en">Chess piece images by Cburnett, CC BY-SA 3.0, recoloured; the recoloured set is
+shared under the same licence.</p>
+
+<h2>Остальное</h2>
+<p>Доска, ловушки, разборы, озвучка роликов и код этой страницы — наши.
+Ловушки собраны из уроков канала
+<a href="https://www.tiktok.com/@chesslessons100">@chesslessons100</a> и
+<a href="https://www.tiktok.com/@chesslessons10">@chesslessons10</a>.</p>
+</main>
+</body>
+</html>

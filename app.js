@@ -22,6 +22,9 @@ const T = {
     pick: "Пришёл с ролика? Нажми его номер — он стоит в названии ролика.",
     nextStep: "Дальше —", sameVideo: "Из того же ролика —",
     lastStep: "Это был последний шаг урока.",
+    playTtl: "Сыграй партию с роботом-тренером",
+    playSub: "Он знает все ловушки из этих уроков и поставит их тебе. Пять уровней — от новичка до «без пощады».",
+    play: "Играть с роботом",
     youPlay: (s) => "Ты играешь за " + (s === "w" ? "белых" : "чёрных"),
   },
   en: {
@@ -38,6 +41,9 @@ const T = {
     pick: "Came from a video? Tap its number — it is in the video title.",
     nextStep: "Next —", sameVideo: "From the same video —",
     lastStep: "That was the last step of the lesson.",
+    playTtl: "Play a full game against the robot coach",
+    playSub: "It knows every trap in these lessons and will set them for you. Five levels, from beginner to no mercy.",
+    play: "Play the robot",
     youPlay: (s) => "You play " + (s === "w" ? "White" : "Black"),
   },
 };
@@ -111,6 +117,7 @@ function renderList(from) {
     m.append(el("h1", "only", mine[0].title[LANG] || mine[0].title.ru));
     m.append(el("p", "lead", t.from));
     m.append(grid(mine));
+    m.append(playCard());
     return;
   }
 
@@ -121,9 +128,22 @@ function renderList(from) {
     const a = el("a", "ln", String(n)); a.href = "#" + n; pick.append(a);
   });
   m.append(pick);
+  m.append(playCard());
   /* Свежие уроки первыми: человек приходит по ссылке из профиля, а в ленте
      у него сейчас именно последний ролик. */
   m.append(grid(TRAPS.slice().sort((a, b) => b.lesson - a.lesson)));
+}
+
+/* Блок про игру. Он один и тот же на общем списке и на странице урока —
+   разный только порядок: пришедшему с ролика сначала нужен его урок. */
+function playCard() {
+  const t = T[LANG];
+  const d = el("div", "pl-card");
+  d.append(el("div", "t", t.playTtl));
+  d.append(el("div", "s", t.playSub));
+  const a = el("a", "go", t.play + "\u00a0\u2192"); a.href = "play/";
+  d.append(a);
+  return d;
 }
 
 function grid(list) {
@@ -266,6 +286,9 @@ function renderTrap(trap) {
     const a = el("a", null, t.watch); a.href = vid; a.target = "_blank";
     a.rel = "noopener noreferrer"; btns.append(a);
   }
+  /* Доиграл ловушку — следующий шаг уже не ловушка, а партия. */
+  const pl = el("a", null, t.play); pl.href = "play/";
+  btns.append(pl);
   right.append(btns);
   wrap.append(left, right); m.append(wrap);
 

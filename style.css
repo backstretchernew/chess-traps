@@ -134,3 +134,18 @@ svg.arrows { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .done h2 { margin: 0 0 10px; font-size: 16px; color: var(--good); }
 .done p { white-space: pre-line; margin: 0 0 12px; font-size: 14px; }
 .back { display: inline-block; margin-bottom: 18px; color: var(--dim); text-decoration: none; font-size: 14px; }
+
+/* Переход к партии. Стоит между ловушками и каталогом: ловушка — это кусок
+   партии, и человеку, который её поставил, логично предложить целую. */
+.pl-card {
+  margin: 0 0 26px; padding: 18px; border-radius: 10px;
+  border: 1px solid var(--good); background: var(--panel);
+}
+.pl-card .t { font-weight: 700; font-size: 17px; }
+.pl-card .s { color: var(--dim); font-size: 14px; margin: 6px 0 0; max-width: 56ch; }
+.pl-card .go {
+  display: inline-block; margin-top: 14px; padding: 10px 18px; border-radius: 8px;
+  border: 1px solid var(--good); color: var(--good); text-decoration: none;
+  font-weight: 600; touch-action: manipulation;
+}
+.pl-card .go:hover { background: rgba(81, 180, 90, .12); }
