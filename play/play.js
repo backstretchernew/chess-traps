@@ -757,6 +757,8 @@ function click(sq) {
   /* Смотришь прошлое — клик по доске просто возвращает в партию. */
   if (viewPly !== null) return toLive();
   if (busy || overBox || game.turn() !== me) return;
+  /* Нажал ту же фигуру второй раз — передумал: снять выбор и точки под ним. */
+  if (sel === sq) { sel = null; paint(); return; }
   const p = game.get(sq);
   if (sel && sel !== sq) {
     const legal = game.moves({ square: sel, verbose: true }).find((m) => m.to === sq);
@@ -955,7 +957,9 @@ function finish(how) {
   const t = T[LANG];
   /* Мат слышно, а не только видно. С задержкой — иначе он сливается со
      звуком самого хода, которым мат и поставлен. */
-  if (game.isCheckmate()) setTimeout(() => sfx("mate"), 190);
+  /* Партия кончилась — это слышно, чем бы она ни кончилась: матом, сдачей,
+     флагом или ничьей. Молчать на сдаче незачем, конец есть конец. */
+  setTimeout(() => sfx("mate"), 190);
   let title, sub, cls;
   if (how === "resign") { title = t.resigned; sub = t.youLoseSub; cls = "lose"; }
   else if (how === "time") {

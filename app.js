@@ -466,6 +466,9 @@ function renderTrap(trap) {
     if (ply >= trap.moves.length) return;
     if ((ply % 2 === 0 ? "w" : "b") !== human) return;
     if (!sel) { if (pieces[sq]) { sel = sq; wrong = 0; paint(); } return; }
+    /* Та же фигура второй раз — передумал. Это не ошибка: доске незачем
+       вздрагивать и писать «не тот ход» на том, что человек просто отменил. */
+    if (sel === sq) { sel = null; paint(); return; }
     const want = trap.moves[ply];
     if (sel === want.from && sq === want.to) return apply(want, true);
     if (pieces[sq] && sq !== sel) { sel = sq; wrong = 0; paint(); return; }
