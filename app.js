@@ -47,6 +47,9 @@ let LANG = localStorage.getItem("lang")
 if (LANG !== "en") LANG = "ru";
 let TRAPS = [];
 
+/* Снимается на верхнем уровне: позже document.currentScript уже null. */
+const VER = (document.currentScript && (document.currentScript.src.split("?v=")[1] || "")) || "";
+
 const FILES = "abcdefgh";
 const INITIAL = (() => {
   const back = ["r", "n", "b", "q", "k", "b", "n", "r"], p = {};
@@ -408,5 +411,8 @@ document.querySelectorAll(".lang button").forEach((b) => {
 });
 window.addEventListener("hashchange", route);
 
-fetch("traps.json").then((r) => r.json()).then((d) => { TRAPS = d; route(); })
+/* Метку версии в адрес app.js ставит publish-trainer.cjs, и ею же метим
+   каталог: без этого браузер ещё минут десять после выкладки показывает
+   старый traps.json, уже разъехавшийся с новым кодом. */
+fetch("traps.json" + (VER ? "?v=" + VER : "")).then((r) => r.json()).then((d) => { TRAPS = d; route(); })
   .catch(() => { document.getElementById("app").textContent = "traps.json не загрузился"; });
