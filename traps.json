@@ -5108,5 +5108,144 @@
    "ru": "https://www.tiktok.com/@chesslessons100/video/7724325262761970962",
    "en": "https://www.tiktok.com/@chesslessons10/video/7724325382035459359"
   }
+ },
+ {
+  "id": "mortimer-trap",
+  "project": "mortimer-trap",
+  "lesson": 19,
+  "scene": "trap1",
+  "title": {
+   "ru": "Ловушка Мортимера",
+   "en": "The Mortimer Trap"
+  },
+  "step": {
+   "ru": null,
+   "en": null
+  },
+  "cover": {
+   "ru": "ЛОВУШКА МОРТИМЕРА",
+   "en": "THE MORTIMER TRAP"
+  },
+  "hook": {
+   "ru": "КОНЬ ИДЁТ НАЗАД",
+   "en": "THE KNIGHT STEPS BACK"
+  },
+  "verdict": {
+   "ru": "НЕ ХВАТАЙ ПЕШКУ e5",
+   "en": "DON'T GRAB THE e5 PAWN"
+  },
+  "flip": true,
+  "winner": "b",
+  "ends": "material",
+  "gain": "b",
+  "by": 2,
+  "arrows": [
+   [
+    "a5",
+    "e1",
+    "red",
+    11
+   ],
+   [
+    "a5",
+    "e5",
+    "red",
+    11
+   ]
+  ],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "f1",
+    "to": "b5",
+    "cap": null,
+    "t": "3. Сb5"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "3… Кf6"
+   },
+   {
+    "from": "d2",
+    "to": "d3",
+    "cap": null,
+    "t": "4. d3"
+   },
+   {
+    "from": "c6",
+    "to": "e7",
+    "cap": null,
+    "t": "4… Кe7!"
+   },
+   {
+    "from": "f3",
+    "to": "e5",
+    "cap": "e7",
+    "t": "5. К:e5?"
+   },
+   {
+    "from": "c7",
+    "to": "c6",
+    "cap": null,
+    "t": "5… c6!"
+   },
+   {
+    "from": "b5",
+    "to": "c4",
+    "cap": null,
+    "t": "6. Сc4"
+   },
+   {
+    "from": "d8",
+    "to": "a5",
+    "cap": null,
+    "t": "6… Фa5+"
+   },
+   {
+    "from": "b1",
+    "to": "c3",
+    "cap": null,
+    "t": "7. Кc3"
+   },
+   {
+    "from": "a5",
+    "to": "e5",
+    "cap": "g1",
+    "t": "7… Ф:e5"
+   }
+  ],
+  "explain": {
+   "ru": "1.e4 e5 2.Кf3 Кc6 3.Сb5 Кf6 4.d3 Кe7! 5.К:e5? c6 6.Сc4 Фa5+ 7.Кc3 Ф:e5\n\nПочему это работает: ход 4…Кe7 выглядит потерей времени — конь уходит назад и бросает пешку e5. Но пешка отравлена. После 5.К:e5? ход 5…c6 гонит слона с поля b5, и как только слон уходит, открывается диагональ a5–e1: ферзь даёт шах и тем же ходом нападает на коня e5.\nОт шаха белые обязаны закрыться первым делом, а защитить коня уже некогда — фигура уходит в любом варианте.\nКак надо: не брать пешку. После 4…Кe7 просто рокируйся — конь на e7 стоит неуклюже, и позиция остаётся за белыми.",
+   "en": "1.e4 e5 2.Nf3 Nc6 3.Bb5 Nf6 4.d3 Ne7! 5.Nxe5? c6 6.Bc4 Qa5+ 7.Nc3 Qxe5\n\nWhy it works: 4...Ne7 looks like a waste of time — the knight goes backwards and leaves e5 hanging. The pawn is poisoned. After 5.Nxe5? the move 5...c6 kicks the bishop off b5, and the moment it leaves the a5-e1 diagonal opens: the queen checks and hits the knight on e5 with the same move.\nWhite has to answer the check first, and there is no time left to save the knight — it drops in every line.\nWhat to do instead: don't take the pawn. After 4...Ne7 just castle — the knight on e7 is clumsy there, and White keeps the better position."
+  },
+  "video": {
+   "ru": "",
+   "en": ""
+  }
  }
 ]
