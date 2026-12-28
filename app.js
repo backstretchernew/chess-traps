@@ -17,7 +17,11 @@ const T = {
     doneW: "Готово — ловушка поставлена.",
     watch: "Посмотреть ролик", lesson: "УРОК",
     prev: "Ход назад", next: "Ход вперёд",
-    from: (n) => "Урок " + n + " — тот, который ты только что смотрел.",
+    from: "Тот самый урок с ролика. Ниже — всё, что в нём было.",
+    allTraps: "Все ловушки",
+    pick: "Пришёл с ролика? Нажми его номер — он стоит в названии ролика.",
+    nextStep: "Дальше —", sameVideo: "Из того же ролика —",
+    lastStep: "Это был последний шаг урока.",
     youPlay: (s) => "Ты играешь за " + (s === "w" ? "белых" : "чёрных"),
   },
   en: {
@@ -29,7 +33,11 @@ const T = {
     doneW: "Done — you pulled it off.",
     watch: "Watch the video", lesson: "LESSON",
     prev: "Back one move", next: "Forward one move",
-    from: (n) => "Lesson " + n + " — the one you just watched.",
+    from: "The lesson from your video. Everything it covered is below.",
+    allTraps: "All traps",
+    pick: "Came from a video? Tap its number — it is in the video title.",
+    nextStep: "Next —", sameVideo: "From the same video —",
+    lastStep: "That was the last step of the lesson.",
     youPlay: (s) => "You play " + (s === "w" ? "White" : "Black"),
   },
 };
@@ -76,22 +84,49 @@ window.addEventListener("keydown", (e) => {
 });
 
 /* ---------- список ---------- */
-/* `from` — номер урока, с ролика которого человек пришёл. Узнать его
-   неоткуда: TikTok не передаёт ни ссылающуюся страницу, ни что-либо ещё.
-   Поэтому номер приносит сам адрес — короткий, чтобы набирался руками:
-   .../chess-traps/#18 (и длинный #/l/18 тоже). Такой адрес кладётся в
-   разбор под роликом; с голого адреса из биографии подсвечивать нечего,
-   и тогда список обычный. */
+/* `from` — номер урока, с ролика которого человек пришёл: тогда и показываем
+   этот урок, а не все сорок четыре ловушки. Узнать номер самим неоткуда —
+   TikTok не передаёт сайту ни ссылающуюся страницу, ни что-либо ещё, — зато он
+   стоит в названии ролика, и адрес короткий: .../chess-traps/#18 (длинный
+   #/l/18 тоже работает). Пришёл по голому адресу из биографии — над списком
+   стоит ряд номеров, чтобы он нажал свой. */
 function renderList(from) {
   NAV = null;
+  const t = T[LANG];
   const m = document.getElementById("app");
   m.innerHTML = "";
-  m.append(el("p", "lead", from ? T[LANG].from(from) : T[LANG].lead));
-  const g = el("div", "grid");
+
+  const mine = from ? TRAPS.filter((x) => x.lesson === from) : [];
+  /* В коротком уроке ловушка одна — список из одной карточки показывать
+     незачем, человек и так пришёл именно за ней. */
+  if (mine.length === 1) return location.replace("#/t/" + mine[0].id);
+
+  if (mine.length) {
+    const b = el("a", "back", "← " + t.allTraps); b.href = "#/";
+    m.append(b);
+    m.append(el("div", "no", t.lesson + " " + from));
+    m.append(el("h1", "only", mine[0].title[LANG] || mine[0].title.ru));
+    m.append(el("p", "lead", t.from));
+    m.append(grid(mine));
+    return;
+  }
+
+  m.append(el("p", "lead", t.lead));
+  const pick = el("div", "pick");
+  pick.append(el("div", "pl", t.pick));
+  [...new Set(TRAPS.map((x) => x.lesson))].sort((a, b) => b - a).forEach((n) => {
+    const a = el("a", "ln", String(n)); a.href = "#" + n; pick.append(a);
+  });
+  m.append(pick);
   /* Свежие уроки первыми: человек приходит по ссылке из профиля, а в ленте
      у него сейчас именно последний ролик. */
-  TRAPS.slice().sort((a, b) => b.lesson - a.lesson).forEach((t) => {
-    const a = el("a", "card" + (t.lesson === from ? " on" : ""));
+  m.append(grid(TRAPS.slice().sort((a, b) => b.lesson - a.lesson)));
+}
+
+function grid(list) {
+  const g = el("div", "grid");
+  list.forEach((t) => {
+    const a = el("a", "card");
     a.href = "#/t/" + t.id;
     const st = t.step && (t.step[LANG] || t.step.ru);
     a.append(el("div", "no", T[LANG].lesson + " " + t.lesson + (st ? " · " + st : "")));
@@ -99,11 +134,7 @@ function renderList(from) {
     a.append(el("div", "hk", t.hook[LANG] || t.hook.ru));
     g.append(a);
   });
-  m.append(g);
-  /* Подсвеченный урок может быть далеко внизу — свежие идут первыми, а
-     пришёл человек, бывает, со старого ролика. */
-  const hit = g.querySelector(".card.on");
-  if (hit) hit.scrollIntoView({ block: "center" });
+  return g;
 }
 
 /* ---------- одна ловушка ---------- */
@@ -114,6 +145,13 @@ function renderTrap(trap) {
   const human = trap.winner;                 // играет тот, кто выигрывает
   let ply = 0, sel = null, wrong = 0, hinting = false;
   let timer = null, doneBox = null;
+
+  /* Шаги одного урока, в порядке файла — он же порядок сцен в ролике.
+     У уроков 2 и 4-13 это настоящая последовательность («ШАГ 2 ИЗ 3»
+     продолжает первый), у 1 и 3 — три разные ловушки из одного ролика.
+     Играть дальше есть что и там и там, разница только в подписи. */
+  const steps = TRAPS.filter((x) => x.lesson === trap.lesson);
+  const nextTrap = steps[steps.findIndex((x) => x.id === trap.id) + 1] || null;
 
   const back = el("a", "back", "← " + t.list); back.href = "#/";
   m.append(back);
@@ -192,6 +230,17 @@ function renderTrap(trap) {
   const moves = el("div", "moves");
   right.append(el("h1", null, trap.title[LANG] || trap.title.ru));
   right.append(el("p", "hook", trap.hook[LANG] || trap.hook.ru));
+  if (steps.length > 1) {
+    const bar = el("div", "steps");
+    steps.forEach((x, i) => {
+      const here = x.id === trap.id;
+      const b = el(here ? "span" : "a", "st" + (here ? " on" : ""), String(i + 1));
+      if (!here) b.href = "#/t/" + x.id;
+      b.title = x.hook[LANG] || x.hook.ru;
+      bar.append(b);
+    });
+    right.append(bar);
+  }
   right.append(turn, moves);
 
   const nav = el("div", "nav");
@@ -313,6 +362,21 @@ function renderTrap(trap) {
     d.append(el("h2", null, trap.verdict[LANG] || trap.verdict.ru || t.doneW));
     const ex = trap.explain[LANG] || trap.explain.ru;
     if (ex) d.append(el("p", null, ex));
+    /* Доиграл шаг — а в уроке есть ещё. Без этой ссылки человек о нём не
+       узнает: список он уже закрыл, и урок обрывается на половине. */
+    if (nextTrap) {
+      const a = el("a", "go");
+      a.href = "#/t/" + nextTrap.id;
+      a.textContent = (trap.step ? t.nextStep : t.sameVideo) + " "
+        + (nextTrap.hook[LANG] || nextTrap.hook.ru) + " →";
+      d.append(a);
+    } else if (steps.length > 1) {
+      d.append(el("p", "last", t.lastStep));
+      const a = el("a", "go");
+      a.href = "#" + trap.lesson;
+      a.textContent = t.lesson + " " + trap.lesson + " →";
+      d.append(a);
+    }
     doneBox = d; right.append(d);
   }
 
