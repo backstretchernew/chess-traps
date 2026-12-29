@@ -271,12 +271,13 @@ function renderTrap(trap) {
      первого действия человека, поэтому первый ход, который делается сам,
      может пройти молча — так и задумано браузером.
 
-     `?s=` — своя версия звуков: GitHub Pages отдаёт .wav из кеша, и без неё
-     старый звук живёт у вернувшегося зрителя. Меняется вместе с make-sfx.py. */
+     `?s=` — версия, у каждого файла своя: GitHub Pages отдаёт .wav из кеша,
+     и без неё старый звук живёт у вернувшегося зрителя. Поднимается у того
+     файла, чьи числа поменялись в make-sfx.py. */
   const SFX = {
     move: new Audio("sfx/move.wav?s=3"),
     capture: new Audio("sfx/capture.wav?s=3"),
-    check: new Audio("sfx/check.wav?s=3"),
+    check: new Audio("sfx/check.wav?s=4"),
     mate: new Audio("sfx/mate.wav?s=3"),
   };
   SFX.move.volume = 0.5; SFX.capture.volume = 0.6;

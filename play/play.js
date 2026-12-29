@@ -252,12 +252,13 @@ let coach = null;        // {best, eval} для нынешней позиции 
 let following = null;    // ловушка, которую робот сейчас ведёт
 let busy = false, overBox = null, sprungTrap = null;
 
-/* `?s=` — версия звуков: GitHub Pages отдаёт .wav из кеша, и без неё старый
-   звук живёт у вернувшегося игрока. Меняется вместе с `tools/make-sfx.py`. */
+/* `?s=` — версия, у каждого файла своя: GitHub Pages отдаёт .wav из кеша, и
+   без неё старый звук живёт у вернувшегося игрока. Поднимается у того файла,
+   чьи числа поменялись в `tools/make-sfx.py`. */
 const SFX = {
   move: new Audio("../sfx/move.wav?s=3"),
   capture: new Audio("../sfx/capture.wav?s=3"),
-  check: new Audio("../sfx/check.wav?s=3"),
+  check: new Audio("../sfx/check.wav?s=4"),
   castle: new Audio("../sfx/castle.wav?s=3"),
   mate: new Audio("../sfx/mate.wav?s=3"),
 };
