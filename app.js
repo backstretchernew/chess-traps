@@ -264,24 +264,27 @@ function renderTrap(trap) {
   rebuild(0);
   NAV = { back: goBack, fwd: goFwd };
 
-  /* Звук тот же, что в роликах: assets/sfx из проектов уроков. Браузер даёт
-     играть его только после первого действия человека, поэтому первый ход,
-     который делается сам, может пройти молча — так и задумано браузером. */
+  /* Ход — звук из роликов. Взятие, шах и мат считает `tools/make-sfx.py`:
+     29.12.2026 их опустили к тембру хода (шах звенел на 1437 Гц при 183 Гц
+     у хода), а взятие заодно пересобрали на 44,1 кГц — файл из роликов
+     записан на 192 кГц. Браузер даёт играть звук только после первого
+     действия человека, поэтому первый ход, который делается сам, может
+     пройти молча — так и задумано браузером.
+
+     `?s=` — своя версия звуков: GitHub Pages отдаёт .wav из кеша, и без неё
+     старый звук живёт у вернувшегося зрителя. Меняется вместе с make-sfx.py. */
   const SFX = {
     move: new Audio("sfx/move.wav"),
-    capture: new Audio("sfx/capture.wav"),
-    check: new Audio("sfx/check.wav"),
-    mate: new Audio("sfx/mate.wav"),
+    capture: new Audio("sfx/capture.wav?s=2"),
+    check: new Audio("sfx/check.wav?s=2"),
+    mate: new Audio("sfx/mate.wav?s=2"),
   };
   SFX.move.volume = 0.5; SFX.capture.volume = 0.6;
   SFX.check.volume = 0.5; SFX.mate.volume = 0.5;
-  /* Шах в уроке слышно так же, как в партии. Берём его прямо из записи хода:
-     «Фе4+» — шах, «Фg6#» — мат. Рокировки в ловушках нет: verify.cjs её не
-     пропускает, так что и звука для неё здесь не нужно. */
-  function moveSfx(mv) {
-    const text = (mv && mv.t) || "";
-    sfx(text.indexOf("+") >= 0 ? "check" : mv && mv.cap ? true : false);
-  }
+  /* Шах слышно прямо из записи хода: «Фе4+» — шах, «Фg6#» — мат. Взятие
+     берётся не из записи, а с доски: в `apply()` видно, стояла ли на поле
+     чужая фигура. Рокировки в ловушках нет — verify.cjs её не пропускает,
+     так что и звука для неё здесь не нужно. */
   function sfx(cap) {
     const a = typeof cap === "string" ? (SFX[cap] || SFX.move)
       : cap ? SFX.capture : SFX.move;

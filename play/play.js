@@ -252,12 +252,14 @@ let coach = null;        // {best, eval} для нынешней позиции 
 let following = null;    // ловушка, которую робот сейчас ведёт
 let busy = false, overBox = null, sprungTrap = null;
 
+/* `?s=` — версия звуков: GitHub Pages отдаёт .wav из кеша, и без неё старый
+   звук живёт у вернувшегося игрока. Меняется вместе с `tools/make-sfx.py`. */
 const SFX = {
   move: new Audio("../sfx/move.wav"),
-  capture: new Audio("../sfx/capture.wav"),
-  check: new Audio("../sfx/check.wav"),
-  castle: new Audio("../sfx/castle.wav"),
-  mate: new Audio("../sfx/mate.wav"),
+  capture: new Audio("../sfx/capture.wav?s=2"),
+  check: new Audio("../sfx/check.wav?s=2"),
+  castle: new Audio("../sfx/castle.wav?s=2"),
+  mate: new Audio("../sfx/mate.wav?s=2"),
 };
 SFX.move.volume = 0.5; SFX.capture.volume = 0.6;
 /* Шах слышно раньше всего остального: он меняет не настроение, а то, что
