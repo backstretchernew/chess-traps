@@ -5670,5 +5670,422 @@
    "ru": "https://www.tiktok.com/@chesslessons100/video/7724583626284846344",
    "en": "https://www.tiktok.com/@chesslessons10/video/7724585279146839326"
   }
+ },
+ {
+  "id": "early-ng5-trap",
+  "project": "early-ng5-trap",
+  "lesson": 23,
+  "scene": "trap1",
+  "title": {
+   "ru": "Конь на g5",
+   "en": "The Knight on g5"
+  },
+  "step": {
+   "ru": null,
+   "en": null
+  },
+  "cover": {
+   "ru": "КОНЬ НА g5",
+   "en": "THE KNIGHT ON g5"
+  },
+  "hook": {
+   "ru": "КОНЬ ПРЫГНУЛ И ПРОПАЛ",
+   "en": "THE KNIGHT JUMPS AND DIES"
+  },
+  "verdict": {
+   "ru": "ФЕРЗЬ ДЕРЖАЛ ПОЛЕ g5",
+   "en": "THE QUEEN GUARDED g5"
+  },
+  "flip": true,
+  "winner": "b",
+  "ends": "material",
+  "gain": "b",
+  "by": 5,
+  "arrows": [
+   [
+    "g5",
+    "f7",
+    "red",
+    6
+   ]
+  ],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "3. Сc4"
+   },
+   {
+    "from": "f8",
+    "to": "c5",
+    "cap": null,
+    "t": "3… Сc5"
+   },
+   {
+    "from": "f3",
+    "to": "g5",
+    "cap": null,
+    "t": "4. Кg5??"
+   },
+   {
+    "from": "d8",
+    "to": "g5",
+    "cap": "g1",
+    "t": "4… Ф:g5"
+   },
+   {
+    "from": "c4",
+    "to": "f7",
+    "cap": "f7",
+    "t": "5. С:f7+"
+   },
+   {
+    "from": "e8",
+    "to": "f7",
+    "cap": "f1",
+    "t": "5… Кр:f7"
+   }
+  ],
+  "explain": {
+   "ru": "1.e4 e5 2.Кf3 Кc6 3.Сc4 Сc5 4.Кg5?? Ф:g5 5.С:f7+ Кр:f7\n\nПочему это работает: диагональ d8–g5 открыта, и ферзь просто забирает коня. Жертва слона на f7 уже ничего не меняет: у белых пешка за две фигуры.\nКак надо: прыжок на g5 хорош, только когда чёрный конь стоит на f6 и закрывает ферзю дорогу. Здесь — рокировка или 4.c3.",
+   "en": "1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.Ng5?? Qxg5 5.Bxf7+ Kxf7\n\nWhy it works: the d8-g5 diagonal is open, so the queen simply takes the knight. The bishop sacrifice on f7 changes nothing: White has one pawn for two pieces.\nWhat to do instead: the jump to g5 only works when Black's knight is on f6, blocking the queen. Here, castle or play 4.c3."
+  },
+  "video": {
+   "ru": "https://www.tiktok.com/@chesslessons100/video/7725044826772671751",
+   "en": "https://www.tiktok.com/@chesslessons10/video/7725046470814059806"
+  }
+ },
+ {
+  "id": "french-trap",
+  "project": "french-trap",
+  "lesson": 24,
+  "scene": "trap1",
+  "title": {
+   "ru": "Французская защита",
+   "en": "The French Defence"
+  },
+  "step": {
+   "ru": null,
+   "en": null
+  },
+  "cover": {
+   "ru": "ФРАНЦУЗСКАЯ ЗАЩИТА",
+   "en": "THE FRENCH DEFENCE"
+  },
+  "hook": {
+   "ru": "ПЕШКА d4 ОТРАВЛЕНА",
+   "en": "THE d4 PAWN IS POISONED"
+  },
+  "verdict": {
+   "ru": "ШАХ ОТКРЫВАЕТ ФЕРЗЯ",
+   "en": "THE CHECK UNCOVERS THE QUEEN"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "material",
+  "gain": "w",
+  "by": 8,
+  "arrows": [
+   [
+    "d1",
+    "d4",
+    "red",
+    16
+   ]
+  ],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e6",
+    "cap": null,
+    "t": "1… e6"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "2. d4"
+   },
+   {
+    "from": "d7",
+    "to": "d5",
+    "cap": null,
+    "t": "2… d5"
+   },
+   {
+    "from": "e4",
+    "to": "e5",
+    "cap": null,
+    "t": "3. e5"
+   },
+   {
+    "from": "c7",
+    "to": "c5",
+    "cap": null,
+    "t": "3… c5"
+   },
+   {
+    "from": "c2",
+    "to": "c3",
+    "cap": null,
+    "t": "4. c3"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "4… Кc6"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "5. Кf3"
+   },
+   {
+    "from": "d8",
+    "to": "b6",
+    "cap": null,
+    "t": "5… Фb6"
+   },
+   {
+    "from": "f1",
+    "to": "d3",
+    "cap": null,
+    "t": "6. Сd3"
+   },
+   {
+    "from": "c5",
+    "to": "d4",
+    "cap": "d2",
+    "t": "6… c:d4"
+   },
+   {
+    "from": "c3",
+    "to": "d4",
+    "cap": "c7",
+    "t": "7. c:d4"
+   },
+   {
+    "from": "c6",
+    "to": "d4",
+    "cap": "c2",
+    "t": "7… К:d4?"
+   },
+   {
+    "from": "f3",
+    "to": "d4",
+    "cap": "b8",
+    "t": "8. К:d4"
+   },
+   {
+    "from": "b6",
+    "to": "d4",
+    "cap": "g1",
+    "t": "8… Ф:d4??"
+   },
+   {
+    "from": "d3",
+    "to": "b5",
+    "cap": null,
+    "t": "9. Сb5+"
+   },
+   {
+    "from": "c8",
+    "to": "d7",
+    "cap": null,
+    "t": "9… Сd7"
+   },
+   {
+    "from": "d1",
+    "to": "d4",
+    "cap": "d8",
+    "t": "10. Ф:d4"
+   }
+  ],
+  "explain": {
+   "ru": "1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Кc6 5.Кf3 Фb6 6.Сd3 c:d4 7.c:d4 К:d4? 8.К:d4 Ф:d4?? 9.Сb5+ Сd7 10.Ф:d4\n\nПочему это работает: слон d3 закрывал белому ферзю линию «d». Он уходит на b5 с шахом, линия открывается, а у чёрных нет времени увести ферзя. Слона b5 они заберут, но ферзя это не вернёт.\nКак надо: сначала 7…Сd7, и только потом брать на d4 — шаха с b5 больше нет.",
+   "en": "1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Qb6 6.Bd3 cxd4 7.cxd4 Nxd4? 8.Nxd4 Qxd4?? 9.Bb5+ Bd7 10.Qxd4\n\nWhy it works: the d3 bishop was blocking White's queen on the d-file. It leaves for b5 with check, the file opens, and Black has no time to save the queen. Black will take the b5 bishop, but that does not bring the queen back.\nWhat to do instead: 7...Bd7 first, and only then take on d4 - the check from b5 is gone."
+  },
+  "video": {
+   "ru": "https://www.tiktok.com/@chesslessons100/video/7725045135045692690",
+   "en": "https://www.tiktok.com/@chesslessons10/video/7725046744672636190"
+  }
+ },
+ {
+  "id": "stafford-gambit",
+  "project": "stafford-gambit",
+  "lesson": 25,
+  "scene": "trap1",
+  "title": {
+   "ru": "Гамбит Стаффорда",
+   "en": "The Stafford Gambit"
+  },
+  "step": {
+   "ru": null,
+   "en": null
+  },
+  "cover": {
+   "ru": "ГАМБИТ СТАФФОРДА",
+   "en": "THE STAFFORD GAMBIT"
+  },
+  "hook": {
+   "ru": "ВЗЯЛ ФЕРЗЯ — ПОЛУЧИЛ МАТ",
+   "en": "TAKE THE QUEEN, GET MATED"
+  },
+  "verdict": {
+   "ru": "ФЕРЗЬ БЫЛ ПРИМАНКОЙ",
+   "en": "THE QUEEN WAS BAIT"
+  },
+  "flip": true,
+  "winner": "b",
+  "ends": "mate",
+  "gain": null,
+  "by": null,
+  "arrows": [
+   [
+    "g4",
+    "e2",
+    "red",
+    15
+   ]
+  ],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "1… e5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "2… Кf6"
+   },
+   {
+    "from": "f3",
+    "to": "e5",
+    "cap": "e7",
+    "t": "3. К:e5"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "3… Кc6"
+   },
+   {
+    "from": "e5",
+    "to": "c6",
+    "cap": "b8",
+    "t": "4. К:c6"
+   },
+   {
+    "from": "d7",
+    "to": "c6",
+    "cap": "g1",
+    "t": "4… d:c6"
+   },
+   {
+    "from": "d2",
+    "to": "d3",
+    "cap": null,
+    "t": "5. d3"
+   },
+   {
+    "from": "f8",
+    "to": "c5",
+    "cap": null,
+    "t": "5… Сc5"
+   },
+   {
+    "from": "c1",
+    "to": "g5",
+    "cap": null,
+    "t": "6. Сg5?"
+   },
+   {
+    "from": "f6",
+    "to": "e4",
+    "cap": "e2",
+    "t": "6… К:e4!"
+   },
+   {
+    "from": "g5",
+    "to": "d8",
+    "cap": "d8",
+    "t": "7. С:d8"
+   },
+   {
+    "from": "c5",
+    "to": "f2",
+    "cap": "f2",
+    "t": "7… С:f2+"
+   },
+   {
+    "from": "e1",
+    "to": "e2",
+    "cap": null,
+    "t": "8. Крe2"
+   },
+   {
+    "from": "c8",
+    "to": "g4",
+    "cap": null,
+    "t": "8… Сg4#"
+   }
+  ],
+  "explain": {
+   "ru": "1.e4 e5 2.Кf3 Кf6 3.К:e5 Кc6 4.К:c6 d:c6 5.d3 Сc5 6.Сg5? К:e4! 7.С:d8 С:f2+ 8.Крe2 Сg4#\n\nПочему это работает: конь f6 связан с ферзём, а не с королём, поэтому ходить он может. Белые берут ферзя, но слон с f2 даёт шах, у короля остаётся одно поле e2 — и второй слон ставит мат с g4.\nКак надо: вместо 6.Сg5 играть 6.Сe2 — белые остаются с лишней пешкой.",
+   "en": "1.e4 e5 2.Nf3 Nf6 3.Nxe5 Nc6 4.Nxc6 dxc6 5.d3 Bc5 6.Bg5? Nxe4! 7.Bxd8 Bxf2+ 8.Ke2 Bg4#\n\nWhy it works: the f6 knight is pinned to the queen, not to the king, so it can still move. White takes the queen, but the bishop checks from f2, the king has only e2, and the other bishop mates from g4.\nWhat to do instead: play 6.Be2 rather than 6.Bg5 - White stays a pawn up."
+  },
+  "video": {
+   "ru": "https://www.tiktok.com/@chesslessons100/video/7725045578303802631",
+   "en": "https://www.tiktok.com/@chesslessons10/video/7725047246672137502"
+  }
  }
 ]
