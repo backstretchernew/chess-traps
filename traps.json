@@ -6087,5 +6087,362 @@
    "ru": "https://www.tiktok.com/@chesslessons100/video/7725045578303802631",
    "en": "https://www.tiktok.com/@chesslessons10/video/7725047246672137502"
   }
+ },
+ {
+  "id": "modern-trap",
+  "project": "modern-trap",
+  "lesson": 26,
+  "scene": "trap1",
+  "title": {
+   "ru": "Современная защита",
+   "en": "The Modern Defence"
+  },
+  "step": {
+   "ru": null,
+   "en": null
+  },
+  "cover": {
+   "ru": "СОВРЕМЕННАЯ ЗАЩИТА",
+   "en": "THE MODERN DEFENCE"
+  },
+  "hook": {
+   "ru": "КОРОЛЬ ВЫШЕЛ ПОД МАТ",
+   "en": "THE KING WALKS INTO MATE"
+  },
+  "verdict": {
+   "ru": "КОНЬ d7 ЗАПЕР СВОИХ",
+   "en": "THE d7 KNIGHT BLOCKED THEM"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "mate",
+  "gain": null,
+  "by": null,
+  "arrows": [
+   [
+    "f3",
+    "f6",
+    "red",
+    12
+   ]
+  ],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "g7",
+    "to": "g6",
+    "cap": null,
+    "t": "1… g6"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "2. d4"
+   },
+   {
+    "from": "f8",
+    "to": "g7",
+    "cap": null,
+    "t": "2… Сg7"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "3. Кf3"
+   },
+   {
+    "from": "d7",
+    "to": "d6",
+    "cap": null,
+    "t": "3… d6"
+   },
+   {
+    "from": "f1",
+    "to": "c4",
+    "cap": null,
+    "t": "4. Сc4"
+   },
+   {
+    "from": "b8",
+    "to": "d7",
+    "cap": null,
+    "t": "4… Кd7?"
+   },
+   {
+    "from": "c4",
+    "to": "f7",
+    "cap": "f7",
+    "t": "5. С:f7+!"
+   },
+   {
+    "from": "e8",
+    "to": "f7",
+    "cap": "f1",
+    "t": "5… Кр:f7"
+   },
+   {
+    "from": "f3",
+    "to": "g5",
+    "cap": null,
+    "t": "6. Кg5+"
+   },
+   {
+    "from": "f7",
+    "to": "f6",
+    "cap": null,
+    "t": "6… Крf6??"
+   },
+   {
+    "from": "d1",
+    "to": "f3",
+    "cap": null,
+    "t": "7. Фf3#"
+   }
+  ],
+  "explain": {
+   "ru": "1.e4 g6 2.d4 Сg7 3.Кf3 d6 4.Сc4 Кd7? 5.С:f7+! Кр:f7 6.Кg5+ Крf6?? 7.Фf3#\n\nПочему это работает: конь на d7 закрыл слона c8, и поле e6 некому защитить. Король выходит на f6 и получает мат ферзём. Отступать тоже поздно: на 6…Крf8 или 6…Крe8 конь прыгает на e6 и забирает ферзя.\nКак надо: вместо 4…Кd7 играть 4…Кf6 — слон c8 остаётся открытым и держит e6.",
+   "en": "1.e4 g6 2.d4 Bg7 3.Nf3 d6 4.Bc4 Nd7? 5.Bxf7+! Kxf7 6.Ng5+ Kf6?? 7.Qf3#\n\nWhy it works: the knight on d7 shuts in the c8 bishop, so nobody guards e6. The king steps up to f6 and gets mated by the queen. Stepping back loses too: after 6...Kf8 or 6...Ke8 the knight jumps to e6 and wins the queen.\nWhat to do instead: play 4...Nf6 rather than 4...Nd7 - the c8 bishop stays open and guards e6."
+  },
+  "video": {
+   "ru": "https://www.tiktok.com/@chesslessons100/video/7725411109972266248",
+   "en": "https://www.tiktok.com/@chesslessons10/video/7725412652071079198"
+  }
+ },
+ {
+  "id": "sicilian-trap",
+  "project": "sicilian-trap",
+  "lesson": 27,
+  "scene": "trap1",
+  "title": {
+   "ru": "Сицилианская защита",
+   "en": "The Sicilian"
+  },
+  "step": {
+   "ru": null,
+   "en": null
+  },
+  "cover": {
+   "ru": "СИЦИЛИАНСКАЯ ЗАЩИТА",
+   "en": "THE SICILIAN"
+  },
+  "hook": {
+   "ru": "МАТ ОДНИМ КОНЁМ",
+   "en": "MATED BY ONE KNIGHT"
+  },
+  "verdict": {
+   "ru": "СВОИ ЗАПЕРЛИ КОРОЛЯ",
+   "en": "BOXED IN BY ITS OWN PIECES"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "mate",
+  "gain": null,
+  "by": null,
+  "arrows": [
+   [
+    "d6",
+    "e8",
+    "red",
+    10
+   ]
+  ],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "c7",
+    "to": "c5",
+    "cap": null,
+    "t": "1… c5"
+   },
+   {
+    "from": "g1",
+    "to": "f3",
+    "cap": null,
+    "t": "2. Кf3"
+   },
+   {
+    "from": "b8",
+    "to": "c6",
+    "cap": null,
+    "t": "2… Кc6"
+   },
+   {
+    "from": "d2",
+    "to": "d4",
+    "cap": null,
+    "t": "3. d4"
+   },
+   {
+    "from": "c5",
+    "to": "d4",
+    "cap": "d2",
+    "t": "3… c:d4"
+   },
+   {
+    "from": "f3",
+    "to": "d4",
+    "cap": "c7",
+    "t": "4. К:d4"
+   },
+   {
+    "from": "e7",
+    "to": "e5",
+    "cap": null,
+    "t": "4… e5"
+   },
+   {
+    "from": "d4",
+    "to": "f5",
+    "cap": null,
+    "t": "5. Кf5"
+   },
+   {
+    "from": "g8",
+    "to": "e7",
+    "cap": null,
+    "t": "5… Кge7??"
+   },
+   {
+    "from": "f5",
+    "to": "d6",
+    "cap": null,
+    "t": "6. Кd6#"
+   }
+  ],
+  "explain": {
+   "ru": "1.e4 c5 2.Кf3 Кc6 3.d4 c:d4 4.К:d4 e5 5.Кf5 Кge7?? 6.Кd6#\n\nПочему это работает: конь на e7 закрыл слону f8 дорогу к d6, а вокруг короля стоят только свои фигуры. Конь даёт шах, и бежать некуда.\nКак надо: вместо 5…Кge7 играть 5…d5! — пешка открывает слона c8, и он бьёт коня на f5.",
+   "en": "1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 e5 5.Nf5 Nge7?? 6.Nd6#\n\nWhy it works: the knight on e7 blocks the f8 bishop's path to d6, and the king is surrounded by its own pieces. The knight gives check and there is nowhere to go.\nWhat to do instead: play 5...d5! rather than 5...Nge7 - the pawn opens the c8 bishop, which hits the knight on f5."
+  },
+  "video": {
+   "ru": "https://www.tiktok.com/@chesslessons100/video/7725411405058411784",
+   "en": "https://www.tiktok.com/@chesslessons10/video/7725412891783925023"
+  }
+ },
+ {
+  "id": "alekhine-trap",
+  "project": "alekhine-trap",
+  "lesson": 28,
+  "scene": "trap1",
+  "title": {
+   "ru": "Защита Алехина",
+   "en": "Alekhine's Defence"
+  },
+  "step": {
+   "ru": null,
+   "en": null
+  },
+  "cover": {
+   "ru": "ЗАЩИТА АЛЕХИНА",
+   "en": "ALEKHINE'S DEFENCE"
+  },
+  "hook": {
+   "ru": "КОНЮ НЕКУДА БЕЖАТЬ",
+   "en": "NOWHERE FOR THE KNIGHT TO RUN"
+  },
+  "verdict": {
+   "ru": "ПЕШКИ ПОЙМАЛИ КОНЯ",
+   "en": "THE PAWNS CAUGHT THE KNIGHT"
+  },
+  "flip": false,
+  "winner": "w",
+  "ends": "material",
+  "gain": "w",
+  "by": 3,
+  "arrows": [
+   [
+    "c1",
+    "g5",
+    "red",
+    9
+   ]
+  ],
+  "moves": [
+   {
+    "from": "e2",
+    "to": "e4",
+    "cap": null,
+    "t": "1. e4"
+   },
+   {
+    "from": "g8",
+    "to": "f6",
+    "cap": null,
+    "t": "1… Кf6"
+   },
+   {
+    "from": "e4",
+    "to": "e5",
+    "cap": null,
+    "t": "2. e5"
+   },
+   {
+    "from": "f6",
+    "to": "e4",
+    "cap": null,
+    "t": "2… Кe4?"
+   },
+   {
+    "from": "d2",
+    "to": "d3",
+    "cap": null,
+    "t": "3. d3"
+   },
+   {
+    "from": "e4",
+    "to": "c5",
+    "cap": null,
+    "t": "3… Кc5"
+   },
+   {
+    "from": "d3",
+    "to": "d4",
+    "cap": null,
+    "t": "4. d4"
+   },
+   {
+    "from": "c5",
+    "to": "e4",
+    "cap": null,
+    "t": "4… Кe4?"
+   },
+   {
+    "from": "f2",
+    "to": "f3",
+    "cap": null,
+    "t": "5. f3"
+   },
+   {
+    "from": "e4",
+    "to": "g5",
+    "cap": null,
+    "t": "5… Кg5"
+   },
+   {
+    "from": "c1",
+    "to": "g5",
+    "cap": "g8",
+    "t": "6. С:g5"
+   }
+  ],
+  "explain": {
+   "ru": "1.e4 Кf6 2.e5 Кe4? 3.d3 Кc5 4.d4 Кe4? 5.f3 Кg5 6.С:g5\n\nПочему это работает: каждая белая пешка идёт вперёд с нападением на коня. После 5.f3 все поля, куда он может прыгнуть, под боем, и фигура пропадает.\nКак надо: вместо 2…Кe4 играть 2…Кd5 — там конь стоит надёжно.",
+   "en": "1.e4 Nf6 2.e5 Ne4? 3.d3 Nc5 4.d4 Ne4? 5.f3 Ng5 6.Bxg5\n\nWhy it works: every white pawn move hits the knight. After 5.f3 every square it can jump to is covered, and the piece is lost.\nWhat to do instead: play 2...Nd5 rather than 2...Ne4 - the knight is safe there."
+  },
+  "video": {
+   "ru": "https://www.tiktok.com/@chesslessons100/video/7725411735410068743",
+   "en": "https://www.tiktok.com/@chesslessons10/video/7725414036694748447"
+  }
  }
 ]
